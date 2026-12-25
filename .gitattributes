@@ -1,0 +1,20 @@
+* -text
+*.md text eol=lf
+*.png binary
+*.jpg binary
+*.psd binary
+*.wav binary
+*.fbx binary
+*.docx binary
+*.xlsx binary
+*.unity diff merge=binary
+*.prefab diff merge=binary
+*.controller diff merge=binary
+*.anim diff merge=binary
+*.meta diff merge=binary
+*.meta whitespace=-blank-at-eol
+*.asset whitespace=-blank-at-eol
+*.controller whitespace=-blank-at-eol
+*.unity whitespace=-blank-at-eol
+*.anim whitespace=-blank-at-eol
+*.prefab whitespace=-blank-at-eol
