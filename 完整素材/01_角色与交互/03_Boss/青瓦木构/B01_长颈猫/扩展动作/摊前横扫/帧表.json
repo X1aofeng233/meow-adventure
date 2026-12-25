@@ -1,0 +1,41 @@
+{
+  "id": "A068",
+  "name": "摊前横扫",
+  "tag": "新增关键姿势",
+  "sheet": "03_Boss/青瓦木构/B01_长颈猫/扩展动作/摊前横扫/图集.png",
+  "width": 208,
+  "height": 152,
+  "cols": 3,
+  "count": 3,
+  "ms": [
+    800,
+    650,
+    260
+  ],
+  "durationMs": 1710,
+  "loop": false,
+  "labels": [
+    "低头",
+    "横扫",
+    "回收"
+  ],
+  "events": [
+    {
+      "atMs": 800,
+      "frame": 2,
+      "event": "横扫"
+    }
+  ],
+  "pivot": [
+    104,
+    144
+  ],
+  "actor": "B01",
+  "frames": [
+    "03_Boss/青瓦木构/B01_长颈猫/扩展动作/摊前横扫/逐帧/01.png",
+    "03_Boss/青瓦木构/B01_长颈猫/扩展动作/摊前横扫/逐帧/02.png",
+    "03_Boss/青瓦木构/B01_长颈猫/扩展动作/摊前横扫/逐帧/03.png"
+  ],
+  "meta": "03_Boss/青瓦木构/B01_长颈猫/扩展动作/摊前横扫/帧表.json",
+  "asepriteFromPack": "09_Aseprite工程/03_Boss/A068_B01_摊前横扫.aseprite"
+}

@@ -1,0 +1,14 @@
+{
+  "version": "1.10",
+  "type": "tileset",
+  "name": "铆钢工业 · 连铺背墙",
+  "columns": 20,
+  "tilecount": 320,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "imagewidth": 320,
+  "imageheight": 256,
+  "image": "连铺背墙.png",
+  "margin": 0,
+  "spacing": 0
+}

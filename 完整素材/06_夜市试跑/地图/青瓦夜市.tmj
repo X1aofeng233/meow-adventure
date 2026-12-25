@@ -1,0 +1,7757 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "infinite": false,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "width": 118,
+  "height": 32,
+  "nextlayerid": 13,
+  "nextobjectid": 316,
+  "layers": [
+    {
+      "id": 1,
+      "name": "01_背墙与砖石",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 1,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 79,
+          "y": 333,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 143,
+          "y": 333,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 207,
+          "y": 333,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 271,
+          "y": 333,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 335,
+          "y": 333,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 359,
+          "y": 333,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 79,
+          "y": 350,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 143,
+          "y": 350,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 207,
+          "y": 350,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 271,
+          "y": 350,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 335,
+          "y": 350,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "gid": 75,
+          "name": "客栈 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 359,
+          "y": 350,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 79,
+          "y": 238,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 143,
+          "y": 238,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 207,
+          "y": 238,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 271,
+          "y": 238,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 335,
+          "y": 238,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 359,
+          "y": 238,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 79,
+          "y": 254,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 143,
+          "y": 254,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 207,
+          "y": 254,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 271,
+          "y": 254,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 335,
+          "y": 254,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "gid": 74,
+          "name": "客栈 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 359,
+          "y": 254,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "gid": 76,
+          "name": "客栈 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 170,
+          "y": 333,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "gid": 76,
+          "name": "客栈 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 234,
+          "y": 333,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "gid": 76,
+          "name": "客栈 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 268,
+          "y": 333,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "gid": 76,
+          "name": "客栈 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 170,
+          "y": 350,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "gid": 76,
+          "name": "客栈 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 234,
+          "y": 350,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "gid": 76,
+          "name": "客栈 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 268,
+          "y": 350,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "gid": 76,
+          "name": "客栈 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 197,
+          "y": 239,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "gid": 76,
+          "name": "客栈 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 241,
+          "y": 239,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "gid": 76,
+          "name": "客栈 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 197,
+          "y": 254,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "gid": 76,
+          "name": "客栈 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 241,
+          "y": 254,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "gid": 77,
+          "name": "鱼灯门楼 / W06_石岸砌层",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 191,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "gid": 77,
+          "name": "鱼灯门楼 / W06_石岸砌层",
+          "type": "art",
+          "visible": true,
+          "x": 1343,
+          "y": 191,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "gid": 77,
+          "name": "鱼灯门楼 / W06_石岸砌层",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 195,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "gid": 77,
+          "name": "鱼灯门楼 / W06_石岸砌层",
+          "type": "art",
+          "visible": true,
+          "x": 1343,
+          "y": 195,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 194,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 40,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1343,
+          "y": 194,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 41,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 258,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1343,
+          "y": 258,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 43,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 265,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 44,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1343,
+          "y": 265,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "gid": 75,
+          "name": "鱼灯门楼 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 332,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "gid": 75,
+          "name": "鱼灯门楼 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 1343,
+          "y": 332,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 47,
+          "gid": 54,
+          "name": "鱼灯门楼 / P24_地基中段",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 383,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P24"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "gid": 54,
+          "name": "鱼灯门楼 / P24_地基中段",
+          "type": "art",
+          "visible": true,
+          "x": 1343,
+          "y": 383,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P24"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "gid": 77,
+          "name": "鱼灯门楼 / W06_石岸砌层",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 191,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "gid": 77,
+          "name": "鱼灯门楼 / W06_石岸砌层",
+          "type": "art",
+          "visible": true,
+          "x": 1759,
+          "y": 191,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "gid": 77,
+          "name": "鱼灯门楼 / W06_石岸砌层",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 195,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "gid": 77,
+          "name": "鱼灯门楼 / W06_石岸砌层",
+          "type": "art",
+          "visible": true,
+          "x": 1759,
+          "y": 195,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 53,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 194,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 54,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1759,
+          "y": 194,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 55,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 258,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 56,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1759,
+          "y": 258,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 57,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 265,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 58,
+          "gid": 74,
+          "name": "鱼灯门楼 / W01_紫檀护墙",
+          "type": "art",
+          "visible": true,
+          "x": 1759,
+          "y": 265,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 59,
+          "gid": 75,
+          "name": "鱼灯门楼 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 332,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "gid": 75,
+          "name": "鱼灯门楼 / W02_青陶窑砖",
+          "type": "art",
+          "visible": true,
+          "x": 1759,
+          "y": 332,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 61,
+          "gid": 54,
+          "name": "鱼灯门楼 / P24_地基中段",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 383,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P24"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "gid": 54,
+          "name": "鱼灯门楼 / P24_地基中段",
+          "type": "art",
+          "visible": true,
+          "x": 1759,
+          "y": 383,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P24"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "02_窗棂与墙饰",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 63,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 79,
+          "y": 238,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 64,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 143,
+          "y": 238,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 65,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 207,
+          "y": 238,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 66,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 271,
+          "y": 238,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 67,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 335,
+          "y": 238,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 68,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 359,
+          "y": 238,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 69,
+          "gid": 35,
+          "name": "客栈 / J23_内墙侧边阴影",
+          "type": "art",
+          "visible": true,
+          "x": 79,
+          "y": 238,
+          "width": 16,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J23"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 70,
+          "gid": 36,
+          "name": "客栈 / J24_内墙右边阴影",
+          "type": "art",
+          "visible": true,
+          "x": 407,
+          "y": 238,
+          "width": 16,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J24"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 71,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 79,
+          "y": 334,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 72,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 143,
+          "y": 334,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 73,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 207,
+          "y": 334,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 74,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 271,
+          "y": 334,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 75,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 335,
+          "y": 334,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 76,
+          "gid": 10,
+          "name": "客栈 / B17_梁下阴影",
+          "type": "art",
+          "visible": true,
+          "x": 359,
+          "y": 334,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B17"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 77,
+          "gid": 35,
+          "name": "客栈 / J23_内墙侧边阴影",
+          "type": "art",
+          "visible": true,
+          "x": 79,
+          "y": 334,
+          "width": 16,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J23"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 78,
+          "gid": 36,
+          "name": "客栈 / J24_内墙右边阴影",
+          "type": "art",
+          "visible": true,
+          "x": 407,
+          "y": 334,
+          "width": 16,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J24"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 79,
+          "gid": 7,
+          "name": "客栈 / B10_墙裙下段",
+          "type": "art",
+          "visible": true,
+          "x": 83,
+          "y": 382,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 80,
+          "gid": 7,
+          "name": "客栈 / B10_墙裙下段",
+          "type": "art",
+          "visible": true,
+          "x": 147,
+          "y": 382,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 81,
+          "gid": 7,
+          "name": "客栈 / B10_墙裙下段",
+          "type": "art",
+          "visible": true,
+          "x": 291,
+          "y": 382,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 82,
+          "gid": 7,
+          "name": "客栈 / B10_墙裙下段",
+          "type": "art",
+          "visible": true,
+          "x": 355,
+          "y": 382,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 83,
+          "gid": 3,
+          "name": "客栈 / B03_横排方窗",
+          "type": "art",
+          "visible": true,
+          "x": 103,
+          "y": 245,
+          "width": 96,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "gid": 3,
+          "name": "客栈 / B03_横排方窗",
+          "type": "art",
+          "visible": true,
+          "x": 303,
+          "y": 245,
+          "width": 96,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 85,
+          "gid": 4,
+          "name": "客栈 / B05_暗格方窗",
+          "type": "art",
+          "visible": true,
+          "x": 98,
+          "y": 336,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 86,
+          "gid": 4,
+          "name": "客栈 / B05_暗格方窗",
+          "type": "art",
+          "visible": true,
+          "x": 339,
+          "y": 336,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 87,
+          "gid": 6,
+          "name": "客栈 / B08_外环花窗",
+          "type": "art",
+          "visible": true,
+          "x": 203,
+          "y": 230,
+          "width": 96,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B08"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 88,
+          "gid": 46,
+          "name": "客栈 / N12_格扇滑门半开启",
+          "type": "art",
+          "visible": true,
+          "x": 203,
+          "y": 319,
+          "width": 96,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1N12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 89,
+          "gid": 3,
+          "name": "客栈 / B03_横排方窗",
+          "type": "art",
+          "visible": true,
+          "x": 203,
+          "y": 347,
+          "width": 96,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 90,
+          "gid": 34,
+          "name": "客栈 / J22_窗口承台",
+          "type": "art",
+          "visible": true,
+          "x": 93,
+          "y": 392,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J22"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 91,
+          "gid": 34,
+          "name": "客栈 / J22_窗口承台",
+          "type": "art",
+          "visible": true,
+          "x": 333,
+          "y": 392,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J22"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 92,
+          "gid": 5,
+          "name": "鱼灯门楼 / B07_圆形侧窗",
+          "type": "art",
+          "visible": true,
+          "x": 1327,
+          "y": 208,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B07"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 93,
+          "gid": 2,
+          "name": "鱼灯门楼 / B02_高拱主窗",
+          "type": "art",
+          "visible": true,
+          "x": 1319,
+          "y": 264,
+          "width": 80,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 94,
+          "gid": 7,
+          "name": "鱼灯门楼 / B10_墙裙下段",
+          "type": "art",
+          "visible": true,
+          "x": 1327,
+          "y": 344,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 95,
+          "gid": 8,
+          "name": "鱼灯门楼 / B11_室内檐线",
+          "type": "art",
+          "visible": true,
+          "x": 1327,
+          "y": 194,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B11"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 96,
+          "gid": 9,
+          "name": "鱼灯门楼 / B12_镶饰横带",
+          "type": "art",
+          "visible": true,
+          "x": 1327,
+          "y": 359,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 97,
+          "gid": 5,
+          "name": "鱼灯门楼 / B07_圆形侧窗",
+          "type": "art",
+          "visible": true,
+          "x": 1743,
+          "y": 208,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B07"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 98,
+          "gid": 2,
+          "name": "鱼灯门楼 / B02_高拱主窗",
+          "type": "art",
+          "visible": true,
+          "x": 1735,
+          "y": 264,
+          "width": 80,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "gid": 7,
+          "name": "鱼灯门楼 / B10_墙裙下段",
+          "type": "art",
+          "visible": true,
+          "x": 1743,
+          "y": 344,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "gid": 8,
+          "name": "鱼灯门楼 / B11_室内檐线",
+          "type": "art",
+          "visible": true,
+          "x": 1743,
+          "y": 194,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B11"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 101,
+          "gid": 9,
+          "name": "鱼灯门楼 / B12_镶饰横带",
+          "type": "art",
+          "visible": true,
+          "x": 1743,
+          "y": 359,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "03_立柱与斜撑",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 102,
+          "gid": 19,
+          "name": "客栈 / F04_杉木柱身8",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 223,
+          "width": 16,
+          "height": 128,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "gid": 18,
+          "name": "客栈 / F03_杉木柱身6",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 351,
+          "width": 16,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 104,
+          "gid": 19,
+          "name": "客栈 / F04_杉木柱身8",
+          "type": "art",
+          "visible": true,
+          "x": 419,
+          "y": 223,
+          "width": 16,
+          "height": 128,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "gid": 18,
+          "name": "客栈 / F03_杉木柱身6",
+          "type": "art",
+          "visible": true,
+          "x": 419,
+          "y": 351,
+          "width": 16,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 106,
+          "gid": 18,
+          "name": "客栈 / F03_杉木柱身6",
+          "type": "art",
+          "visible": true,
+          "x": 203,
+          "y": 238,
+          "width": 16,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 107,
+          "gid": 18,
+          "name": "客栈 / F03_杉木柱身6",
+          "type": "art",
+          "visible": true,
+          "x": 283,
+          "y": 238,
+          "width": 16,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 108,
+          "gid": 18,
+          "name": "客栈 / F03_杉木柱身6",
+          "type": "art",
+          "visible": true,
+          "x": 164,
+          "y": 334,
+          "width": 16,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 109,
+          "gid": 18,
+          "name": "客栈 / F03_杉木柱身6",
+          "type": "art",
+          "visible": true,
+          "x": 322,
+          "y": 334,
+          "width": 16,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 110,
+          "gid": 56,
+          "name": "客栈 / R05_卷草木托右",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 237,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1R05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 111,
+          "gid": 59,
+          "name": "客栈 / R15_卷草木托左",
+          "type": "art",
+          "visible": true,
+          "x": 387,
+          "y": 237,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1R15"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 112,
+          "gid": 56,
+          "name": "客栈 / R05_卷草木托右",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 333,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1R05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 113,
+          "gid": 59,
+          "name": "客栈 / R15_卷草木托左",
+          "type": "art",
+          "visible": true,
+          "x": 387,
+          "y": 333,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1R15"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 114,
+          "gid": 27,
+          "name": "码头短台 / J05_雕边右内托",
+          "type": "art",
+          "visible": true,
+          "x": 564,
+          "y": 427,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 115,
+          "gid": 28,
+          "name": "码头短台 / J06_雕边左内托",
+          "type": "art",
+          "visible": true,
+          "x": 686,
+          "y": 427,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 116,
+          "gid": 22,
+          "name": "码头短台 / F14_重型悬挑托架",
+          "type": "art",
+          "visible": true,
+          "x": 569,
+          "y": 426,
+          "width": 80,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F14"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 117,
+          "gid": 23,
+          "name": "码头短台 / F15_重型悬挑托架左",
+          "type": "art",
+          "visible": true,
+          "x": 649,
+          "y": 426,
+          "width": 80,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F15"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 118,
+          "gid": 32,
+          "name": "码头短台 / J12_三向梁枕",
+          "type": "art",
+          "visible": true,
+          "x": 625,
+          "y": 420,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 119,
+          "gid": 27,
+          "name": "茶摊短台 / J05_雕边右内托",
+          "type": "art",
+          "visible": true,
+          "x": 795,
+          "y": 331,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 120,
+          "gid": 28,
+          "name": "茶摊短台 / J06_雕边左内托",
+          "type": "art",
+          "visible": true,
+          "x": 917,
+          "y": 331,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 121,
+          "gid": 15,
+          "name": "茶摊短台 / E06_帆布铺檐",
+          "type": "art",
+          "visible": true,
+          "x": 816,
+          "y": 328,
+          "width": 128,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1E06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 122,
+          "gid": 27,
+          "name": "花栏短台 / J05_雕边右内托",
+          "type": "art",
+          "visible": true,
+          "x": 1043,
+          "y": 236,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "gid": 28,
+          "name": "花栏短台 / J06_雕边左内托",
+          "type": "art",
+          "visible": true,
+          "x": 1165,
+          "y": 236,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 124,
+          "gid": 53,
+          "name": "花栏短台 / P22_半跨吊桥",
+          "type": "art",
+          "visible": true,
+          "x": 1064,
+          "y": 233,
+          "width": 128,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P22"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 125,
+          "gid": 19,
+          "name": "鱼灯门楼 / F04_杉木柱身8",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 191,
+          "width": 16,
+          "height": 128,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 126,
+          "gid": 17,
+          "name": "鱼灯门楼 / F02_杉木柱身4",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 319,
+          "width": 16,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 127,
+          "gid": 45,
+          "name": "鱼灯门楼 / N10_廊柱镶边",
+          "type": "art",
+          "visible": true,
+          "x": 1303,
+          "y": 275,
+          "width": 32,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1N10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 128,
+          "gid": 19,
+          "name": "鱼灯门楼 / F04_杉木柱身8",
+          "type": "art",
+          "visible": true,
+          "x": 1391,
+          "y": 191,
+          "width": 16,
+          "height": 128,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 129,
+          "gid": 17,
+          "name": "鱼灯门楼 / F02_杉木柱身4",
+          "type": "art",
+          "visible": true,
+          "x": 1391,
+          "y": 319,
+          "width": 16,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 130,
+          "gid": 45,
+          "name": "鱼灯门楼 / N10_廊柱镶边",
+          "type": "art",
+          "visible": true,
+          "x": 1383,
+          "y": 275,
+          "width": 32,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1N10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 131,
+          "gid": 19,
+          "name": "鱼灯门楼 / F04_杉木柱身8",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 191,
+          "width": 16,
+          "height": 128,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 132,
+          "gid": 17,
+          "name": "鱼灯门楼 / F02_杉木柱身4",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 319,
+          "width": 16,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 133,
+          "gid": 45,
+          "name": "鱼灯门楼 / N10_廊柱镶边",
+          "type": "art",
+          "visible": true,
+          "x": 1719,
+          "y": 275,
+          "width": 32,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1N10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 134,
+          "gid": 19,
+          "name": "鱼灯门楼 / F04_杉木柱身8",
+          "type": "art",
+          "visible": true,
+          "x": 1807,
+          "y": 191,
+          "width": 16,
+          "height": 128,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 135,
+          "gid": 17,
+          "name": "鱼灯门楼 / F02_杉木柱身4",
+          "type": "art",
+          "visible": true,
+          "x": 1807,
+          "y": 319,
+          "width": 16,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 136,
+          "gid": 45,
+          "name": "鱼灯门楼 / N10_廊柱镶边",
+          "type": "art",
+          "visible": true,
+          "x": 1799,
+          "y": 275,
+          "width": 32,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1N10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 137,
+          "gid": 22,
+          "name": "鱼灯门楼 / F14_重型悬挑托架",
+          "type": "art",
+          "visible": true,
+          "x": 1401,
+          "y": 188,
+          "width": 80,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F14"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 138,
+          "gid": 23,
+          "name": "鱼灯门楼 / F15_重型悬挑托架左",
+          "type": "art",
+          "visible": true,
+          "x": 1653,
+          "y": 188,
+          "width": 80,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F15"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 139,
+          "gid": 20,
+          "name": "鱼灯门楼 / F12_转角右托",
+          "type": "art",
+          "visible": true,
+          "x": 1396,
+          "y": 188,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 140,
+          "gid": 21,
+          "name": "鱼灯门楼 / F13_转角左托",
+          "type": "art",
+          "visible": true,
+          "x": 1690,
+          "y": 188,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "04_青瓦屋面",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 141,
+          "gid": 40,
+          "name": "客栈 / J34_深檐过渡瓦面",
+          "type": "art",
+          "visible": true,
+          "x": 118,
+          "y": 180,
+          "width": 128,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J34"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 142,
+          "gid": 41,
+          "name": "客栈 / J35_深檐过渡瓦面左",
+          "type": "art",
+          "visible": true,
+          "x": 256,
+          "y": 180,
+          "width": 128,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J35"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 143,
+          "gid": 16,
+          "name": "客栈 / E11_青釉左起翘",
+          "type": "art",
+          "visible": true,
+          "x": 40,
+          "y": 144,
+          "width": 112,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1E11"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 144,
+          "gid": 11,
+          "name": "客栈 / E01_青釉右起翘",
+          "type": "art",
+          "visible": true,
+          "x": 350,
+          "y": 144,
+          "width": 112,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1E01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 145,
+          "gid": 12,
+          "name": "客栈 / E02_重檐日轮山尖",
+          "type": "art",
+          "visible": true,
+          "x": 139,
+          "y": 82,
+          "width": 224,
+          "height": 144,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1E02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 146,
+          "gid": 16,
+          "name": "鱼灯门楼 / E11_青釉左起翘",
+          "type": "art",
+          "visible": true,
+          "x": 1281,
+          "y": 95,
+          "width": 112,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1E11"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 147,
+          "gid": 11,
+          "name": "鱼灯门楼 / E01_青釉右起翘",
+          "type": "art",
+          "visible": true,
+          "x": 1741,
+          "y": 95,
+          "width": 112,
+          "height": 96,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1E01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 148,
+          "gid": 41,
+          "name": "鱼灯门楼 / J35_深檐过渡瓦面左",
+          "type": "art",
+          "visible": true,
+          "x": 1380,
+          "y": 133,
+          "width": 128,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J35"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 149,
+          "gid": 40,
+          "name": "鱼灯门楼 / J34_深檐过渡瓦面",
+          "type": "art",
+          "visible": true,
+          "x": 1626,
+          "y": 133,
+          "width": 128,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J34"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 150,
+          "gid": 76,
+          "name": "鱼灯门楼 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 1497,
+          "y": 104,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 151,
+          "gid": 76,
+          "name": "鱼灯门楼 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 1561,
+          "y": 104,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 152,
+          "gid": 76,
+          "name": "鱼灯门楼 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 1573,
+          "y": 104,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 153,
+          "gid": 76,
+          "name": "鱼灯门楼 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 1497,
+          "y": 109,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 154,
+          "gid": 76,
+          "name": "鱼灯门楼 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 1561,
+          "y": 109,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 155,
+          "gid": 76,
+          "name": "鱼灯门楼 / W04_钉边杉板",
+          "type": "art",
+          "visible": true,
+          "x": 1573,
+          "y": 109,
+          "width": 64,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1W04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 156,
+          "gid": 9,
+          "name": "鱼灯门楼 / B12_镶饰横带",
+          "type": "art",
+          "visible": true,
+          "x": 1496,
+          "y": 133,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 157,
+          "gid": 9,
+          "name": "鱼灯门楼 / B12_镶饰横带",
+          "type": "art",
+          "visible": true,
+          "x": 1574,
+          "y": 133,
+          "width": 64,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1B12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 158,
+          "gid": 17,
+          "name": "鱼灯门楼 / F02_杉木柱身4",
+          "type": "art",
+          "visible": true,
+          "x": 1490,
+          "y": 110,
+          "width": 16,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 159,
+          "gid": 17,
+          "name": "鱼灯门楼 / F02_杉木柱身4",
+          "type": "art",
+          "visible": true,
+          "x": 1628,
+          "y": 110,
+          "width": 16,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1F02"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 160,
+          "gid": 14,
+          "name": "鱼灯门楼 / E05_琥珀扇形气窗",
+          "type": "art",
+          "visible": true,
+          "x": 1519,
+          "y": 124,
+          "width": 96,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1E05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 161,
+          "gid": 55,
+          "name": "鱼灯门楼 / R03_青釉翼檐",
+          "type": "art",
+          "visible": true,
+          "x": 1463,
+          "y": 30,
+          "width": 208,
+          "height": 112,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1R03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 162,
+          "gid": 38,
+          "name": "鱼灯门楼 / J29_通风格带",
+          "type": "art",
+          "visible": true,
+          "x": 1519,
+          "y": 156,
+          "width": 96,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J29"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 163,
+          "gid": 41,
+          "name": "鱼灯门楼 / J35_深檐过渡瓦面左",
+          "type": "art",
+          "visible": true,
+          "x": 1383,
+          "y": 132,
+          "width": 128,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J35"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 164,
+          "gid": 40,
+          "name": "鱼灯门楼 / J34_深檐过渡瓦面",
+          "type": "art",
+          "visible": true,
+          "x": 1623,
+          "y": 132,
+          "width": 128,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J34"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "05_栏杆与铺面",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 165,
+          "gid": 57,
+          "name": "客栈 / R08_垂檐红白帆篷",
+          "type": "art",
+          "visible": true,
+          "x": 187,
+          "y": 320,
+          "width": 128,
+          "height": 64,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1R08"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 166,
+          "gid": 38,
+          "name": "客栈 / J29_通风格带",
+          "type": "art",
+          "visible": true,
+          "x": 205,
+          "y": 385,
+          "width": 96,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J29"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 167,
+          "gid": 58,
+          "name": "客栈 / R09_菱栏短跨",
+          "type": "art",
+          "visible": true,
+          "x": 86,
+          "y": 272,
+          "width": 96,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1R09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 168,
+          "gid": 58,
+          "name": "客栈 / R09_菱栏短跨",
+          "type": "art",
+          "visible": true,
+          "x": 320,
+          "y": 272,
+          "width": 96,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1R09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 169,
+          "gid": 52,
+          "name": "码头短台 / P21_窄边护栏",
+          "type": "art",
+          "visible": true,
+          "x": 598,
+          "y": 384,
+          "width": 96,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P21"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 170,
+          "gid": 39,
+          "name": "茶摊短台 / J32_梯口菱栏半扇",
+          "type": "art",
+          "visible": true,
+          "x": 796,
+          "y": 289,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J32"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 171,
+          "gid": 39,
+          "name": "茶摊短台 / J32_梯口菱栏半扇",
+          "type": "art",
+          "visible": true,
+          "x": 916,
+          "y": 289,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J32"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 172,
+          "gid": 58,
+          "name": "花栏短台 / R09_菱栏短跨",
+          "type": "art",
+          "visible": true,
+          "x": 1080,
+          "y": 177,
+          "width": 96,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1R09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 173,
+          "gid": 13,
+          "name": "鱼灯门楼 / E03_朱瓦阁楼顶",
+          "type": "art",
+          "visible": true,
+          "x": 1295,
+          "y": 67,
+          "width": 128,
+          "height": 112,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1E03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 174,
+          "gid": 37,
+          "name": "鱼灯门楼 / J27_压瓦过渡脊",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 160,
+          "width": 96,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J27"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 175,
+          "gid": 13,
+          "name": "鱼灯门楼 / E03_朱瓦阁楼顶",
+          "type": "art",
+          "visible": true,
+          "x": 1711,
+          "y": 67,
+          "width": 128,
+          "height": 112,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1E03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 176,
+          "gid": 37,
+          "name": "鱼灯门楼 / J27_压瓦过渡脊",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 160,
+          "width": 96,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J27"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "06_承重台面",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 177,
+          "gid": 51,
+          "name": "客栈 / P08_杉木面板12",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 223,
+          "width": 192,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P08"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 178,
+          "gid": 50,
+          "name": "客栈 / P07_杉木面板10",
+          "type": "art",
+          "visible": true,
+          "x": 259,
+          "y": 223,
+          "width": 160,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P07"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 179,
+          "gid": 47,
+          "name": "客栈 / P01_杉木面板1",
+          "type": "art",
+          "visible": true,
+          "x": 419,
+          "y": 223,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 180,
+          "gid": 29,
+          "name": "客栈 / J09_断面端帽左",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 223,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 181,
+          "gid": 30,
+          "name": "客栈 / J10_断面端帽右",
+          "type": "art",
+          "visible": true,
+          "x": 419,
+          "y": 223,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 182,
+          "gid": 51,
+          "name": "客栈 / P08_杉木面板12",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 318,
+          "width": 192,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P08"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 183,
+          "gid": 50,
+          "name": "客栈 / P07_杉木面板10",
+          "type": "art",
+          "visible": true,
+          "x": 259,
+          "y": 318,
+          "width": 160,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P07"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 184,
+          "gid": 47,
+          "name": "客栈 / P01_杉木面板1",
+          "type": "art",
+          "visible": true,
+          "x": 419,
+          "y": 318,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 185,
+          "gid": 29,
+          "name": "客栈 / J09_断面端帽左",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 318,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 186,
+          "gid": 30,
+          "name": "客栈 / J10_断面端帽右",
+          "type": "art",
+          "visible": true,
+          "x": 419,
+          "y": 318,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 187,
+          "gid": 51,
+          "name": "客栈 / P08_杉木面板12",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 414,
+          "width": 192,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P08"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 188,
+          "gid": 50,
+          "name": "客栈 / P07_杉木面板10",
+          "type": "art",
+          "visible": true,
+          "x": 259,
+          "y": 414,
+          "width": 160,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P07"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 189,
+          "gid": 47,
+          "name": "客栈 / P01_杉木面板1",
+          "type": "art",
+          "visible": true,
+          "x": 419,
+          "y": 414,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 190,
+          "gid": 29,
+          "name": "客栈 / J09_断面端帽左",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 414,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 191,
+          "gid": 30,
+          "name": "客栈 / J10_断面端帽右",
+          "type": "art",
+          "visible": true,
+          "x": 419,
+          "y": 414,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 192,
+          "gid": 50,
+          "name": "码头短台 / P07_杉木面板10",
+          "type": "art",
+          "visible": true,
+          "x": 561,
+          "y": 414,
+          "width": 160,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P07"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 193,
+          "gid": 47,
+          "name": "码头短台 / P01_杉木面板1",
+          "type": "art",
+          "visible": true,
+          "x": 721,
+          "y": 414,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 194,
+          "gid": 29,
+          "name": "码头短台 / J09_断面端帽左",
+          "type": "art",
+          "visible": true,
+          "x": 561,
+          "y": 414,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 195,
+          "gid": 30,
+          "name": "码头短台 / J10_断面端帽右",
+          "type": "art",
+          "visible": true,
+          "x": 721,
+          "y": 414,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 196,
+          "gid": 50,
+          "name": "茶摊短台 / P07_杉木面板10",
+          "type": "art",
+          "visible": true,
+          "x": 792,
+          "y": 318,
+          "width": 160,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P07"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 197,
+          "gid": 47,
+          "name": "茶摊短台 / P01_杉木面板1",
+          "type": "art",
+          "visible": true,
+          "x": 952,
+          "y": 318,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 198,
+          "gid": 29,
+          "name": "茶摊短台 / J09_断面端帽左",
+          "type": "art",
+          "visible": true,
+          "x": 792,
+          "y": 318,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 199,
+          "gid": 30,
+          "name": "茶摊短台 / J10_断面端帽右",
+          "type": "art",
+          "visible": true,
+          "x": 952,
+          "y": 318,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 200,
+          "gid": 50,
+          "name": "花栏短台 / P07_杉木面板10",
+          "type": "art",
+          "visible": true,
+          "x": 1040,
+          "y": 223,
+          "width": 160,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P07"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 201,
+          "gid": 47,
+          "name": "花栏短台 / P01_杉木面板1",
+          "type": "art",
+          "visible": true,
+          "x": 1200,
+          "y": 223,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "gid": 29,
+          "name": "花栏短台 / J09_断面端帽左",
+          "type": "art",
+          "visible": true,
+          "x": 1040,
+          "y": 223,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "gid": 30,
+          "name": "花栏短台 / J10_断面端帽右",
+          "type": "art",
+          "visible": true,
+          "x": 1200,
+          "y": 223,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 204,
+          "gid": 51,
+          "name": "鱼灯门楼 / P08_杉木面板12",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 175,
+          "width": 192,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P08"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 205,
+          "gid": 51,
+          "name": "鱼灯门楼 / P08_杉木面板12",
+          "type": "art",
+          "visible": true,
+          "x": 1503,
+          "y": 175,
+          "width": 192,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P08"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 206,
+          "gid": 49,
+          "name": "鱼灯门楼 / P06_杉木面板8",
+          "type": "art",
+          "visible": true,
+          "x": 1695,
+          "y": 175,
+          "width": 128,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 207,
+          "gid": 29,
+          "name": "鱼灯门楼 / J09_断面端帽左",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 175,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 208,
+          "gid": 30,
+          "name": "鱼灯门楼 / J10_断面端帽右",
+          "type": "art",
+          "visible": true,
+          "x": 1807,
+          "y": 175,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 209,
+          "gid": 48,
+          "name": "鱼灯门楼 / P05_杉木面板6",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 267,
+          "width": 96,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 210,
+          "gid": 48,
+          "name": "鱼灯门楼 / P05_杉木面板6",
+          "type": "art",
+          "visible": true,
+          "x": 1311,
+          "y": 364,
+          "width": 96,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 211,
+          "gid": 43,
+          "name": "鱼灯门楼 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 1327,
+          "y": 379,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 212,
+          "gid": 43,
+          "name": "鱼灯门楼 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 1307,
+          "y": 399,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 213,
+          "gid": 43,
+          "name": "鱼灯门楼 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 1347,
+          "y": 399,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 214,
+          "gid": 48,
+          "name": "鱼灯门楼 / P05_杉木面板6",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 267,
+          "width": 96,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 215,
+          "gid": 48,
+          "name": "鱼灯门楼 / P05_杉木面板6",
+          "type": "art",
+          "visible": true,
+          "x": 1727,
+          "y": 364,
+          "width": 96,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1P05"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 216,
+          "gid": 43,
+          "name": "鱼灯门楼 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 1743,
+          "y": 379,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 217,
+          "gid": 43,
+          "name": "鱼灯门楼 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 1723,
+          "y": 399,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 218,
+          "gid": 43,
+          "name": "鱼灯门楼 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 1763,
+          "y": 399,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "07_铆接与包边",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 219,
+          "gid": 25,
+          "name": "客栈 / J03_柱头过渡座",
+          "type": "art",
+          "visible": true,
+          "x": 51,
+          "y": 228,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 220,
+          "gid": 24,
+          "name": "客栈 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 59,
+          "y": 318,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 221,
+          "gid": 26,
+          "name": "客栈 / J04_立柱下脚套",
+          "type": "art",
+          "visible": true,
+          "x": 51,
+          "y": 385,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 222,
+          "gid": 32,
+          "name": "客栈 / J12_三向梁枕",
+          "type": "art",
+          "visible": true,
+          "x": 51,
+          "y": 312,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 223,
+          "gid": 25,
+          "name": "客栈 / J03_柱头过渡座",
+          "type": "art",
+          "visible": true,
+          "x": 403,
+          "y": 228,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 224,
+          "gid": 24,
+          "name": "客栈 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 411,
+          "y": 318,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 225,
+          "gid": 26,
+          "name": "客栈 / J04_立柱下脚套",
+          "type": "art",
+          "visible": true,
+          "x": 403,
+          "y": 385,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 226,
+          "gid": 32,
+          "name": "客栈 / J12_三向梁枕",
+          "type": "art",
+          "visible": true,
+          "x": 403,
+          "y": 312,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 227,
+          "gid": 24,
+          "name": "客栈 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 155,
+          "y": 223,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 228,
+          "gid": 24,
+          "name": "客栈 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 155,
+          "y": 318,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 229,
+          "gid": 24,
+          "name": "客栈 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 155,
+          "y": 414,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 230,
+          "gid": 24,
+          "name": "客栈 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 315,
+          "y": 223,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 231,
+          "gid": 24,
+          "name": "客栈 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 315,
+          "y": 318,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 232,
+          "gid": 24,
+          "name": "客栈 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 315,
+          "y": 414,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 233,
+          "gid": 33,
+          "name": "客栈 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 219,
+          "y": 223,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 234,
+          "gid": 33,
+          "name": "客栈 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 219,
+          "y": 318,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 235,
+          "gid": 33,
+          "name": "客栈 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 219,
+          "y": 414,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 236,
+          "gid": 42,
+          "name": "客栈 / J36_铜箍燕尾片",
+          "type": "art",
+          "visible": true,
+          "x": 118,
+          "y": 414,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J36"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 237,
+          "gid": 42,
+          "name": "客栈 / J36_铜箍燕尾片",
+          "type": "art",
+          "visible": true,
+          "x": 352,
+          "y": 414,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J36"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 238,
+          "gid": 43,
+          "name": "客栈 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 67,
+          "y": 430,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 239,
+          "gid": 43,
+          "name": "客栈 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 131,
+          "y": 430,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 240,
+          "gid": 43,
+          "name": "客栈 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 195,
+          "y": 430,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 241,
+          "gid": 43,
+          "name": "客栈 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 259,
+          "y": 430,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 242,
+          "gid": 43,
+          "name": "客栈 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 323,
+          "y": 430,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 243,
+          "gid": 43,
+          "name": "客栈 / J38_台基压脚石",
+          "type": "art",
+          "visible": true,
+          "x": 371,
+          "y": 430,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J38"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 244,
+          "gid": 33,
+          "name": "码头短台 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 617,
+          "y": 414,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 245,
+          "gid": 24,
+          "name": "码头短台 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 564,
+          "y": 414,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 246,
+          "gid": 24,
+          "name": "码头短台 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 702,
+          "y": 414,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 247,
+          "gid": 33,
+          "name": "茶摊短台 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 848,
+          "y": 318,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 248,
+          "gid": 24,
+          "name": "茶摊短台 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 795,
+          "y": 318,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 249,
+          "gid": 24,
+          "name": "茶摊短台 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 933,
+          "y": 318,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 250,
+          "gid": 33,
+          "name": "花栏短台 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 1096,
+          "y": 223,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 251,
+          "gid": 24,
+          "name": "花栏短台 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 1043,
+          "y": 223,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 252,
+          "gid": 24,
+          "name": "花栏短台 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 1181,
+          "y": 223,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 253,
+          "gid": 25,
+          "name": "鱼灯门楼 / J03_柱头过渡座",
+          "type": "art",
+          "visible": true,
+          "x": 1295,
+          "y": 187,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 254,
+          "gid": 32,
+          "name": "鱼灯门楼 / J12_三向梁枕",
+          "type": "art",
+          "visible": true,
+          "x": 1295,
+          "y": 259,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 255,
+          "gid": 26,
+          "name": "鱼灯门楼 / J04_立柱下脚套",
+          "type": "art",
+          "visible": true,
+          "x": 1295,
+          "y": 338,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 256,
+          "gid": 24,
+          "name": "鱼灯门楼 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 1303,
+          "y": 364,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 257,
+          "gid": 25,
+          "name": "鱼灯门楼 / J03_柱头过渡座",
+          "type": "art",
+          "visible": true,
+          "x": 1375,
+          "y": 187,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 258,
+          "gid": 32,
+          "name": "鱼灯门楼 / J12_三向梁枕",
+          "type": "art",
+          "visible": true,
+          "x": 1375,
+          "y": 259,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 259,
+          "gid": 26,
+          "name": "鱼灯门楼 / J04_立柱下脚套",
+          "type": "art",
+          "visible": true,
+          "x": 1375,
+          "y": 338,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 260,
+          "gid": 24,
+          "name": "鱼灯门楼 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 1383,
+          "y": 364,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 261,
+          "gid": 33,
+          "name": "鱼灯门楼 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 1327,
+          "y": 268,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 262,
+          "gid": 24,
+          "name": "鱼灯门楼 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 1343,
+          "y": 175,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 263,
+          "gid": 33,
+          "name": "鱼灯门楼 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 1327,
+          "y": 364,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 264,
+          "gid": 31,
+          "name": "鱼灯门楼 / J11_交叉抱箍",
+          "type": "art",
+          "visible": true,
+          "x": 1343,
+          "y": 377,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J11"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 265,
+          "gid": 25,
+          "name": "鱼灯门楼 / J03_柱头过渡座",
+          "type": "art",
+          "visible": true,
+          "x": 1711,
+          "y": 187,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 266,
+          "gid": 32,
+          "name": "鱼灯门楼 / J12_三向梁枕",
+          "type": "art",
+          "visible": true,
+          "x": 1711,
+          "y": 259,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 267,
+          "gid": 26,
+          "name": "鱼灯门楼 / J04_立柱下脚套",
+          "type": "art",
+          "visible": true,
+          "x": 1711,
+          "y": 338,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 268,
+          "gid": 24,
+          "name": "鱼灯门楼 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 1719,
+          "y": 364,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 269,
+          "gid": 25,
+          "name": "鱼灯门楼 / J03_柱头过渡座",
+          "type": "art",
+          "visible": true,
+          "x": 1791,
+          "y": 187,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 270,
+          "gid": 32,
+          "name": "鱼灯门楼 / J12_三向梁枕",
+          "type": "art",
+          "visible": true,
+          "x": 1791,
+          "y": 259,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J12"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 271,
+          "gid": 26,
+          "name": "鱼灯门楼 / J04_立柱下脚套",
+          "type": "art",
+          "visible": true,
+          "x": 1791,
+          "y": 338,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 272,
+          "gid": 24,
+          "name": "鱼灯门楼 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 1799,
+          "y": 364,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 273,
+          "gid": 33,
+          "name": "鱼灯门楼 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 1743,
+          "y": 268,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 274,
+          "gid": 24,
+          "name": "鱼灯门楼 / J01_杉木榫口",
+          "type": "art",
+          "visible": true,
+          "x": 1759,
+          "y": 175,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 275,
+          "gid": 33,
+          "name": "鱼灯门楼 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 1743,
+          "y": 364,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 276,
+          "gid": 31,
+          "name": "鱼灯门楼 / J11_交叉抱箍",
+          "type": "art",
+          "visible": true,
+          "x": 1759,
+          "y": 377,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J11"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 277,
+          "gid": 33,
+          "name": "鱼灯门楼 / J13_横梁腰花",
+          "type": "art",
+          "visible": true,
+          "x": 1535,
+          "y": 175,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1J13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "08_灯笼与陈设",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 278,
+          "gid": 60,
+          "name": "客栈 / S01_朱红纸灯笼",
+          "type": "art",
+          "visible": true,
+          "x": 75,
+          "y": 244,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 279,
+          "gid": 60,
+          "name": "客栈 / S01_朱红纸灯笼",
+          "type": "art",
+          "visible": true,
+          "x": 397,
+          "y": 244,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 280,
+          "gid": 72,
+          "name": "客栈 / S19_金线流苏结",
+          "type": "art",
+          "visible": true,
+          "x": 340,
+          "y": 334,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S19"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 281,
+          "gid": 67,
+          "name": "客栈 / S13_茶壶茶盘",
+          "type": "art",
+          "visible": true,
+          "x": 210,
+          "y": 382,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S13"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 282,
+          "gid": 66,
+          "name": "客栈 / S10_竹蒸笼",
+          "type": "art",
+          "visible": true,
+          "x": 255,
+          "y": 382,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 283,
+          "gid": 61,
+          "name": "客栈 / S03_青花瓷罐",
+          "type": "art",
+          "visible": true,
+          "x": 307,
+          "y": 382,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 284,
+          "gid": 63,
+          "name": "客栈 / S06_橘子竹篮",
+          "type": "art",
+          "visible": true,
+          "x": 360,
+          "y": 382,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S06"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 285,
+          "gid": 71,
+          "name": "客栈 / S18_红封酒坛",
+          "type": "art",
+          "visible": true,
+          "x": 386,
+          "y": 382,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S18"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 286,
+          "gid": 65,
+          "name": "客栈 / S09_粉花陶盆",
+          "type": "art",
+          "visible": true,
+          "x": 184,
+          "y": 270,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 287,
+          "gid": 69,
+          "name": "客栈 / S15_靛蓝布卷",
+          "type": "art",
+          "visible": true,
+          "x": 276,
+          "y": 286,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S15"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 288,
+          "gid": 68,
+          "name": "客栈 / S14_干辣椒串",
+          "type": "art",
+          "visible": true,
+          "x": 148,
+          "y": 335,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S14"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "客栈"
+            }
+          ]
+        },
+        {
+          "id": 289,
+          "gid": 73,
+          "name": "码头短台 / S20_缆绳木桩",
+          "type": "art",
+          "visible": true,
+          "x": 564,
+          "y": 382,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S20"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 290,
+          "gid": 62,
+          "name": "码头短台 / S04_短竹捆",
+          "type": "art",
+          "visible": true,
+          "x": 674,
+          "y": 382,
+          "width": 48,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S04"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 291,
+          "gid": 70,
+          "name": "码头短台 / S16_海藻蚝壳",
+          "type": "art",
+          "visible": true,
+          "x": 650,
+          "y": 382,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S16"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 292,
+          "gid": 64,
+          "name": "码头短台 / S08_壁挂麻绳",
+          "type": "art",
+          "visible": true,
+          "x": 634,
+          "y": 437,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S08"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "码头短台"
+            }
+          ]
+        },
+        {
+          "id": 293,
+          "gid": 61,
+          "name": "茶摊短台 / S03_青花瓷罐",
+          "type": "art",
+          "visible": true,
+          "x": 799,
+          "y": 286,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 294,
+          "gid": 66,
+          "name": "茶摊短台 / S10_竹蒸笼",
+          "type": "art",
+          "visible": true,
+          "x": 921,
+          "y": 286,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S10"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 295,
+          "gid": 72,
+          "name": "茶摊短台 / S19_金线流苏结",
+          "type": "art",
+          "visible": true,
+          "x": 785,
+          "y": 351,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S19"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 296,
+          "gid": 72,
+          "name": "茶摊短台 / S19_金线流苏结",
+          "type": "art",
+          "visible": true,
+          "x": 943,
+          "y": 351,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S19"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "茶摊短台"
+            }
+          ]
+        },
+        {
+          "id": 297,
+          "gid": 65,
+          "name": "花栏短台 / S09_粉花陶盆",
+          "type": "art",
+          "visible": true,
+          "x": 1167,
+          "y": 175,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S09"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 298,
+          "gid": 60,
+          "name": "花栏短台 / S01_朱红纸灯笼",
+          "type": "art",
+          "visible": true,
+          "x": 1113,
+          "y": 276,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "花栏短台"
+            }
+          ]
+        },
+        {
+          "id": 299,
+          "gid": 60,
+          "name": "鱼灯门楼 / S01_朱红纸灯笼",
+          "type": "art",
+          "visible": true,
+          "x": 1431,
+          "y": 205,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 300,
+          "gid": 60,
+          "name": "鱼灯门楼 / S01_朱红纸灯笼",
+          "type": "art",
+          "visible": true,
+          "x": 1673,
+          "y": 205,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 301,
+          "gid": 44,
+          "name": "鱼灯门楼 / L03_锦鲤灯串",
+          "type": "art",
+          "visible": true,
+          "x": 1487,
+          "y": 190,
+          "width": 160,
+          "height": 80,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1L03"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 302,
+          "gid": 60,
+          "name": "鱼灯门楼 / S01_朱红纸灯笼",
+          "type": "art",
+          "visible": true,
+          "x": 1283,
+          "y": 189,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        },
+        {
+          "id": 303,
+          "gid": 60,
+          "name": "鱼灯门楼 / S01_朱红纸灯笼",
+          "type": "art",
+          "visible": true,
+          "x": 1821,
+          "y": 189,
+          "width": 32,
+          "height": 48,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "1S01"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "鱼灯门楼"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "09_哈基米站位",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 304,
+          "gid": 1,
+          "name": "出生点 / 01",
+          "type": "preview",
+          "visible": true,
+          "x": 33,
+          "y": 302,
+          "width": 160,
+          "height": 120,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "part",
+              "type": "string",
+              "value": "0A006_0"
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "value": "出生点"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "10_实体碰撞",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": false,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 305,
+          "type": "solid",
+          "name": "客栈底层",
+          "visible": true,
+          "x": 67,
+          "y": 414,
+          "width": 368,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "surface",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "oneWay",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "topY",
+              "type": "int",
+              "value": 414
+            }
+          ]
+        },
+        {
+          "id": 306,
+          "type": "solid",
+          "name": "鱼灯门楼",
+          "visible": true,
+          "x": 1311,
+          "y": 175,
+          "width": 512,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "surface",
+              "type": "int",
+              "value": 6
+            },
+            {
+              "name": "oneWay",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "topY",
+              "type": "int",
+              "value": 175
+            }
+          ]
+        },
+        {
+          "id": 307,
+          "type": "solid",
+          "name": "门楼左墩",
+          "visible": true,
+          "x": 1311,
+          "y": 191,
+          "width": 96,
+          "height": 224,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "surface",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "oneWay",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "topY",
+              "type": "int",
+              "value": 191
+            }
+          ]
+        },
+        {
+          "id": 308,
+          "type": "solid",
+          "name": "门楼右墩",
+          "visible": true,
+          "x": 1727,
+          "y": 191,
+          "width": 96,
+          "height": 224,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "surface",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "oneWay",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "topY",
+              "type": "int",
+              "value": 191
+            }
+          ]
+        }
+      ],
+      "color": "#ffb066"
+    },
+    {
+      "id": 11,
+      "name": "11_单向台面",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": false,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 309,
+          "type": "oneway",
+          "name": "客栈夹层",
+          "visible": true,
+          "x": 67,
+          "y": 318,
+          "width": 368,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "surface",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "oneWay",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "topY",
+              "type": "int",
+              "value": 318
+            }
+          ]
+        },
+        {
+          "id": 310,
+          "type": "oneway",
+          "name": "客栈屋沿",
+          "visible": true,
+          "x": 67,
+          "y": 223,
+          "width": 368,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "surface",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "oneWay",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "topY",
+              "type": "int",
+              "value": 223
+            }
+          ]
+        },
+        {
+          "id": 311,
+          "type": "oneway",
+          "name": "码头短台",
+          "visible": true,
+          "x": 561,
+          "y": 414,
+          "width": 176,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "surface",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "oneWay",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "topY",
+              "type": "int",
+              "value": 414
+            }
+          ]
+        },
+        {
+          "id": 312,
+          "type": "oneway",
+          "name": "茶摊短台",
+          "visible": true,
+          "x": 792,
+          "y": 318,
+          "width": 176,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "surface",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "oneWay",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "topY",
+              "type": "int",
+              "value": 318
+            }
+          ]
+        },
+        {
+          "id": 313,
+          "type": "oneway",
+          "name": "花栏短台",
+          "visible": true,
+          "x": 1040,
+          "y": 223,
+          "width": 176,
+          "height": 16,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "surface",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "oneWay",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "topY",
+              "type": "int",
+              "value": 223
+            }
+          ]
+        }
+      ],
+      "color": "#68edcf"
+    },
+    {
+      "id": 12,
+      "name": "12_定位点",
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "visible": false,
+      "opacity": 1,
+      "draworder": "index",
+      "objects": [
+        {
+          "id": 314,
+          "name": "出生点",
+          "type": "spawn",
+          "x": 112,
+          "y": 414,
+          "width": 0,
+          "height": 0,
+          "visible": true,
+          "rotation": 0,
+          "point": true
+        },
+        {
+          "id": 315,
+          "name": "演示终点",
+          "type": "goal",
+          "x": 1791,
+          "y": 175,
+          "width": 0,
+          "height": 0,
+          "visible": true,
+          "rotation": 0,
+          "point": true
+        }
+      ],
+      "color": "#fc7979"
+    }
+  ],
+  "tilesets": [
+    {
+      "source": "夜市构件.tsj",
+      "firstgid": 1
+    }
+  ],
+  "properties": [
+    {
+      "name": "pixelsPerUnit",
+      "type": "int",
+      "value": 32
+    },
+    {
+      "name": "sketchOriginX",
+      "type": "int",
+      "value": 50
+    },
+    {
+      "name": "sketchOriginY",
+      "type": "int",
+      "value": 146
+    }
+  ]
+}

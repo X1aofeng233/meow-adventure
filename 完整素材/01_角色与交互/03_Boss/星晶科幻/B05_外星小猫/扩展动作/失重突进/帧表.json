@@ -1,0 +1,46 @@
+{
+  "id": "A087",
+  "name": "失重突进",
+  "tag": "新增关键姿势",
+  "sheet": "03_Boss/星晶科幻/B05_外星小猫/扩展动作/失重突进/图集.png",
+  "width": 160,
+  "height": 128,
+  "cols": 3,
+  "count": 3,
+  "ms": [
+    950,
+    450,
+    2200
+  ],
+  "durationMs": 3600,
+  "loop": false,
+  "labels": [
+    "蓄力",
+    "突进",
+    "打滑"
+  ],
+  "events": [
+    {
+      "atMs": 950,
+      "frame": 2,
+      "event": "前冲"
+    },
+    {
+      "atMs": 1400,
+      "frame": 3,
+      "event": "开放破绽"
+    }
+  ],
+  "pivot": [
+    80,
+    118
+  ],
+  "actor": "B05",
+  "frames": [
+    "03_Boss/星晶科幻/B05_外星小猫/扩展动作/失重突进/逐帧/01.png",
+    "03_Boss/星晶科幻/B05_外星小猫/扩展动作/失重突进/逐帧/02.png",
+    "03_Boss/星晶科幻/B05_外星小猫/扩展动作/失重突进/逐帧/03.png"
+  ],
+  "meta": "03_Boss/星晶科幻/B05_外星小猫/扩展动作/失重突进/帧表.json",
+  "asepriteFromPack": "09_Aseprite工程/03_Boss/A087_B05_失重突进.aseprite"
+}

@@ -1,0 +1,1178 @@
+{
+  "style": "星晶科幻",
+  "grid": 16,
+  "characterHeight": 42,
+  "origin": "top-left",
+  "sprites": [
+    {
+      "id": "L01",
+      "name": "飞船残骸·驾驶舱",
+      "placement": "落地",
+      "image": "散图/大件/L01_飞船残骸·驾驶舱.png",
+      "size": [
+        320,
+        144
+      ],
+      "anchor": [
+        160,
+        144
+      ],
+      "visibleRect": [
+        6,
+        9,
+        308,
+        135
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        0,
+        320,
+        192
+      ],
+      "sheetRect": [
+        6,
+        53,
+        308,
+        135
+      ],
+      "sheetAnchor": [
+        160,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L02",
+      "name": "飞船残骸·尾部引擎",
+      "placement": "落地",
+      "image": "散图/大件/L02_飞船残骸·尾部引擎.png",
+      "size": [
+        288,
+        192
+      ],
+      "anchor": [
+        144,
+        192
+      ],
+      "visibleRect": [
+        4,
+        13,
+        279,
+        179
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        0,
+        320,
+        192
+      ],
+      "sheetRect": [
+        340,
+        9,
+        279,
+        179
+      ],
+      "sheetAnchor": [
+        480,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L03",
+      "name": "失联卫星",
+      "placement": "远景",
+      "image": "散图/大件/L03_失联卫星.png",
+      "size": [
+        176,
+        96
+      ],
+      "anchor": [
+        88,
+        48
+      ],
+      "visibleRect": [
+        0,
+        0,
+        176,
+        96
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        192,
+        320,
+        192
+      ],
+      "sheetRect": [
+        72,
+        240,
+        176,
+        96
+      ],
+      "sheetAnchor": [
+        160,
+        288
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L04",
+      "name": "紫晶陨岩",
+      "placement": "落地",
+      "image": "散图/大件/L04_紫晶陨岩.png",
+      "size": [
+        224,
+        128
+      ],
+      "anchor": [
+        112,
+        128
+      ],
+      "visibleRect": [
+        4,
+        9,
+        216,
+        119
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        192,
+        320,
+        192
+      ],
+      "sheetRect": [
+        372,
+        261,
+        216,
+        119
+      ],
+      "sheetAnchor": [
+        480,
+        380
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L05",
+      "name": "抛锚月球车",
+      "placement": "落地",
+      "image": "散图/大件/L05_抛锚月球车.png",
+      "size": [
+        208,
+        112
+      ],
+      "anchor": [
+        104,
+        112
+      ],
+      "visibleRect": [
+        5,
+        7,
+        198,
+        105
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        384,
+        320,
+        192
+      ],
+      "sheetRect": [
+        61,
+        467,
+        198,
+        105
+      ],
+      "sheetAnchor": [
+        160,
+        572
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L06",
+      "name": "断裂空间站环廊",
+      "placement": "落地",
+      "image": "散图/大件/L06_断裂空间站环廊.png",
+      "size": [
+        304,
+        176
+      ],
+      "anchor": [
+        152,
+        176
+      ],
+      "visibleRect": [
+        5,
+        8,
+        294,
+        168
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        384,
+        320,
+        192
+      ],
+      "sheetRect": [
+        333,
+        404,
+        294,
+        168
+      ],
+      "sheetAnchor": [
+        480,
+        572
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L07",
+      "name": "破损温室",
+      "placement": "落地",
+      "image": "散图/大件/L07_破损温室.png",
+      "size": [
+        272,
+        112
+      ],
+      "anchor": [
+        136,
+        112
+      ],
+      "visibleRect": [
+        2,
+        6,
+        268,
+        106
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        576,
+        320,
+        192
+      ],
+      "sheetRect": [
+        26,
+        658,
+        268,
+        106
+      ],
+      "sheetAnchor": [
+        160,
+        764
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L08",
+      "name": "倾倒逃生舱",
+      "placement": "落地",
+      "image": "散图/大件/L08_倾倒逃生舱.png",
+      "size": [
+        176,
+        96
+      ],
+      "anchor": [
+        88,
+        96
+      ],
+      "visibleRect": [
+        2,
+        7,
+        171,
+        89
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        576,
+        320,
+        192
+      ],
+      "sheetRect": [
+        394,
+        675,
+        171,
+        89
+      ],
+      "sheetAnchor": [
+        480,
+        764
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L09",
+      "name": "受损雷达碟",
+      "placement": "落地",
+      "image": "散图/大件/L09_受损雷达碟.png",
+      "size": [
+        176,
+        176
+      ],
+      "anchor": [
+        88,
+        176
+      ],
+      "visibleRect": [
+        1,
+        1,
+        173,
+        175
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        768,
+        320,
+        192
+      ],
+      "sheetRect": [
+        73,
+        781,
+        173,
+        175
+      ],
+      "sheetAnchor": [
+        160,
+        956
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L10",
+      "name": "双联培养舱",
+      "placement": "落地",
+      "image": "散图/大件/L10_双联培养舱.png",
+      "size": [
+        208,
+        144
+      ],
+      "anchor": [
+        104,
+        144
+      ],
+      "visibleRect": [
+        1,
+        15,
+        206,
+        129
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        768,
+        320,
+        192
+      ],
+      "sheetRect": [
+        377,
+        827,
+        206,
+        129
+      ],
+      "sheetAnchor": [
+        480,
+        956
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S01",
+      "name": "裂纹头盔",
+      "placement": "落地",
+      "image": "散图/小件/S01_裂纹头盔.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        0,
+        2,
+        32,
+        30
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        16,
+        30,
+        32,
+        30
+      ],
+      "sheetAnchor": [
+        32,
+        60
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S02",
+      "name": "紫晶簇",
+      "placement": "落地",
+      "image": "散图/小件/S02_紫晶簇.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        2,
+        3,
+        28,
+        29
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        82,
+        31,
+        28,
+        29
+      ],
+      "sheetAnchor": [
+        96,
+        60
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S03",
+      "name": "岩芯样本筒",
+      "placement": "落地",
+      "image": "散图/小件/S03_岩芯样本筒.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "visibleRect": [
+        1,
+        7,
+        14,
+        25
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        153,
+        35,
+        14,
+        25
+      ],
+      "sheetAnchor": [
+        160,
+        60
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S04",
+      "name": "勘测三脚架",
+      "placement": "落地",
+      "image": "散图/小件/S04_勘测三脚架.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "visibleRect": [
+        2,
+        5,
+        28,
+        43
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        210,
+        17,
+        28,
+        43
+      ],
+      "sheetAnchor": [
+        224,
+        60
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S05",
+      "name": "裸露线束",
+      "placement": "贴墙",
+      "image": "散图/小件/S05_裸露线束.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "visibleRect": [
+        5,
+        7,
+        37,
+        34
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        13,
+        79,
+        37,
+        34
+      ],
+      "sheetAnchor": [
+        32,
+        96
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S06",
+      "name": "碎屏终端",
+      "placement": "贴墙",
+      "image": "散图/小件/S06_碎屏终端.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        16
+      ],
+      "visibleRect": [
+        4,
+        1,
+        39,
+        29
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        76,
+        81,
+        39,
+        29
+      ],
+      "sheetAnchor": [
+        96,
+        96
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S07",
+      "name": "隔热箔包",
+      "placement": "落地",
+      "image": "散图/小件/S07_隔热箔包.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        1,
+        8,
+        30,
+        24
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        145,
+        100,
+        30,
+        24
+      ],
+      "sheetAnchor": [
+        160,
+        124
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S08",
+      "name": "太空靴",
+      "placement": "落地",
+      "image": "散图/小件/S08_太空靴.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        4,
+        9,
+        24,
+        23
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        212,
+        101,
+        24,
+        23
+      ],
+      "sheetAnchor": [
+        224,
+        124
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S09",
+      "name": "破裂外装甲",
+      "placement": "落地",
+      "image": "散图/小件/S09_破裂外装甲.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "visibleRect": [
+        0,
+        5,
+        47,
+        43
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        8,
+        145,
+        47,
+        43
+      ],
+      "sheetAnchor": [
+        32,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S10",
+      "name": "冰蓝晶枝",
+      "placement": "落地",
+      "image": "散图/小件/S10_冰蓝晶枝.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        1,
+        0,
+        30,
+        32
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        81,
+        156,
+        30,
+        32
+      ],
+      "sheetAnchor": [
+        96,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S11",
+      "name": "凹坑陨石",
+      "placement": "落地",
+      "image": "散图/小件/S11_凹坑陨石.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "visibleRect": [
+        7,
+        0,
+        34,
+        32
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        143,
+        156,
+        34,
+        32
+      ],
+      "sheetAnchor": [
+        160,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S12",
+      "name": "太阳能板碎片",
+      "placement": "落地",
+      "image": "散图/小件/S12_太阳能板碎片.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "visibleRect": [
+        2,
+        2,
+        44,
+        30
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        202,
+        158,
+        44,
+        30
+      ],
+      "sheetAnchor": [
+        224,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S13",
+      "name": "破损舷窗",
+      "placement": "贴墙",
+      "image": "散图/小件/S13_破损舷窗.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "visibleRect": [
+        1,
+        1,
+        45,
+        46
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        9,
+        201,
+        45,
+        46
+      ],
+      "sheetAnchor": [
+        32,
+        224
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S14",
+      "name": "电路板",
+      "placement": "落地",
+      "image": "散图/小件/S14_电路板.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        3,
+        14,
+        25,
+        18
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        83,
+        234,
+        25,
+        18
+      ],
+      "sheetAnchor": [
+        96,
+        252
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S15",
+      "name": "紫纹螺壳",
+      "placement": "落地",
+      "image": "散图/小件/S15_紫纹螺壳.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        2,
+        6,
+        28,
+        26
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        146,
+        226,
+        28,
+        26
+      ],
+      "sheetAnchor": [
+        160,
+        252
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S16",
+      "name": "通风弯管",
+      "placement": "贴墙",
+      "image": "散图/小件/S16_通风弯管.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        0,
+        2,
+        31,
+        28
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        208,
+        210,
+        31,
+        28
+      ],
+      "sheetAnchor": [
+        224,
+        224
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S17",
+      "name": "荧光阔叶",
+      "placement": "落地",
+      "image": "散图/小件/S17_荧光阔叶.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "visibleRect": [
+        0,
+        14,
+        32,
+        34
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        16,
+        282,
+        32,
+        34
+      ],
+      "sheetAnchor": [
+        32,
+        316
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S18",
+      "name": "烧蚀喷口",
+      "placement": "落地",
+      "image": "散图/小件/S18_烧蚀喷口.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "visibleRect": [
+        4,
+        6,
+        39,
+        42
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        76,
+        274,
+        39,
+        42
+      ],
+      "sheetAnchor": [
+        96,
+        316
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S19",
+      "name": "折叠星图",
+      "placement": "贴墙",
+      "image": "散图/小件/S19_折叠星图.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        16
+      ],
+      "visibleRect": [
+        5,
+        1,
+        37,
+        30
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        141,
+        273,
+        37,
+        30
+      ],
+      "sheetAnchor": [
+        160,
+        288
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S20",
+      "name": "黄铜陀螺仪",
+      "placement": "落地",
+      "image": "散图/小件/S20_黄铜陀螺仪.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ],
+      "visibleRect": [
+        0,
+        13,
+        32,
+        35
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        208,
+        281,
+        32,
+        35
+      ],
+      "sheetAnchor": [
+        224,
+        316
+      ],
+      "collision": false,
+      "interactive": false
+    }
+  ]
+}

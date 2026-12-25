@@ -1,0 +1,1178 @@
+{
+  "style": "林木树屋",
+  "grid": 16,
+  "characterHeight": 42,
+  "origin": "top-left",
+  "sprites": [
+    {
+      "id": "L01",
+      "name": "苔藓空心木",
+      "placement": "落地",
+      "image": "散图/大件/L01_苔藓空心木.png",
+      "size": [
+        192,
+        96
+      ],
+      "anchor": [
+        96,
+        96
+      ],
+      "visibleRect": [
+        0,
+        1,
+        192,
+        95
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        0,
+        320,
+        192
+      ],
+      "sheetRect": [
+        64,
+        93,
+        192,
+        95
+      ],
+      "sheetAnchor": [
+        160,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L02",
+      "name": "层菌老桩",
+      "placement": "落地",
+      "image": "散图/大件/L02_层菌老桩.png",
+      "size": [
+        176,
+        112
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "visibleRect": [
+        5,
+        7,
+        165,
+        105
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        0,
+        320,
+        192
+      ],
+      "sheetRect": [
+        397,
+        83,
+        165,
+        105
+      ],
+      "sheetAnchor": [
+        480,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L03",
+      "name": "覆藤水车",
+      "placement": "落地",
+      "image": "散图/大件/L03_覆藤水车.png",
+      "size": [
+        240,
+        160
+      ],
+      "anchor": [
+        120,
+        160
+      ],
+      "visibleRect": [
+        0,
+        11,
+        239,
+        149
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        192,
+        320,
+        192
+      ],
+      "sheetRect": [
+        40,
+        231,
+        239,
+        149
+      ],
+      "sheetAnchor": [
+        160,
+        380
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L04",
+      "name": "枝杈鸟巢",
+      "placement": "贴墙",
+      "image": "散图/大件/L04_枝杈鸟巢.png",
+      "size": [
+        128,
+        80
+      ],
+      "anchor": [
+        64,
+        40
+      ],
+      "visibleRect": [
+        3,
+        3,
+        122,
+        73
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        192,
+        320,
+        192
+      ],
+      "sheetRect": [
+        419,
+        251,
+        122,
+        73
+      ],
+      "sheetAnchor": [
+        480,
+        288
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L05",
+      "name": "红伞菇丛",
+      "placement": "落地",
+      "image": "散图/大件/L05_红伞菇丛.png",
+      "size": [
+        112,
+        96
+      ],
+      "anchor": [
+        56,
+        96
+      ],
+      "visibleRect": [
+        3,
+        15,
+        105,
+        81
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        384,
+        320,
+        192
+      ],
+      "sheetRect": [
+        107,
+        491,
+        105,
+        81
+      ],
+      "sheetAnchor": [
+        160,
+        572
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L06",
+      "name": "白桦树丛",
+      "placement": "落地",
+      "image": "散图/大件/L06_白桦树丛.png",
+      "size": [
+        240,
+        160
+      ],
+      "anchor": [
+        120,
+        160
+      ],
+      "visibleRect": [
+        6,
+        0,
+        228,
+        160
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        384,
+        320,
+        192
+      ],
+      "sheetRect": [
+        366,
+        412,
+        228,
+        160
+      ],
+      "sheetAnchor": [
+        480,
+        572
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L07",
+      "name": "百合垂枝",
+      "placement": "悬挂",
+      "image": "散图/大件/L07_百合垂枝.png",
+      "size": [
+        192,
+        112
+      ],
+      "anchor": [
+        96,
+        0
+      ],
+      "visibleRect": [
+        3,
+        0,
+        186,
+        100
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        576,
+        320,
+        192
+      ],
+      "sheetRect": [
+        67,
+        580,
+        186,
+        100
+      ],
+      "sheetAnchor": [
+        160,
+        580
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L08",
+      "name": "野花木椅",
+      "placement": "落地",
+      "image": "散图/大件/L08_野花木椅.png",
+      "size": [
+        144,
+        96
+      ],
+      "anchor": [
+        72,
+        96
+      ],
+      "visibleRect": [
+        5,
+        12,
+        134,
+        84
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        576,
+        320,
+        192
+      ],
+      "sheetRect": [
+        413,
+        680,
+        134,
+        84
+      ],
+      "sheetAnchor": [
+        480,
+        764
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L09",
+      "name": "橡果小屋",
+      "placement": "落地",
+      "image": "散图/大件/L09_橡果小屋.png",
+      "size": [
+        160,
+        128
+      ],
+      "anchor": [
+        80,
+        128
+      ],
+      "visibleRect": [
+        6,
+        15,
+        147,
+        113
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        768,
+        320,
+        192
+      ],
+      "sheetRect": [
+        86,
+        843,
+        147,
+        113
+      ],
+      "sheetAnchor": [
+        160,
+        956
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L10",
+      "name": "蔷薇蜂箱",
+      "placement": "落地",
+      "image": "散图/大件/L10_蔷薇蜂箱.png",
+      "size": [
+        144,
+        96
+      ],
+      "anchor": [
+        72,
+        96
+      ],
+      "visibleRect": [
+        2,
+        5,
+        139,
+        91
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        768,
+        320,
+        192
+      ],
+      "sheetRect": [
+        410,
+        865,
+        139,
+        91
+      ],
+      "sheetAnchor": [
+        480,
+        956
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S01",
+      "name": "卷叶蕨",
+      "placement": "落地",
+      "image": "散图/小件/S01_卷叶蕨.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "visibleRect": [
+        6,
+        15,
+        35,
+        33
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        14,
+        27,
+        35,
+        33
+      ],
+      "sheetAnchor": [
+        32,
+        60
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S02",
+      "name": "带叶橡果",
+      "placement": "落地",
+      "image": "散图/小件/S02_带叶橡果.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        5,
+        12,
+        21,
+        20
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        85,
+        40,
+        21,
+        20
+      ],
+      "sheetAnchor": [
+        96,
+        60
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S03",
+      "name": "金黄菌簇",
+      "placement": "落地",
+      "image": "散图/小件/S03_金黄菌簇.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        3,
+        9,
+        26,
+        23
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        147,
+        37,
+        26,
+        23
+      ],
+      "sheetAnchor": [
+        160,
+        60
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S04",
+      "name": "覆苔石",
+      "placement": "落地",
+      "image": "散图/小件/S04_覆苔石.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "visibleRect": [
+        6,
+        7,
+        36,
+        25
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        206,
+        35,
+        36,
+        25
+      ],
+      "sheetAnchor": [
+        224,
+        60
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S05",
+      "name": "蓝铃花",
+      "placement": "落地",
+      "image": "散图/小件/S05_蓝铃花.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "visibleRect": [
+        7,
+        13,
+        33,
+        35
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        15,
+        89,
+        33,
+        35
+      ],
+      "sheetAnchor": [
+        32,
+        124
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S06",
+      "name": "松果",
+      "placement": "落地",
+      "image": "散图/小件/S06_松果.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        7,
+        12,
+        18,
+        20
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        87,
+        104,
+        18,
+        20
+      ],
+      "sheetAnchor": [
+        96,
+        124
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S07",
+      "name": "红点伞菇",
+      "placement": "落地",
+      "image": "散图/小件/S07_红点伞菇.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        5,
+        8,
+        21,
+        24
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        149,
+        100,
+        21,
+        24
+      ],
+      "sheetAnchor": [
+        160,
+        124
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S08",
+      "name": "白桦枝",
+      "placement": "贴墙",
+      "image": "散图/小件/S08_白桦枝.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "visibleRect": [
+        6,
+        6,
+        35,
+        35
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        206,
+        78,
+        35,
+        35
+      ],
+      "sheetAnchor": [
+        224,
+        96
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S09",
+      "name": "绿顶鸟屋",
+      "placement": "悬挂",
+      "image": "散图/小件/S09_绿顶鸟屋.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        0
+      ],
+      "visibleRect": [
+        0,
+        0,
+        32,
+        33
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        16,
+        132,
+        32,
+        33
+      ],
+      "sheetAnchor": [
+        32,
+        132
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S10",
+      "name": "红浆果枝",
+      "placement": "贴墙",
+      "image": "散图/小件/S10_红浆果枝.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        0,
+        0,
+        32,
+        31
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        80,
+        144,
+        32,
+        31
+      ],
+      "sheetAnchor": [
+        96,
+        160
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S11",
+      "name": "金枫叶",
+      "placement": "远景",
+      "image": "散图/小件/S11_金枫叶.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        5,
+        5,
+        21,
+        21
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        149,
+        149,
+        21,
+        21
+      ],
+      "sheetAnchor": [
+        160,
+        160
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S12",
+      "name": "年轮树桩",
+      "placement": "落地",
+      "image": "散图/小件/S12_年轮树桩.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "visibleRect": [
+        2,
+        13,
+        44,
+        35
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        202,
+        153,
+        44,
+        35
+      ],
+      "sheetAnchor": [
+        224,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S13",
+      "name": "结穗草",
+      "placement": "落地",
+      "image": "散图/小件/S13_结穗草.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        0,
+        3,
+        31,
+        29
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        16,
+        223,
+        31,
+        29
+      ],
+      "sheetAnchor": [
+        32,
+        252
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S14",
+      "name": "琥珀树皮",
+      "placement": "贴墙",
+      "image": "散图/小件/S14_琥珀树皮.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        3,
+        0,
+        26,
+        32
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        83,
+        208,
+        26,
+        32
+      ],
+      "sheetAnchor": [
+        96,
+        224
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S15",
+      "name": "白铃兰",
+      "placement": "落地",
+      "image": "散图/小件/S15_白铃兰.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        1,
+        5,
+        29,
+        27
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        145,
+        225,
+        29,
+        27
+      ],
+      "sheetAnchor": [
+        160,
+        252
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S16",
+      "name": "螺纹空壳",
+      "placement": "落地",
+      "image": "散图/小件/S16_螺纹空壳.png",
+      "size": [
+        32,
+        16
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        6,
+        1,
+        20,
+        15
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        214,
+        237,
+        20,
+        15
+      ],
+      "sheetAnchor": [
+        224,
+        252
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S17",
+      "name": "白桦皮卷",
+      "placement": "落地",
+      "image": "散图/小件/S17_白桦皮卷.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "visibleRect": [
+        0,
+        8,
+        16,
+        24
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        24,
+        292,
+        16,
+        24
+      ],
+      "sheetAnchor": [
+        32,
+        316
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S18",
+      "name": "蓝羽",
+      "placement": "远景",
+      "image": "散图/小件/S18_蓝羽.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        7,
+        5,
+        17,
+        22
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        87,
+        277,
+        17,
+        22
+      ],
+      "sheetAnchor": [
+        96,
+        288
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S19",
+      "name": "紫层菌",
+      "placement": "贴墙",
+      "image": "散图/小件/S19_紫层菌.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        1,
+        1,
+        29,
+        30
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        145,
+        273,
+        29,
+        30
+      ],
+      "sheetAnchor": [
+        160,
+        288
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S20",
+      "name": "双卵鸟巢",
+      "placement": "落地",
+      "image": "散图/小件/S20_双卵鸟巢.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        0,
+        5,
+        31,
+        27
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        208,
+        289,
+        31,
+        27
+      ],
+      "sheetAnchor": [
+        224,
+        316
+      ],
+      "collision": false,
+      "interactive": false
+    }
+  ]
+}

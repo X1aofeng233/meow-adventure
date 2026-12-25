@@ -1,0 +1,41 @@
+{
+  "id": "A071",
+  "name": "荡藤横扫",
+  "tag": "新增关键姿势",
+  "sheet": "03_Boss/林木树屋/B02_老吴猫/扩展动作/荡藤横扫/图集.png",
+  "width": 208,
+  "height": 152,
+  "cols": 3,
+  "count": 3,
+  "ms": [
+    1000,
+    650,
+    200
+  ],
+  "durationMs": 1850,
+  "loop": false,
+  "labels": [
+    "抓藤",
+    "横扫",
+    "收腿"
+  ],
+  "events": [
+    {
+      "atMs": 1000,
+      "frame": 2,
+      "event": "横扫"
+    }
+  ],
+  "pivot": [
+    104,
+    144
+  ],
+  "actor": "B02",
+  "frames": [
+    "03_Boss/林木树屋/B02_老吴猫/扩展动作/荡藤横扫/逐帧/01.png",
+    "03_Boss/林木树屋/B02_老吴猫/扩展动作/荡藤横扫/逐帧/02.png",
+    "03_Boss/林木树屋/B02_老吴猫/扩展动作/荡藤横扫/逐帧/03.png"
+  ],
+  "meta": "03_Boss/林木树屋/B02_老吴猫/扩展动作/荡藤横扫/帧表.json",
+  "asepriteFromPack": "09_Aseprite工程/03_Boss/A071_B02_荡藤横扫.aseprite"
+}

@@ -1,0 +1,736 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "铆钢工业 · 平台和台阶",
+  "spacing": 0,
+  "margin": 0,
+  "columns": 12,
+  "tilecount": 72,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "imagewidth": 192,
+  "imageheight": 96,
+  "image": "walk.png",
+  "tiles": [
+    {
+      "id": 0,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 单向独立"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 单向左端"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 单向中段"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 单向右端"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 实体独立"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 实体左端"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 实体中段"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 实体右端"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 悬阶右升"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 悬阶左升"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 实阶右升"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧铜 · 实阶左升"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 单向独立"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 单向左端"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 单向中段"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 单向右端"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 实体独立"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 实体左端"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 实体中段"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 实体右端"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 悬阶右升"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 悬阶左升"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 实阶右升"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铸钢 · 实阶左升"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 单向独立"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 单向左端"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 单向中段"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 单向右端"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 实体独立"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 实体左端"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 实体中段"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 实体右端"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 悬阶右升"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 悬阶左升"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 实阶右升"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿 · 实阶左升"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 单向独立"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 单向左端"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 单向中段"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 单向右端"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 实体独立"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 实体左端"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 实体中段"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 实体右端"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 悬阶右升"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 悬阶左升"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 实阶右升"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "筋板 · 实阶左升"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 单向独立"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 单向左端"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 单向中段"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 单向右端"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 实体独立"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 实体左端"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 实体中段"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 实体右端"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 悬阶右升"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 悬阶左升"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 实阶右升"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "耐火砖 · 实阶左升"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 单向独立"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 单向左端"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 单向中段"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 单向右端"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 实体独立"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 实体左端"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 实体中段"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 实体右端"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 悬阶右升"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 悬阶左升"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 实阶右升"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "格栅 · 实阶左升"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "铆钢工业 · 基础块",
+  "spacing": 0,
+  "margin": 0,
+  "columns": 6,
+  "tilecount": 18,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "imagewidth": 96,
+  "imageheight": 48,
+  "image": "base.png",
+  "tiles": [
+    {
+      "id": 0,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "炉窑砖"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铁蓝装板"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "旧轧铜板"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "深槽立铁"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "烟煤耐火砖"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "罐皮波纹板"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "绿铜折瓦"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暖炉格窗"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "黑黄斜纹"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜排压条"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钢制格栅"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜绿锈面"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铆接交撑"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "灰烬砖墙"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱形铁网"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "烟蓝厂窗"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "粗砂混凝土"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铅灰筋板"
+        }
+      ]
+    }
+  ]
+}

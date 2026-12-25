@@ -1,0 +1,1009 @@
+{
+  "type": "tileset",
+  "name": "星晶科幻装饰",
+  "version": "1.10",
+  "columns": 0,
+  "tilecount": 30,
+  "tilewidth": 320,
+  "tileheight": 192,
+  "margin": 0,
+  "spacing": 0,
+  "grid": {
+    "orientation": "orthogonal",
+    "width": 16,
+    "height": 16
+  },
+  "objectalignment": "bottom",
+  "tiles": [
+    {
+      "id": 0,
+      "image": "散图/大件/L01_飞船残骸·驾驶舱.png",
+      "imagewidth": 320,
+      "imageheight": 144,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "飞船残骸·驾驶舱"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L01"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "image": "散图/大件/L02_飞船残骸·尾部引擎.png",
+      "imagewidth": 288,
+      "imageheight": 192,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "飞船残骸·尾部引擎"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L02"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "image": "散图/大件/L03_失联卫星.png",
+      "imagewidth": 176,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "失联卫星"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L03"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "远景"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "image": "散图/大件/L04_紫晶陨岩.png",
+      "imagewidth": 224,
+      "imageheight": 128,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "紫晶陨岩"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L04"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "image": "散图/大件/L05_抛锚月球车.png",
+      "imagewidth": 208,
+      "imageheight": 112,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "抛锚月球车"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L05"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "image": "散图/大件/L06_断裂空间站环廊.png",
+      "imagewidth": 304,
+      "imageheight": 176,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "断裂空间站环廊"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L06"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "image": "散图/大件/L07_破损温室.png",
+      "imagewidth": 272,
+      "imageheight": 112,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "破损温室"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L07"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "image": "散图/大件/L08_倾倒逃生舱.png",
+      "imagewidth": 176,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "倾倒逃生舱"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L08"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "image": "散图/大件/L09_受损雷达碟.png",
+      "imagewidth": 176,
+      "imageheight": 176,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "受损雷达碟"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L09"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "image": "散图/大件/L10_双联培养舱.png",
+      "imagewidth": 208,
+      "imageheight": 144,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "双联培养舱"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L10"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "image": "散图/小件/S01_裂纹头盔.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "裂纹头盔"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S01"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "image": "散图/小件/S02_紫晶簇.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "紫晶簇"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S02"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "image": "散图/小件/S03_岩芯样本筒.png",
+      "imagewidth": 16,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "岩芯样本筒"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S03"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "image": "散图/小件/S04_勘测三脚架.png",
+      "imagewidth": 32,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "勘测三脚架"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S04"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "image": "散图/小件/S05_裸露线束.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "裸露线束"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S05"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "image": "散图/小件/S06_碎屏终端.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "碎屏终端"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S06"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "image": "散图/小件/S07_隔热箔包.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "隔热箔包"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S07"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "image": "散图/小件/S08_太空靴.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "太空靴"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S08"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "image": "散图/小件/S09_破裂外装甲.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "破裂外装甲"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S09"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "image": "散图/小件/S10_冰蓝晶枝.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "冰蓝晶枝"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S10"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "image": "散图/小件/S11_凹坑陨石.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "凹坑陨石"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S11"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "image": "散图/小件/S12_太阳能板碎片.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "太阳能板碎片"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S12"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "image": "散图/小件/S13_破损舷窗.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "破损舷窗"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S13"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "image": "散图/小件/S14_电路板.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "电路板"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S14"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "image": "散图/小件/S15_紫纹螺壳.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "紫纹螺壳"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S15"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "image": "散图/小件/S16_通风弯管.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "通风弯管"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S16"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "image": "散图/小件/S17_荧光阔叶.png",
+      "imagewidth": 32,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "荧光阔叶"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S17"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "image": "散图/小件/S18_烧蚀喷口.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "烧蚀喷口"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S18"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "image": "散图/小件/S19_折叠星图.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "折叠星图"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S19"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "image": "散图/小件/S20_黄铜陀螺仪.png",
+      "imagewidth": 32,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "黄铜陀螺仪"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S20"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    }
+  ]
+}

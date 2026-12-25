@@ -1,0 +1,1009 @@
+{
+  "type": "tileset",
+  "name": "林木树屋装饰",
+  "version": "1.10",
+  "columns": 0,
+  "tilecount": 30,
+  "tilewidth": 240,
+  "tileheight": 160,
+  "margin": 0,
+  "spacing": 0,
+  "grid": {
+    "orientation": "orthogonal",
+    "width": 16,
+    "height": 16
+  },
+  "objectalignment": "bottom",
+  "tiles": [
+    {
+      "id": 0,
+      "image": "散图/大件/L01_苔藓空心木.png",
+      "imagewidth": 192,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "苔藓空心木"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L01"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "image": "散图/大件/L02_层菌老桩.png",
+      "imagewidth": 176,
+      "imageheight": 112,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "层菌老桩"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L02"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "image": "散图/大件/L03_覆藤水车.png",
+      "imagewidth": 240,
+      "imageheight": 160,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "覆藤水车"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L03"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "image": "散图/大件/L04_枝杈鸟巢.png",
+      "imagewidth": 128,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "枝杈鸟巢"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L04"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "image": "散图/大件/L05_红伞菇丛.png",
+      "imagewidth": 112,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "红伞菇丛"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L05"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "image": "散图/大件/L06_白桦树丛.png",
+      "imagewidth": 240,
+      "imageheight": 160,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "白桦树丛"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L06"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "image": "散图/大件/L07_百合垂枝.png",
+      "imagewidth": 192,
+      "imageheight": 112,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "百合垂枝"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L07"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "悬挂"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "image": "散图/大件/L08_野花木椅.png",
+      "imagewidth": 144,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "野花木椅"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L08"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "image": "散图/大件/L09_橡果小屋.png",
+      "imagewidth": 160,
+      "imageheight": 128,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "橡果小屋"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L09"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "image": "散图/大件/L10_蔷薇蜂箱.png",
+      "imagewidth": 144,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "蔷薇蜂箱"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L10"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "image": "散图/小件/S01_卷叶蕨.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "卷叶蕨"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S01"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "image": "散图/小件/S02_带叶橡果.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "带叶橡果"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S02"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "image": "散图/小件/S03_金黄菌簇.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "金黄菌簇"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S03"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "image": "散图/小件/S04_覆苔石.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "覆苔石"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S04"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "image": "散图/小件/S05_蓝铃花.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "蓝铃花"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S05"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "image": "散图/小件/S06_松果.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "松果"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S06"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "image": "散图/小件/S07_红点伞菇.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "红点伞菇"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S07"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "image": "散图/小件/S08_白桦枝.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "白桦枝"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S08"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "image": "散图/小件/S09_绿顶鸟屋.png",
+      "imagewidth": 32,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "绿顶鸟屋"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S09"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "悬挂"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "image": "散图/小件/S10_红浆果枝.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "红浆果枝"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S10"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "image": "散图/小件/S11_金枫叶.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "金枫叶"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S11"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "远景"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "image": "散图/小件/S12_年轮树桩.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "年轮树桩"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S12"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "image": "散图/小件/S13_结穗草.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "结穗草"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S13"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "image": "散图/小件/S14_琥珀树皮.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "琥珀树皮"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S14"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "image": "散图/小件/S15_白铃兰.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "白铃兰"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S15"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "image": "散图/小件/S16_螺纹空壳.png",
+      "imagewidth": 32,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "螺纹空壳"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S16"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "image": "散图/小件/S17_白桦皮卷.png",
+      "imagewidth": 16,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "白桦皮卷"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S17"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "image": "散图/小件/S18_蓝羽.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "蓝羽"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S18"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "远景"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "image": "散图/小件/S19_紫层菌.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "紫层菌"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S19"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "image": "散图/小件/S20_双卵鸟巢.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "双卵鸟巢"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S20"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    }
+  ]
+}

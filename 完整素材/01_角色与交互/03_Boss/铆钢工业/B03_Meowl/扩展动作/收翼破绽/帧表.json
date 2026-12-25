@@ -1,0 +1,29 @@
+{
+  "id": "A075",
+  "name": "收翼破绽",
+  "tag": "新增关键姿势",
+  "sheet": "03_Boss/铆钢工业/B03_Meowl/扩展动作/收翼破绽/图集.png",
+  "width": 208,
+  "height": 152,
+  "cols": 1,
+  "count": 1,
+  "ms": [
+    2500
+  ],
+  "durationMs": 2500,
+  "loop": false,
+  "labels": [
+    "收翼"
+  ],
+  "events": [],
+  "pivot": [
+    104,
+    144
+  ],
+  "actor": "B03",
+  "frames": [
+    "03_Boss/铆钢工业/B03_Meowl/扩展动作/收翼破绽/逐帧/01.png"
+  ],
+  "meta": "03_Boss/铆钢工业/B03_Meowl/扩展动作/收翼破绽/帧表.json",
+  "asepriteFromPack": "09_Aseprite工程/03_Boss/A075_B03_收翼破绽.aseprite"
+}
