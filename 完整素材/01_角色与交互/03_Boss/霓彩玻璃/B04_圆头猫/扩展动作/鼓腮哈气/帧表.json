@@ -1,0 +1,38 @@
+{
+  "id": "A077",
+  "name": "鼓腮哈气",
+  "tag": "新增关键姿势",
+  "sheet": "03_Boss/霓彩玻璃/B04_圆头猫/扩展动作/鼓腮哈气/图集.png",
+  "width": 208,
+  "height": 152,
+  "cols": 2,
+  "count": 2,
+  "ms": [
+    800,
+    350
+  ],
+  "durationMs": 1150,
+  "loop": false,
+  "labels": [
+    "鼓腮",
+    "吹气"
+  ],
+  "events": [
+    {
+      "atMs": 800,
+      "frame": 2,
+      "event": "气环"
+    }
+  ],
+  "pivot": [
+    104,
+    144
+  ],
+  "actor": "B04",
+  "frames": [
+    "03_Boss/霓彩玻璃/B04_圆头猫/扩展动作/鼓腮哈气/逐帧/01.png",
+    "03_Boss/霓彩玻璃/B04_圆头猫/扩展动作/鼓腮哈气/逐帧/02.png"
+  ],
+  "meta": "03_Boss/霓彩玻璃/B04_圆头猫/扩展动作/鼓腮哈气/帧表.json",
+  "asepriteFromPack": "09_Aseprite工程/03_Boss/A077_B04_鼓腮哈气.aseprite"
+}

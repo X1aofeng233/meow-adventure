@@ -1,0 +1,41 @@
+{
+  "id": "A074",
+  "name": "折返掠翼",
+  "tag": "新增关键姿势",
+  "sheet": "03_Boss/铆钢工业/B03_Meowl/扩展动作/折返掠翼/图集.png",
+  "width": 208,
+  "height": 152,
+  "cols": 3,
+  "count": 3,
+  "ms": [
+    900,
+    650,
+    700
+  ],
+  "durationMs": 2250,
+  "loop": false,
+  "labels": [
+    "抬翼",
+    "平掠",
+    "转向"
+  ],
+  "events": [
+    {
+      "atMs": 900,
+      "frame": 2,
+      "event": "平掠"
+    }
+  ],
+  "pivot": [
+    104,
+    144
+  ],
+  "actor": "B03",
+  "frames": [
+    "03_Boss/铆钢工业/B03_Meowl/扩展动作/折返掠翼/逐帧/01.png",
+    "03_Boss/铆钢工业/B03_Meowl/扩展动作/折返掠翼/逐帧/02.png",
+    "03_Boss/铆钢工业/B03_Meowl/扩展动作/折返掠翼/逐帧/03.png"
+  ],
+  "meta": "03_Boss/铆钢工业/B03_Meowl/扩展动作/折返掠翼/帧表.json",
+  "asepriteFromPack": "09_Aseprite工程/03_Boss/A074_B03_折返掠翼.aseprite"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "A072",
+  "name": "亮枝陷爪",
+  "tag": "新增关键姿势",
+  "sheet": "03_Boss/林木树屋/B02_老吴猫/扩展动作/亮枝陷爪/图集.png",
+  "width": 208,
+  "height": 152,
+  "cols": 1,
+  "count": 1,
+  "ms": [
+    2600
+  ],
+  "durationMs": 2600,
+  "loop": false,
+  "labels": [
+    "陷爪"
+  ],
+  "events": [],
+  "pivot": [
+    104,
+    144
+  ],
+  "actor": "B02",
+  "frames": [
+    "03_Boss/林木树屋/B02_老吴猫/扩展动作/亮枝陷爪/逐帧/01.png"
+  ],
+  "meta": "03_Boss/林木树屋/B02_老吴猫/扩展动作/亮枝陷爪/帧表.json",
+  "asepriteFromPack": "09_Aseprite工程/03_Boss/A072_B02_亮枝陷爪.aseprite"
+}

@@ -1,0 +1,40 @@
+﻿原包历史记录
+
+以下保留来稿中的原始制作记录。这次精修的范围、工具和接入方法见总包的使用说明。
+
+美术生成记录
+
+使用 OpenAI imagegen 生成新增角色姿势，按透明区域拆帧，Node.js 完成图集排列、逐帧特效、预览和 WAV 合成。
+
+商人造型参考 C03 哈基米德和 E01 围裙狸花猫。主角参考 C01。首领参考五位既有角色图。
+以下原始绘图提示词中的药师与工匠描述仅用于区分服饰。N01 至 N10 每位商人都出售猫薄荷和装备。
+
+以下为三次生成所用提示词。
+
+十位商人
+Use case: stylized-concept. Produce ONE production-ready, fully transparent PNG GAME SPRITE ATLAS for the same game as the two supplied sprites. A tall portrait sheet with EXACTLY TEN separate original FULL BODY friendly feline shopkeeper sprites precisely 2 columns by 5 rows, equally spaced. Each invisible cell has a single cat centered on a transparent background with a wide transparent margin. All ten are the same scale, complete tail and paws visible. No inscriptions, no letters, no gridlines, no panels, no ground or shadows, no scenery or stalls. No touching between sprites. The provided two images are style and anatomy references. Match their richly detailed retro 16-bit pixel-art language, squared-off pixel clusters, fine near-black continuous outlines, hand-shaped pixel highlights, limited palettes, 3-5 stepped tones per material. Strictly match the guide's actual cat proportions: all four feet planted on ground, whiskers, expressive big heads, curved tails, short-legged quadrupedal cats, charming faces and welcoming open eyes. Absolutely no bipedal characters. Each design has a unique fur color, ears, face and silhouette. Outfit and a few small attached tools only.
+Composition for 2 columns x 5 rows: left column herbalist healers stand facing RIGHT, each with a very recognizable bunch of fresh green catnip or green potion at the chest. Right column equipment outfitters face LEFT, carrying handmade accessories or armor on their backs. Each pair looks toward the blank vertical gutter, can be separated easily. Tails always on outside, away from central gap.
+Top row: left cream calico with a small teal twisted headscarf, coral red apron, catnip in bamboo pannier. Right espresso-brown tuxedo cat in muted turquoise brocade vest, vermilion sash and brass buckle, golden sewing spool on its back.
+Second row: left snow white fluffy cat, charming bell-shaped lily-of-the-valley leaf bonnet and flower bud, hanging tiny bottle of green potion. Right cinnamon lynx with tufted ears, dark leaf cape, leather saddlebags with a rolled moss-green belt and a little brass clasp.
+Third row: left blue-grey tabby wearing vintage ivory nurse cap with simple green leaf, leather bib with small green-glass tonic flasks. Right stocky blue-black cat in brass welder goggles pushed up above eyes, worn orange leather coveralls and a riveted shoulder plate.
+Fourth row: left short-haired white cat with lilac patches, vivid hot pink transparent sun visor above eyes, aqua collar and pouch with a green herb. Right angular indigo cat in magenta and cyan neon-trim futuristic jacket with headband and a spool of luminous fiber on its back.
+Bottom row: left midnight-violet long haired cat with star freckles, cream crescent hood and star-shaped gold fastening, little hanging emerald flask. Right elegant silver tabby in pearly space suit with dark seams, cyan gem collar clasp and two angular violet crystal fins on the pack. This last pair is fully visible with bottom transparent margin.
+Keep silhouettes crisp even at 96px high. One atlas only. Exactly five rows of two complete cats, no additional frames or items, consistent hand-pixelled detail.
+
+哈基米关键姿势
+Use case: stylized-concept. Create production sprite sheet PNG for the provided small orange tabby protagonist of a 2D side-scrolling pixel platformer. Strict 4 columns × 4 rows, EXACTLY SIXTEEN isolated sprites, square 1536x1536 canvas on transparent background. All same hero and small uniform scale, generous empty margins of 15% in each equal grid cell on all sides, centered. Keep the exact right-facing slim orange tabby kitten with dark stripes, white chest, white chin, white paws, pale ringed tail tip, amber eyes, dark warm 1px outline. Same side-on orthographic view and pixel art as reference, clear hand-clustered pixels, clean dark contours, readable at 70 pixels. No scenery, no floor, no rope or vines or pipe or other objects, no letters, numbers, labels, lines, UI, shadow, clothing or FX. Fully visible tails, limbs, ears. Genuine different anatomical poses.
+Read left to right; each cell must contain one whole cat alone:
+ROW 1 (vertical free climbing, side view, head up, paws point to right at an INVISIBLE vertical climbing surface): A reaching up with both front paws, B one paw up one knee up, C opposite paw and knee climbing, D paused hanging from front paws with hindlegs dangling.
+ROW 2: A sliding down with all feet braced in front, B kicking away from the wall and looking to the right with legs extended to left, C crouch with nose pressed down towards ground as if entering a tube, D headfirst vertically DIVING DOWN, nose down, tail up, arms extended down.
+ROW 3: A tightly curled cat like a rolling ball, B upward leaping to emerge from a hole with front legs extended up, C landing on front paws, D swiping forward with an extended paw in midair.
+ROW 4: A long horizontal forward dash pose extending both front claws to the right, B powerful paw slam to the ground with one front paw raised, C hang gliding with front legs stretched out looking right, D cheeks puffed eyes squeezed shut blowing with mouth open to right.
+Precise equal grid rhythm and same cat identity in all cells, transparent gutters.
+
+Boss 关键姿势
+Use case: stylized-concept. Generate a transparent production SPRITE SHEET. Portrait 3:5 ratio, EXACTLY 15 complete separate pixel art sprites. Layout three equal COLUMNS by five equal ROWS. Each of the FIVE reference images designates ONE character for one row, in that exact sequence. Side-scroller, same warm dark 1px contour, finely clustered pixel fur, expressive clear strong proportions, natural poses. No text, no FX, no frame borders, no background, no platform, no shadows, no UI. Keep large empty transparent gutters on all sides between cells, center each complete silhouette, scale each evenly to at most 80 percent of its cell. The same original cat in each row must look consistent between poses. Three distinct full body ANIMATION KEY POSES in each row, follow this layout:
+Row 1, the long-necked orange white cat with white chest and long tail of reference 1, FACING RIGHT. 1: crouched gently with neck dipping, 2: sweeping its head low horizontally to right with its neck long like a goose, 3: exhausted lying flat eyes closed with head on forepaws.
+Row 2, the shaggy long-haired gray-and-cream ragdoll cat with blue eyes of reference 2, FACING RIGHT. 1: hanging off a short green vine segment grasped in both front paws, dangling freely, 2: swinging its body and kicking both legs forward while grasping the same vine overhead, 3: slumped head down with forepaws down on ground stuck and tired, no vine.
+Row 3, the cat-faced brown owl of reference 3 with white chest and brown tabby ears, two yellow owl talons and feathery wings, FACING RIGHT. 1: spreading both wings overhead, 2: flying almost horizontally forward with wings back, 3: tired crouched low with eyes closed and wings folded.
+Row 4, very chubby round ginger striped fold-ear cat of reference 4, FACING RIGHT. 1: exaggerated puffy cheeks, 2: mouth open blowing a gust with squinted eyes, 3: worn out sitting low with front legs splayed, tongue out panting, drooping ears.
+Row 5, small mint and dark teal blue striped alien kitten with cream bib and glowing mint dots on TWO THIN HEAD ANTENNAE from reference 5, FACING LEFT. 1: crouch staring ready to pounce, 2: dashing fully extended to the LEFT, 3: bracing its front paws to stop skidding.
+Three sprites across in every row. Keep entire sprites inside the canvas, plenty of margin.

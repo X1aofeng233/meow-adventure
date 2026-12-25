@@ -1,0 +1,2773 @@
+{
+  "version": "1.10",
+  "type": "tileset",
+  "columns": 0,
+  "name": "05_失落喵星",
+  "objectalignment": "topleft",
+  "grid": {
+    "width": 16,
+    "height": 16,
+    "orientation": "orthogonal"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "image": "../01_连铺背墙/W01_月白槽纹.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W01 月白槽纹"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "image": "../01_连铺背墙/W02_紫岩砌层.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W02 紫岩砌层"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "image": "../01_连铺背墙/W03_珍珠陶瓷.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W03 珍珠陶瓷"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "image": "../01_连铺背墙/W04_钛合金壁.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W04 钛合金壁"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "image": "../01_连铺背墙/W05_孔雀石板.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W05 孔雀石板"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "image": "../01_连铺背墙/W06_暗面月岩.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W06 暗面月岩"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "image": "../01_连铺背墙/W07_金线编纹.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W07 金线编纹"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "image": "../01_连铺背墙/W08_月银叠片.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W08 月银叠片"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "image": "../01_连铺背墙/W09_霞光舷窗.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W09 霞光舷窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "image": "../01_连铺背墙/W10_深空骨架.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W10 深空骨架"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "image": "../01_连铺背墙/W11_星蓝鳞面.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W11 星蓝鳞面"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "image": "../01_连铺背墙/W12_象牙舱板.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W12 象牙舱板"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "image": "../01_连铺背墙/W13_导光镶条.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W13 导光镶条"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "image": "../01_连铺背墙/W14_星光长栅.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W14 星光长栅"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "image": "../01_连铺背墙/W15_舱壁分格.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W15 舱壁分格"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "image": "../01_连铺背墙/W16_斜肋甲板.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W16 斜肋甲板"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "image": "../01_连铺背墙/W17_金环月徽.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W17 金环月徽"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "image": "../01_连铺背墙/W18_翡翠折线.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W18 翡翠折线"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "image": "../01_连铺背墙/W19_星穹扇格.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W19 星穹扇格"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "image": "../01_连铺背墙/W20_星间泄光格.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "W20 星间泄光格"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "室内背墙"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "image": "../02_壁板与窗洞/B01_细拱窄窗.png",
+      "imagewidth": 64,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B01 细拱窄窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "image": "../02_壁板与窗洞/B02_高拱主窗.png",
+      "imagewidth": 80,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B02 高拱主窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "image": "../02_壁板与窗洞/B03_横排方窗.png",
+      "imagewidth": 96,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B03 横排方窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "image": "../02_壁板与窗洞/B04_弧顶百叶.png",
+      "imagewidth": 112,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B04 弧顶百叶"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "image": "../02_壁板与窗洞/B05_暗格方窗.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B05 暗格方窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "image": "../02_壁板与窗洞/B06_长边气窗.png",
+      "imagewidth": 128,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B06 长边气窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "image": "../02_壁板与窗洞/B07_圆形侧窗.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B07 圆形侧窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "image": "../02_壁板与窗洞/B08_外环花窗.png",
+      "imagewidth": 96,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B08 外环花窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "image": "../02_壁板与窗洞/B09_镂空壁框.png",
+      "imagewidth": 96,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B09 镂空壁框"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "image": "../02_壁板与窗洞/B10_墙裙下段.png",
+      "imagewidth": 64,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B10 墙裙下段"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "image": "../02_壁板与窗洞/B11_室内檐线.png",
+      "imagewidth": 64,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B11 室内檐线"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "image": "../02_壁板与窗洞/B12_镶饰横带.png",
+      "imagewidth": 64,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B12 镶饰横带"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "image": "../02_壁板与窗洞/B13_格栅通风口.png",
+      "imagewidth": 80,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B13 格栅通风口"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "image": "../02_壁板与窗洞/B14_内壁斜骨.png",
+      "imagewidth": 96,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B14 内壁斜骨"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "image": "../02_壁板与窗洞/B15_后墙长肋.png",
+      "imagewidth": 16,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B15 后墙长肋"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "image": "../02_壁板与窗洞/B16_暗壁壁龛.png",
+      "imagewidth": 80,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B16 暗壁壁龛"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "image": "../02_壁板与窗洞/B17_梁下阴影.png",
+      "imagewidth": 64,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B17 梁下阴影"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "image": "../02_壁板与窗洞/B18_凹口线脚.png",
+      "imagewidth": 16,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B18 凹口线脚"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "image": "../02_壁板与窗洞/B19_凹口线脚右.png",
+      "imagewidth": 16,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B19 凹口线脚右"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "image": "../02_壁板与窗洞/B20_半高通透栅栏.png",
+      "imagewidth": 96,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "B20 半高通透栅栏"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "image": "../03_梁柱与框架/F01_白石柱身2.png",
+      "imagewidth": 16,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F01 白石柱身2"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "image": "../03_梁柱与框架/F02_白石柱身4.png",
+      "imagewidth": 16,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F02 白石柱身4"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "image": "../03_梁柱与框架/F03_白石柱身6.png",
+      "imagewidth": 16,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F03 白石柱身6"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "image": "../03_梁柱与框架/F04_白石柱身8.png",
+      "imagewidth": 16,
+      "imageheight": 128,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F04 白石柱身8"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "image": "../03_梁柱与框架/F05_白石横梁2.png",
+      "imagewidth": 32,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F05 白石横梁2"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "image": "../03_梁柱与框架/F06_白石横梁4.png",
+      "imagewidth": 64,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F06 白石横梁4"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "image": "../03_梁柱与框架/F07_白石横梁6.png",
+      "imagewidth": 96,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F07 白石横梁6"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "image": "../03_梁柱与框架/F08_白石横梁8.png",
+      "imagewidth": 128,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F08 白石横梁8"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "image": "../03_梁柱与框架/F09_外挑柱头.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F09 外挑柱头"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "image": "../03_梁柱与框架/F10_阶梯柱脚.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F10 阶梯柱脚"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "image": "../03_梁柱与框架/F11_梁柱十字扣.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F11 梁柱十字扣"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "image": "../03_梁柱与框架/F12_转角右托.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F12 转角右托"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "image": "../03_梁柱与框架/F13_转角左托.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F13 转角左托"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "image": "../03_梁柱与框架/F14_重型悬挑托架.png",
+      "imagewidth": 80,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F14 重型悬挑托架"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "image": "../03_梁柱与框架/F15_重型悬挑托架左.png",
+      "imagewidth": 80,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F15 重型悬挑托架左"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "image": "../03_梁柱与框架/F16_穿行券门.png",
+      "imagewidth": 96,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F16 穿行券门"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "image": "../03_梁柱与框架/F17_大跨拱廊.png",
+      "imagewidth": 144,
+      "imageheight": 112,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F17 大跨拱廊"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "image": "../03_梁柱与框架/F18_双层挑高拱架.png",
+      "imagewidth": 192,
+      "imageheight": 128,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F18 双层挑高拱架"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "image": "../03_梁柱与框架/F19_透空短桁架.png",
+      "imagewidth": 96,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F19 透空短桁架"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "image": "../03_梁柱与框架/F20_竖井交叉架.png",
+      "imagewidth": 32,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F20 竖井交叉架"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "image": "../03_梁柱与框架/F21_圆弧屋架.png",
+      "imagewidth": 192,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F21 圆弧屋架"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "image": "../03_梁柱与框架/F22_双坡山架.png",
+      "imagewidth": 192,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F22 双坡山架"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "image": "../03_梁柱与框架/F23_穿层直梯.png",
+      "imagewidth": 32,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F23 穿层直梯"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "image": "../03_梁柱与框架/F24_悬挂吊杆.png",
+      "imagewidth": 16,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F24 悬挂吊杆"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "image": "../03_梁柱与框架/F25_斜向支撑杆.png",
+      "imagewidth": 96,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F25 斜向支撑杆"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "image": "../03_梁柱与框架/F26_反向支撑杆.png",
+      "imagewidth": 96,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "F26 反向支撑杆"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "image": "../04_地面与平台/P01_白石面板1.png",
+      "imagewidth": 16,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P01 白石面板1"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "image": "../04_地面与平台/P02_白石面板2.png",
+      "imagewidth": 32,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P02 白石面板2"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "image": "../04_地面与平台/P03_白石面板3.png",
+      "imagewidth": 48,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P03 白石面板3"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "image": "../04_地面与平台/P04_白石面板4.png",
+      "imagewidth": 64,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P04 白石面板4"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "image": "../04_地面与平台/P05_白石面板6.png",
+      "imagewidth": 96,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P05 白石面板6"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "image": "../04_地面与平台/P06_白石面板8.png",
+      "imagewidth": 128,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P06 白石面板8"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "image": "../04_地面与平台/P07_白石面板10.png",
+      "imagewidth": 160,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P07 白石面板10"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "image": "../04_地面与平台/P08_白石面板12.png",
+      "imagewidth": 192,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P08 白石面板12"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "image": "../04_地面与平台/P09_薄挑台1.png",
+      "imagewidth": 16,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P09 薄挑台1"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "image": "../04_地面与平台/P10_薄挑台2.png",
+      "imagewidth": 32,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P10 薄挑台2"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "image": "../04_地面与平台/P11_薄挑台3.png",
+      "imagewidth": 48,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P11 薄挑台3"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "image": "../04_地面与平台/P12_薄挑台4.png",
+      "imagewidth": 64,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P12 薄挑台4"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "image": "../04_地面与平台/P13_薄挑台6.png",
+      "imagewidth": 96,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P13 薄挑台6"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "image": "../04_地面与平台/P14_薄挑台8.png",
+      "imagewidth": 128,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P14 薄挑台8"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "image": "../04_地面与平台/P15_内楼梯右升.png",
+      "imagewidth": 128,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P15 内楼梯右升"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "image": "../04_地面与平台/P16_内楼梯左升.png",
+      "imagewidth": 128,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P16 内楼梯左升"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "image": "../04_地面与平台/P17_缓阶右升.png",
+      "imagewidth": 128,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P17 缓阶右升"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "image": "../04_地面与平台/P18_缓阶左升.png",
+      "imagewidth": 128,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P18 缓阶左升"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "image": "../04_地面与平台/P19_梯侧扶手右.png",
+      "imagewidth": 128,
+      "imageheight": 112,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P19 梯侧扶手右"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "image": "../04_地面与平台/P20_梯侧扶手左.png",
+      "imagewidth": 128,
+      "imageheight": 112,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P20 梯侧扶手左"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "image": "../04_地面与平台/P21_窄边护栏.png",
+      "imagewidth": 96,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P21 窄边护栏"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "image": "../04_地面与平台/P22_半跨吊桥.png",
+      "imagewidth": 128,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P22 半跨吊桥"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "image": "../04_地面与平台/P23_地基表层.png",
+      "imagewidth": 64,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P23 地基表层"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "image": "../04_地面与平台/P24_地基中段.png",
+      "imagewidth": 64,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "P24 地基中段"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "image": "../05_异形构件/E01_紫岩悬台.png",
+      "imagewidth": 256,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E01 紫岩悬台"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "image": "../05_异形构件/E02_晶峰断面.png",
+      "imagewidth": 256,
+      "imageheight": 160,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E02 晶峰断面"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "image": "../05_异形构件/E03_反重力基座.png",
+      "imagewidth": 224,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E03 反重力基座"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "image": "../05_异形构件/E04_海蓝观测罩.png",
+      "imagewidth": 192,
+      "imageheight": 128,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E04 海蓝观测罩"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "顶部与外沿"
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "image": "../05_异形构件/E05_剖开球舱肋架.png",
+      "imagewidth": 288,
+      "imageheight": 176,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E05 剖开球舱肋架"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "image": "../05_异形构件/E06_三联风帽顶.png",
+      "imagewidth": 192,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E06 三联风帽顶"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "顶部与外沿"
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "image": "../05_异形构件/E07_观测站天线.png",
+      "imagewidth": 112,
+      "imageheight": 128,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E07 观测站天线"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "顶部与外沿"
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "image": "../05_异形构件/E08_舱壁观察窗.png",
+      "imagewidth": 128,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E08 舱壁观察窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "image": "../05_异形构件/E09_梯形连舱架.png",
+      "imagewidth": 192,
+      "imageheight": 112,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E09 梯形连舱架"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "image": "../05_异形构件/E12_晶峰右断面.png",
+      "imagewidth": 256,
+      "imageheight": 160,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E12 晶峰右断面"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "image": "../05_异形构件/E17_镜向观测站天线.png",
+      "imagewidth": 112,
+      "imageheight": 128,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "E17 镜向观测站天线"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "顶部与外沿"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "image": "../06_地方结构/N01_左岛缘.png",
+      "imagewidth": 80,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N01 左岛缘"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "image": "../06_地方结构/N02_断岩续段.png",
+      "imagewidth": 80,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N02 断岩续段"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "image": "../06_地方结构/N03_右岛缘.png",
+      "imagewidth": 80,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N03 右岛缘"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "image": "../06_地方结构/N04_倒挂锥岩.png",
+      "imagewidth": 96,
+      "imageheight": 128,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N04 倒挂锥岩"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "image": "../06_地方结构/N05_分离碎岩.png",
+      "imagewidth": 64,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N05 分离碎岩"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "image": "../06_地方结构/N06_露头晶柱.png",
+      "imagewidth": 64,
+      "imageheight": 128,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N06 露头晶柱"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "image": "../06_地方结构/N07_晶体托座.png",
+      "imagewidth": 80,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N07 晶体托座"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "image": "../06_地方结构/N08_曲面穹窗.png",
+      "imagewidth": 160,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N08 曲面穹窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "image": "../06_地方结构/N09_透空舱门框.png",
+      "imagewidth": 96,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N09 透空舱门框"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "image": "../06_地方结构/N10_舱壁转角.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N10 舱壁转角"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "image": "../06_地方结构/N11_舱壁反向转角.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N11 舱壁反向转角"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "image": "../06_地方结构/N12_金属长肋.png",
+      "imagewidth": 32,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N12 金属长肋"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "image": "../06_地方结构/N13_透明天桥隔段.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N13 透明天桥隔段"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "image": "../06_地方结构/N14_三联舷窗.png",
+      "imagewidth": 128,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N14 三联舷窗"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "image": "../06_地方结构/N15_浮岛过渡踏板.png",
+      "imagewidth": 64,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N15 浮岛过渡踏板"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "落脚面"
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "image": "../06_地方结构/N16_弧顶支撑架.png",
+      "imagewidth": 128,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "N16 弧顶支撑架"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "image": "../09_造型过渡件/R01_月石包边.png",
+      "imagewidth": 160,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "R01 月石包边"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "image": "../09_造型过渡件/R02_悬臂白钢托.png",
+      "imagewidth": 80,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "R02 悬臂白钢托"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "支承结构"
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "image": "../09_造型过渡件/R03_舱肋内弧右.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "R03 舱肋内弧右"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "image": "../09_造型过渡件/R13_舱肋内弧左.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "R13 舱肋内弧左"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "image": "../08_接合件/J01_白石榫口.png",
+      "imagewidth": 32,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J01 白石榫口"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "image": "../08_接合件/J02_立柱束腰.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J02 立柱束腰"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "image": "../08_接合件/J03_柱头过渡座.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J03 柱头过渡座"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "image": "../08_接合件/J04_立柱下脚套.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J04 立柱下脚套"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "image": "../08_接合件/J05_雕边右内托.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J05 雕边右内托"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "image": "../08_接合件/J06_雕边左内托.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J06 雕边左内托"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "image": "../08_接合件/J07_贴壁小托右.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J07 贴壁小托右"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "image": "../08_接合件/J08_贴壁小托左.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J08 贴壁小托左"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "image": "../08_接合件/J09_断面端帽左.png",
+      "imagewidth": 16,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J09 断面端帽左"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "image": "../08_接合件/J10_断面端帽右.png",
+      "imagewidth": 16,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J10 断面端帽右"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "image": "../08_接合件/J11_交叉抱箍.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J11 交叉抱箍"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "image": "../08_接合件/J12_三向梁枕.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J12 三向梁枕"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "image": "../08_接合件/J13_横梁腰花.png",
+      "imagewidth": 64,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J13 横梁腰花"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "image": "../08_接合件/J14_斜撑左下包角.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J14 斜撑左下包角"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "image": "../08_接合件/J15_斜撑右下包角.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J15 斜撑右下包角"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "image": "../08_接合件/J16_吊杆上耳.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J16 吊杆上耳"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "image": "../08_接合件/J17_吊杆下耳.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J17 吊杆下耳"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "image": "../08_接合件/J18_爬梯收脚.png",
+      "imagewidth": 48,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J18 爬梯收脚"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "image": "../08_接合件/J19_梯口扶柱.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J19 梯口扶柱"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "image": "../08_接合件/J20_地板封端左.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J20 地板封端左"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "image": "../08_接合件/J21_地板封端右.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J21 地板封端右"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "image": "../08_接合件/J22_窗口承台.png",
+      "imagewidth": 64,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J22 窗口承台"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "image": "../08_接合件/J23_内墙侧边阴影.png",
+      "imagewidth": 16,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J23 内墙侧边阴影"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "image": "../08_接合件/J24_内墙右边阴影.png",
+      "imagewidth": 16,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J24 内墙右边阴影"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "墙上细部"
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "image": "../08_接合件/J31_舱体底缝格栅.png",
+      "imagewidth": 64,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J31 舱体底缝格栅"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "image": "../08_接合件/J32_穹舱肋端压板.png",
+      "imagewidth": 48,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J32 穹舱肋端压板"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "image": "../08_接合件/J25_内侧灯槽弧弯.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J25 内侧灯槽弧弯"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "image": "../08_接合件/J26_反向灯槽弧弯.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J26 反向灯槽弧弯"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "image": "../08_接合件/J27_菱形分线匣.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J27 菱形分线匣"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "image": "../08_接合件/J28_水平导光槽.png",
+      "imagewidth": 64,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J28 水平导光槽"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "image": "../08_接合件/J29_竖向导光槽.png",
+      "imagewidth": 16,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J29 竖向导光槽"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "image": "../08_接合件/J30_扇面舱架托.png",
+      "imagewidth": 64,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "构件名",
+          "type": "string",
+          "value": "J30 扇面舱架托"
+        },
+        {
+          "name": "建议图层",
+          "type": "string",
+          "value": "接合细节"
+        }
+      ]
+    }
+  ],
+  "tilecount": 153,
+  "tilewidth": 288,
+  "tileheight": 176,
+  "spacing": 0,
+  "margin": 0
+}

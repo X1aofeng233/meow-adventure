@@ -1,0 +1,1178 @@
+{
+  "style": "铆钢工业",
+  "grid": 16,
+  "characterHeight": 42,
+  "origin": "top-left",
+  "sprites": [
+    {
+      "id": "L01",
+      "name": "废罐料斗车",
+      "placement": "落地",
+      "image": "散图/大件/L01_废罐料斗车.png",
+      "size": [
+        144,
+        112
+      ],
+      "anchor": [
+        72,
+        112
+      ],
+      "visibleRect": [
+        6,
+        12,
+        132,
+        100
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        0,
+        320,
+        192
+      ],
+      "sheetRect": [
+        94,
+        88,
+        132,
+        100
+      ],
+      "sheetAnchor": [
+        160,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L02",
+      "name": "双联储罐",
+      "placement": "落地",
+      "image": "散图/大件/L02_双联储罐.png",
+      "size": [
+        224,
+        176
+      ],
+      "anchor": [
+        112,
+        176
+      ],
+      "visibleRect": [
+        5,
+        14,
+        214,
+        162
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        0,
+        320,
+        192
+      ],
+      "sheetRect": [
+        373,
+        26,
+        214,
+        162
+      ],
+      "sheetAnchor": [
+        480,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L03",
+      "name": "皮带飞轮",
+      "placement": "落地",
+      "image": "散图/大件/L03_皮带飞轮.png",
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        128
+      ],
+      "visibleRect": [
+        4,
+        13,
+        183,
+        115
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        192,
+        320,
+        192
+      ],
+      "sheetRect": [
+        68,
+        265,
+        183,
+        115
+      ],
+      "sheetAnchor": [
+        160,
+        380
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L04",
+      "name": "检修工具台",
+      "placement": "落地",
+      "image": "散图/大件/L04_检修工具台.png",
+      "size": [
+        144,
+        96
+      ],
+      "anchor": [
+        72,
+        96
+      ],
+      "visibleRect": [
+        1,
+        1,
+        141,
+        95
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        192,
+        320,
+        192
+      ],
+      "sheetRect": [
+        409,
+        285,
+        141,
+        95
+      ],
+      "sheetAnchor": [
+        480,
+        380
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L05",
+      "name": "卧式压缩机",
+      "placement": "落地",
+      "image": "散图/大件/L05_卧式压缩机.png",
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        128
+      ],
+      "visibleRect": [
+        2,
+        5,
+        188,
+        123
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        384,
+        320,
+        192
+      ],
+      "sheetRect": [
+        66,
+        449,
+        188,
+        123
+      ],
+      "sheetAnchor": [
+        160,
+        572
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L06",
+      "name": "旧叉车",
+      "placement": "落地",
+      "image": "散图/大件/L06_旧叉车.png",
+      "size": [
+        176,
+        112
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "visibleRect": [
+        5,
+        9,
+        166,
+        103
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        384,
+        320,
+        192
+      ],
+      "sheetRect": [
+        397,
+        469,
+        166,
+        103
+      ],
+      "sheetAnchor": [
+        480,
+        572
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L07",
+      "name": "破损拱窗",
+      "placement": "贴墙",
+      "image": "散图/大件/L07_破损拱窗.png",
+      "size": [
+        160,
+        128
+      ],
+      "anchor": [
+        80,
+        64
+      ],
+      "visibleRect": [
+        3,
+        4,
+        153,
+        119
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        576,
+        320,
+        192
+      ],
+      "sheetRect": [
+        83,
+        612,
+        153,
+        119
+      ],
+      "sheetAnchor": [
+        160,
+        672
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L08",
+      "name": "铜线卷筒",
+      "placement": "落地",
+      "image": "散图/大件/L08_铜线卷筒.png",
+      "size": [
+        112,
+        96
+      ],
+      "anchor": [
+        56,
+        96
+      ],
+      "visibleRect": [
+        1,
+        12,
+        109,
+        84
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        576,
+        320,
+        192
+      ],
+      "sheetRect": [
+        425,
+        680,
+        109,
+        84
+      ],
+      "sheetAnchor": [
+        480,
+        764
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L09",
+      "name": "双砖烟囱",
+      "placement": "落地",
+      "image": "散图/大件/L09_双砖烟囱.png",
+      "size": [
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        144
+      ],
+      "visibleRect": [
+        0,
+        6,
+        176,
+        138
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        0,
+        768,
+        320,
+        192
+      ],
+      "sheetRect": [
+        72,
+        818,
+        176,
+        138
+      ],
+      "sheetAnchor": [
+        160,
+        956
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "L10",
+      "name": "双扇风机",
+      "placement": "贴墙",
+      "image": "散图/大件/L10_双扇风机.png",
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        64
+      ],
+      "visibleRect": [
+        1,
+        7,
+        190,
+        113
+      ],
+      "sheet": "图集/大件_10件.png",
+      "cell": [
+        320,
+        768,
+        320,
+        192
+      ],
+      "sheetRect": [
+        385,
+        807,
+        190,
+        113
+      ],
+      "sheetAnchor": [
+        480,
+        864
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S01",
+      "name": "旧安全帽",
+      "placement": "落地",
+      "image": "散图/小件/S01_旧安全帽.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        3,
+        15,
+        26,
+        17
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        19,
+        43,
+        26,
+        17
+      ],
+      "sheetAnchor": [
+        32,
+        60
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S02",
+      "name": "黄铜压力表",
+      "placement": "贴墙",
+      "image": "散图/小件/S02_黄铜压力表.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        3,
+        1,
+        25,
+        30
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        83,
+        17,
+        25,
+        30
+      ],
+      "sheetAnchor": [
+        96,
+        32
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S03",
+      "name": "螺栓格栅",
+      "placement": "贴墙",
+      "image": "散图/小件/S03_螺栓格栅.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "visibleRect": [
+        4,
+        5,
+        39,
+        38
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        140,
+        13,
+        39,
+        38
+      ],
+      "sheetAnchor": [
+        160,
+        32
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S04",
+      "name": "蓝绿线缆",
+      "placement": "落地",
+      "image": "散图/小件/S04_蓝绿线缆.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "visibleRect": [
+        7,
+        5,
+        33,
+        27
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "sheetRect": [
+        207,
+        33,
+        33,
+        27
+      ],
+      "sheetAnchor": [
+        224,
+        60
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S05",
+      "name": "铜弯管",
+      "placement": "贴墙",
+      "image": "散图/小件/S05_铜弯管.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        0,
+        0,
+        31,
+        31
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        16,
+        80,
+        31,
+        31
+      ],
+      "sheetAnchor": [
+        32,
+        96
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S06",
+      "name": "铁罐叠放",
+      "placement": "落地",
+      "image": "散图/小件/S06_铁罐叠放.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        2,
+        6,
+        27,
+        26
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        82,
+        98,
+        27,
+        26
+      ],
+      "sheetAnchor": [
+        96,
+        124
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S07",
+      "name": "护笼壁灯",
+      "placement": "贴墙",
+      "image": "散图/小件/S07_护笼壁灯.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "visibleRect": [
+        2,
+        7,
+        27,
+        34
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        146,
+        79,
+        27,
+        34
+      ],
+      "sheetAnchor": [
+        160,
+        96
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S08",
+      "name": "短螺栓",
+      "placement": "落地",
+      "image": "散图/小件/S08_短螺栓.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "visibleRect": [
+        1,
+        0,
+        13,
+        16
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "sheetRect": [
+        217,
+        108,
+        13,
+        16
+      ],
+      "sheetAnchor": [
+        224,
+        124
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S09",
+      "name": "大扳手",
+      "placement": "贴墙",
+      "image": "散图/小件/S09_大扳手.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        2,
+        0,
+        28,
+        31
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        18,
+        144,
+        28,
+        31
+      ],
+      "sheetAnchor": [
+        32,
+        160
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S10",
+      "name": "蓝铁工具箱",
+      "placement": "落地",
+      "image": "散图/小件/S10_蓝铁工具箱.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "visibleRect": [
+        5,
+        5,
+        37,
+        27
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        77,
+        161,
+        37,
+        27
+      ],
+      "sheetAnchor": [
+        96,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S11",
+      "name": "三联管束",
+      "placement": "贴墙",
+      "image": "散图/小件/S11_三联管束.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "visibleRect": [
+        4,
+        7,
+        39,
+        33
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        140,
+        143,
+        39,
+        33
+      ],
+      "sheetAnchor": [
+        160,
+        160
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S12",
+      "name": "铁罐新芽",
+      "placement": "落地",
+      "image": "散图/小件/S12_铁罐新芽.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        7,
+        6,
+        18,
+        26
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "sheetRect": [
+        215,
+        162,
+        18,
+        26
+      ],
+      "sheetAnchor": [
+        224,
+        188
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S13",
+      "name": "锈色百叶",
+      "placement": "贴墙",
+      "image": "散图/小件/S13_锈色百叶.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "visibleRect": [
+        6,
+        7,
+        36,
+        33
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        14,
+        207,
+        36,
+        33
+      ],
+      "sheetAnchor": [
+        32,
+        224
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S14",
+      "name": "边角料筐",
+      "placement": "落地",
+      "image": "散图/小件/S14_边角料筐.png",
+      "size": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "visibleRect": [
+        7,
+        4,
+        34,
+        28
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        79,
+        224,
+        34,
+        28
+      ],
+      "sheetAnchor": [
+        96,
+        252
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S15",
+      "name": "搪瓷杯",
+      "placement": "落地",
+      "image": "散图/小件/S15_搪瓷杯.png",
+      "size": [
+        32,
+        16
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "visibleRect": [
+        6,
+        0,
+        19,
+        16
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        150,
+        236,
+        19,
+        16
+      ],
+      "sheetAnchor": [
+        160,
+        252
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S16",
+      "name": "挂环铁链",
+      "placement": "悬挂",
+      "image": "散图/小件/S16_挂环铁链.png",
+      "size": [
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        0
+      ],
+      "visibleRect": [
+        3,
+        0,
+        25,
+        43
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        192,
+        64,
+        64
+      ],
+      "sheetRect": [
+        211,
+        196,
+        25,
+        43
+      ],
+      "sheetAnchor": [
+        224,
+        196
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S17",
+      "name": "成卷蓝图",
+      "placement": "落地",
+      "image": "散图/小件/S17_成卷蓝图.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        0,
+        13,
+        32,
+        19
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        0,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        16,
+        297,
+        32,
+        19
+      ],
+      "sheetAnchor": [
+        32,
+        316
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S18",
+      "name": "旧轮胎",
+      "placement": "落地",
+      "image": "散图/小件/S18_旧轮胎.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        48
+      ],
+      "visibleRect": [
+        6,
+        11,
+        35,
+        37
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        64,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        78,
+        279,
+        35,
+        37
+      ],
+      "sheetAnchor": [
+        96,
+        316
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S19",
+      "name": "红油壶",
+      "placement": "落地",
+      "image": "散图/小件/S19_红油壶.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        32
+      ],
+      "visibleRect": [
+        3,
+        7,
+        26,
+        25
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        128,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        147,
+        291,
+        26,
+        25
+      ],
+      "sheetAnchor": [
+        160,
+        316
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "S20",
+      "name": "厂房壁钟",
+      "placement": "贴墙",
+      "image": "散图/小件/S20_厂房壁钟.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "visibleRect": [
+        4,
+        6,
+        40,
+        35
+      ],
+      "sheet": "图集/小件_20件.png",
+      "cell": [
+        192,
+        256,
+        64,
+        64
+      ],
+      "sheetRect": [
+        204,
+        270,
+        40,
+        35
+      ],
+      "sheetAnchor": [
+        224,
+        288
+      ],
+      "collision": false,
+      "interactive": false
+    }
+  ]
+}

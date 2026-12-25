@@ -1,0 +1,196 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "青瓦木构 · 基础块",
+  "spacing": 0,
+  "margin": 0,
+  "columns": 6,
+  "tilecount": 18,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "imagewidth": 96,
+  "imageheight": 48,
+  "image": "base.png",
+  "tiles": [
+    {
+      "id": 0,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "海窑红砖"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "潮汐花岗岩"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蜂蜜木板"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "老杉木柱"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青灰板岩"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "贝壳灰泥"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "翡翠筒瓦"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "琥珀格窗"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "铜扣包边"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红白篷布"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗窑砖墙"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "海风百叶"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "胡桃木墙"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫檀背板"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "草编隔墙"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "赤陶短瓦"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "浅色石灰砖"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "鱼鳞铜饰"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6495 @@
+{
+  "rate": 44100,
+  "channels": 1,
+  "format": "PCM16",
+  "credits": {
+    "bamboo": {
+      "author": "GoatsheadCastle",
+      "title": "Wooden Wind Chimes outside",
+      "page": "https://freesound.org/people/GoatsheadCastle/sounds/739142/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/739/739142_14605753-hq.mp3"
+    },
+    "flap": {
+      "author": "Nakhas",
+      "title": "Flapping wings (foley)",
+      "page": "https://freesound.org/people/Nakhas/sounds/506940/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/506/506940_717697-hq.mp3"
+    },
+    "bell": {
+      "author": "loganzsound",
+      "title": "Cat Collar Bell Shakes Long",
+      "page": "https://freesound.org/people/loganzsound/sounds/874632/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/874/874632_16682330-hq.mp3"
+    },
+    "wings": {
+      "author": "anebulafont",
+      "title": "Large bird wing flutter.wav",
+      "page": "https://freesound.org/people/anebulafont/sounds/651753/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/651/651753_10633223-hq.mp3"
+    },
+    "rpg-audio": {
+      "author": "Kenney",
+      "title": "RPG Audio",
+      "page": "https://kenney.nl/assets/rpg-audio",
+      "license": "CC0 1.0"
+    },
+    "impact-sounds": {
+      "author": "Kenney",
+      "title": "Impact Sounds",
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0 1.0"
+    },
+    "whip": {
+      "author": "Jofae",
+      "title": "Swing Woosh",
+      "page": "https://freesound.org/people/Jofae/sounds/389590/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/389/389590_6512973-hq.mp3"
+    },
+    "rod": {
+      "author": "Mrthenoronha",
+      "title": "Fishing Rod Swish Swoosh.wav",
+      "page": "https://freesound.org/people/Mrthenoronha/sounds/371313/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/371/371313_2402876-hq.mp3"
+    },
+    "happy": {
+      "author": "teffita",
+      "title": "ANMLCat_happy meow collar jingles_ECG_FCS2",
+      "page": "https://freesound.org/people/teffita/sounds/828247/",
+      "license": "CC0 1.0"
+    },
+    "chimes": {
+      "author": "Adelantemos",
+      "title": "Wind Chimes 02.wav",
+      "page": "https://freesound.org/people/Adelantemos/sounds/222893/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/222/222893_2386532-hq.mp3"
+    },
+    "toast": {
+      "author": "Breviceps",
+      "title": "Glass Ding / Toast with champagne glasses",
+      "page": "https://freesound.org/people/Breviceps/sounds/458408/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/458/458408_9159316-hq.mp3"
+    },
+    "wine": {
+      "author": "Tairblenn",
+      "title": "small wine glass.wav",
+      "page": "https://freesound.org/people/Tairblenn/sounds/549899/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/549/549899_11663790-hq.mp3"
+    },
+    "chirp": {
+      "author": "dreamstobecome",
+      "title": "cat chirp.wav",
+      "page": "https://freesound.org/people/dreamstobecome/sounds/451250/",
+      "license": "CC0 1.0"
+    },
+    "coin": {
+      "author": "nicoproson",
+      "title": "Couple of coins on wood top",
+      "page": "https://freesound.org/people/nicoproson/sounds/776504/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/776/776504_457982-hq.mp3"
+    },
+    "sci-fi-sounds": {
+      "author": "Kenney",
+      "title": "Sci-Fi Sounds",
+      "page": "https://kenney.nl/assets/sci-fi-sounds",
+      "license": "CC0 1.0"
+    },
+    "leaves": {
+      "author": "lolamadeus",
+      "title": "Crunchy Footsteps On Leaves.wav",
+      "page": "https://freesound.org/people/lolamadeus/sounds/179339/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/179/179339_544580-hq.mp3"
+    },
+    "hiss": {
+      "author": "Zabuhailo",
+      "title": "Cat hissing - Zabuhailo.wav",
+      "page": "https://commons.wikimedia.org/wiki/File:Cat_hissing_-_Zabuhailo.wav",
+      "license": "CC0 1.0"
+    },
+    "purr": {
+      "author": "Mysid",
+      "title": "Purring cat.oga",
+      "page": "https://commons.wikimedia.org/wiki/File:Purring_cat.oga",
+      "license": "公共领域"
+    },
+    "trill": {
+      "author": "jsbarrett",
+      "title": "Cat trilling",
+      "page": "https://freesound.org/people/jsbarrett/sounds/200336/",
+      "license": "CC0 1.0"
+    },
+    "toggle": {
+      "author": "BlondPanda",
+      "title": "Metallic_Click",
+      "page": "https://freesound.org/people/BlondPanda/sounds/778444/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/778/778444_8927049-hq.mp3"
+    },
+    "latch": {
+      "author": "mm4wood",
+      "title": "Metal Latch",
+      "page": "https://freesound.org/people/mm4wood/sounds/760626/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/760/760626_13862037-hq.mp3"
+    },
+    "pot": {
+      "author": "Anthousai",
+      "title": "ceramic bowl - tone - cloth mallet 01.wav",
+      "page": "https://freesound.org/people/Anthousai/sounds/447845/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/447/447845_5923045-hq.mp3"
+    },
+    "ding": {
+      "author": "nicola_ariutti",
+      "title": "brass_bell_01_take9",
+      "page": "https://freesound.org/people/nicola_ariutti/sounds/331674/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/331/331674_1433145-hq.mp3"
+    },
+    "drops": {
+      "author": "Kinoton",
+      "title": "Single Water Bubbles",
+      "page": "https://freesound.org/people/Kinoton/sounds/395556/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/395/395556_2247456-hq.mp3"
+    },
+    "spray": {
+      "author": "mono832",
+      "title": "Compressed air spray",
+      "page": "https://freesound.org/people/mono832/sounds/825617/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/825/825617_11938538-hq.mp3"
+    },
+    "air": {
+      "author": "unfa",
+      "title": "Pressure Hiss",
+      "page": "https://freesound.org/people/unfa/sounds/211096/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/211/211096_1038806-hq.mp3"
+    },
+    "hum": {
+      "author": "FOSSarts",
+      "title": "doorbell transformer electrical hum 2",
+      "page": "https://freesound.org/people/FOSSarts/sounds/740458/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/740/740458_14631530-hq.mp3"
+    },
+    "weld": {
+      "author": "squashy555",
+      "title": "Arc Welding.wav",
+      "page": "https://freesound.org/people/squashy555/sounds/256915/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/256/256915_1149179-hq.mp3"
+    },
+    "spark": {
+      "author": "The_Chemical_Workshop",
+      "title": "Taser/High Voltage discharge",
+      "page": "https://freesound.org/people/The_Chemical_Workshop/sounds/403252/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/403/403252_7809148-hq.mp3"
+    },
+    "arc": {
+      "author": "weaveofkev",
+      "title": "Welding_Electric Sparks.wav",
+      "page": "https://freesound.org/people/weaveofkev/sounds/396240/",
+      "license": "CC0 1.0",
+      "sample": "https://cdn.freesound.org/previews/396/396240_453602-hq.mp3"
+    },
+    "meow": {
+      "author": "Heismark",
+      "title": "Meow of a pleading cat.oga",
+      "page": "https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga",
+      "license": "公共领域"
+    }
+  },
+  "sounds": [
+    {
+      "id": 1,
+      "name": "轻步跳起",
+      "file": "09_音效/角色/轻步跳起.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 195.01,
+      "trigger": "离地时播放。A010 第 67 ms",
+      "design": "竹片轻点，猫咪蹬地带起一小阵风",
+      "target": -21.7,
+      "peak": -8.4,
+      "level": -21.7,
+      "samples": 8600,
+      "sources": [
+        "bamboo",
+        "flap",
+        "bell"
+      ],
+      "edits": [
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 856,
+          "at": 0,
+          "speed": 0.84,
+          "reverse": false,
+          "duration": 113.99,
+          "gain": -2,
+          "eq": "warm",
+          "attack": 0.8,
+          "release": 38
+        },
+        {
+          "source": "flap",
+          "clip": "506940_717697-hq.mp3",
+          "start": 744,
+          "at": 5,
+          "speed": 1.45,
+          "reverse": false,
+          "duration": 181.0,
+          "gain": 0,
+          "eq": "wind",
+          "attack": 10,
+          "release": 44
+        },
+        {
+          "source": "bell",
+          "clip": "874632_16682330-hq.mp3",
+          "start": 1855,
+          "at": 45,
+          "speed": 0.51,
+          "reverse": false,
+          "duration": 138.0,
+          "gain": -12,
+          "eq": "glass",
+          "attack": 7,
+          "release": 39
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 2,
+      "name": "二段跳",
+      "file": "09_音效/角色/二段跳.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 292.02,
+      "trigger": "第二次离地。A001 第 63 ms",
+      "design": "空中再蹬，双翼一展，项圈铃轻晃",
+      "target": -20.9,
+      "peak": -10.14,
+      "level": -20.9,
+      "samples": 12878,
+      "sources": [
+        "flap",
+        "wings",
+        "bamboo",
+        "bell"
+      ],
+      "edits": [
+        {
+          "source": "flap",
+          "clip": "506940_717697-hq.mp3",
+          "start": 1429,
+          "at": 0,
+          "speed": 1.26,
+          "reverse": false,
+          "duration": 180.0,
+          "gain": -1,
+          "eq": "wind",
+          "attack": 8,
+          "release": 54
+        },
+        {
+          "source": "wings",
+          "clip": "651753_10633223-hq.mp3",
+          "start": 1585,
+          "at": 3,
+          "speed": 1.31,
+          "reverse": false,
+          "duration": 262.99,
+          "gain": -4,
+          "eq": "wind",
+          "attack": 12,
+          "release": 73
+        },
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 1255,
+          "at": 39,
+          "speed": 1.09,
+          "reverse": false,
+          "duration": 162.99,
+          "gain": -4,
+          "eq": "clean",
+          "attack": 2,
+          "release": 46
+        },
+        {
+          "source": "bell",
+          "clip": "874632_16682330-hq.mp3",
+          "start": 7120,
+          "at": 65,
+          "speed": 0.54,
+          "reverse": false,
+          "duration": 221.0,
+          "gain": -9,
+          "eq": "glass",
+          "attack": 15,
+          "release": 58
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 3,
+      "name": "落地",
+      "file": "09_音效/角色/落地.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 133.9,
+      "trigger": "触地一次。A009 第 63 ms",
+      "design": "前后掌错开落在木板上，爪尖轻擦",
+      "target": -20.9,
+      "peak": -5.23,
+      "level": -20.9,
+      "samples": 5905,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 0,
+          "speed": 1.52,
+          "duration": 118.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "footstep00.ogg",
+          "start": 24,
+          "at": 1,
+          "speed": 1.16,
+          "duration": 118.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactWood_medium_003.ogg",
+          "start": 1,
+          "at": 3,
+          "speed": 1.29,
+          "duration": 123.97,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather2.ogg",
+          "start": 65,
+          "at": 24,
+          "speed": 1.55,
+          "duration": 105.99,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "footstep03.ogg",
+          "start": 66,
+          "at": 9,
+          "speed": 1.45,
+          "duration": 108.98,
+          "gain": -6,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 4,
+      "name": "J1_挥爪",
+      "file": "09_音效/角色/J1_挥爪.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 159.66,
+      "trigger": "动作起手播放。A014 段内 100 ms 另判命中",
+      "design": "竹竿快速斜切，爪尖带出一小段刮擦",
+      "target": -17.5,
+      "peak": -4.22,
+      "level": -17.5,
+      "samples": 7041,
+      "sources": [
+        "whip",
+        "rod",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 13,
+          "at": 4,
+          "speed": 1.14,
+          "duration": 153.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rod",
+          "clip": "rod.mp3",
+          "start": 675,
+          "at": 25,
+          "speed": 0.77,
+          "duration": 132.97,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "knifeSlice.ogg",
+          "start": 119,
+          "at": 29,
+          "speed": 1.22,
+          "duration": 123.97,
+          "gain": -8,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 5,
+      "name": "J2_挑爪",
+      "file": "09_音效/角色/J2_挑爪.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 185.42,
+      "trigger": "动作起手播放。A015 段内 120 ms 另判命中",
+      "design": "从下往上挑，锋面更亮，收势更轻",
+      "target": -17.5,
+      "peak": -2.62,
+      "level": -17.56,
+      "samples": 8177,
+      "sources": [
+        "flap",
+        "rod",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "flap",
+          "clip": "flap.mp3",
+          "start": 4030,
+          "at": 0,
+          "speed": 1.04,
+          "duration": 179.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rod",
+          "clip": "rod.mp3",
+          "start": 4065,
+          "at": 37,
+          "speed": 0.82,
+          "duration": 143.99,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "drawKnife2.ogg",
+          "start": 5,
+          "at": 4,
+          "speed": 1.45,
+          "duration": 178.98,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "cloth4.ogg",
+          "start": 34,
+          "at": 19,
+          "speed": 1.32,
+          "duration": 158.98,
+          "gain": -7,
+          "reverse": true
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 6,
+      "name": "J3_扑爪",
+      "file": "09_音效/角色/J3_扑爪.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 240.0,
+      "trigger": "动作起手播放。A016 段内 140、220 ms 另判命中",
+      "design": "扑身带起衣料，双爪相隔 80 毫秒切过",
+      "target": -16.7,
+      "peak": -4.72,
+      "level": -16.7,
+      "samples": 10584,
+      "sources": [
+        "rpg-audio",
+        "flap",
+        "rod",
+        "whip"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "cloth1.ogg",
+          "start": 76,
+          "at": 0,
+          "speed": 1.7,
+          "duration": 200.0,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "flap",
+          "clip": "flap.mp3",
+          "start": 745,
+          "at": 44,
+          "speed": 1.03,
+          "duration": 161.0,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "rod",
+          "clip": "rod.mp3",
+          "start": 2665,
+          "at": 72,
+          "speed": 0.89,
+          "duration": 120.98,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 13,
+          "at": 145,
+          "speed": 1.3,
+          "duration": 95.01,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rod",
+          "clip": "rod.mp3",
+          "start": 216,
+          "at": 158,
+          "speed": 1.09,
+          "duration": 80.98,
+          "gain": -3,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 7,
+      "name": "推动",
+      "file": "09_音效/角色/推动.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 206.01,
+      "trigger": "K 起手播放。A013 第 120 ms 推开目标",
+      "design": "脚底向前搓动，接掌面推开的脆响",
+      "target": -17.9,
+      "peak": -3.71,
+      "level": -17.9,
+      "samples": 9085,
+      "sources": [
+        "rpg-audio",
+        "whip"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "cloth2.ogg",
+          "start": 71,
+          "at": 0,
+          "speed": 1.41,
+          "duration": 187.98,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 13,
+          "at": 23,
+          "speed": 0.97,
+          "duration": 171.97,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace1.ogg",
+          "start": 46,
+          "at": 100,
+          "speed": 1.17,
+          "duration": 105.99,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "dropLeather.ogg",
+          "start": 94,
+          "at": 90,
+          "speed": 1.22,
+          "duration": 114.99,
+          "gain": -3,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 8,
+      "name": "闪避",
+      "file": "09_音效/角色/闪避.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 247.21,
+      "trigger": "翻滚起手。A008",
+      "design": "翻滚擦过地面，皮革翻折后收紧",
+      "target": -19.1,
+      "peak": -4.47,
+      "level": -19.1,
+      "samples": 10902,
+      "sources": [
+        "rpg-audio",
+        "whip"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "cloth4.ogg",
+          "start": 16,
+          "at": 0,
+          "speed": 1.25,
+          "duration": 240.0,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 13,
+          "at": 0,
+          "speed": 1.06,
+          "duration": 216.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather2.ogg",
+          "start": 76,
+          "at": 69,
+          "speed": 1.1,
+          "duration": 165.99,
+          "gain": -5,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 9,
+      "name": "受击",
+      "file": "09_音效/角色/受击.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 216.3,
+      "trigger": "主角实际扣血时播放，保护期内去重",
+      "design": "擦撞后短促地叫了一声",
+      "target": -15.4,
+      "peak": -2.51,
+      "level": -15.4,
+      "samples": 9539,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds",
+        "happy"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookClose.ogg",
+          "start": 61,
+          "at": 0,
+          "speed": 0.94,
+          "duration": 139.98,
+          "gain": -0.6,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPunch_medium_001.ogg",
+          "start": 6,
+          "at": 0,
+          "speed": 1.48,
+          "duration": 166.98,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "happy",
+          "clip": "happy.mp3",
+          "start": 77,
+          "at": 7,
+          "speed": 1.09,
+          "duration": 206.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookFlip3.ogg",
+          "start": 18,
+          "at": 8,
+          "speed": 1.68,
+          "duration": 108.98,
+          "gain": -8,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 10,
+      "name": "格挡",
+      "file": "09_音效/角色/格挡.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 248.0,
+      "trigger": "盾牌实际拦下攻击。A156",
+      "design": "盾沿撞响，搭扣跟着抖动",
+      "target": -16.1,
+      "peak": -5.98,
+      "level": -16.1,
+      "samples": 10937,
+      "sources": [
+        "impact-sounds",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "impact-sounds",
+          "clip": "impactMetal_medium_001.ogg",
+          "start": 0,
+          "at": 0,
+          "speed": 1.12,
+          "duration": 143.79,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalPot1.ogg",
+          "start": 86,
+          "at": 0,
+          "speed": 1.48,
+          "duration": 240.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 15,
+          "speed": 0.72,
+          "duration": 161.97,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookClose.ogg",
+          "start": 61,
+          "at": 2,
+          "speed": 1,
+          "duration": 126.01,
+          "gain": -7,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 11,
+      "name": "能量满格",
+      "file": "09_音效/角色/能量满格.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 544.01,
+      "trigger": "能量首次达到 100。A121",
+      "design": "风铃轻响，玻璃杯沿碰出一声亮响",
+      "target": -17.9,
+      "peak": -10.06,
+      "level": -17.9,
+      "samples": 23991,
+      "sources": [
+        "chimes",
+        "bell",
+        "toast",
+        "wine"
+      ],
+      "edits": [
+        {
+          "source": "chimes",
+          "clip": "222893_2386532-hq.mp3",
+          "start": 913,
+          "at": 0,
+          "speed": 1.63,
+          "reverse": false,
+          "duration": 512.0,
+          "gain": -5,
+          "eq": "cut",
+          "attack": 31,
+          "release": 136
+        },
+        {
+          "source": "bell",
+          "clip": "874632_16682330-hq.mp3",
+          "start": 7096,
+          "at": 6,
+          "speed": 0.64,
+          "reverse": false,
+          "duration": 224.99,
+          "gain": -10,
+          "eq": "glass",
+          "attack": 47,
+          "release": 45
+        },
+        {
+          "source": "toast",
+          "clip": "458408_9159316-hq.mp3",
+          "start": 37,
+          "at": 107,
+          "speed": 0.89,
+          "reverse": false,
+          "duration": 424.99,
+          "gain": 0,
+          "eq": "glass",
+          "attack": 1.2,
+          "release": 108
+        },
+        {
+          "source": "wine",
+          "clip": "549899_11663790-hq.mp3",
+          "start": 0,
+          "at": 115,
+          "speed": 0.68,
+          "reverse": false,
+          "duration": 411.0,
+          "gain": -9,
+          "eq": "glass",
+          "attack": 2.7,
+          "release": 114
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 12,
+      "name": "超级变身",
+      "file": "09_音效/角色/超级变身.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 900.02,
+      "trigger": "F 变身生效。A150",
+      "design": "猫鸣穿过翻飞的衣料，颈铃和光点散开",
+      "target": -15.5,
+      "peak": -4.22,
+      "level": -15.5,
+      "samples": 39691,
+      "sources": [
+        "wings",
+        "flap",
+        "happy",
+        "bell",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "wings",
+          "clip": "wings.mp3",
+          "start": 1560,
+          "at": 0,
+          "speed": 0.91,
+          "duration": 511.97,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "flap",
+          "clip": "flap.mp3",
+          "start": 3383,
+          "at": 82,
+          "speed": 0.72,
+          "duration": 401.97,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "happy",
+          "clip": "happy.mp3",
+          "start": 697,
+          "at": 109,
+          "speed": 0.97,
+          "duration": 587.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "bell",
+          "clip": "bell.mp3",
+          "start": 7132,
+          "at": 191,
+          "speed": 0.48,
+          "duration": 592.97,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleCoins2.ogg",
+          "start": 45,
+          "at": 277,
+          "speed": 0.66,
+          "duration": 463.13,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalPot1.ogg",
+          "start": 86,
+          "at": 201,
+          "speed": 1.84,
+          "duration": 664.97,
+          "gain": -11,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 13,
+      "name": "发现目标",
+      "file": "09_音效/角色/发现目标.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 240.0,
+      "trigger": "敌人首次发现玩家。A154",
+      "design": "耳朵竖起，一声短促的猫问候",
+      "target": -18.6,
+      "peak": -9.18,
+      "level": -18.6,
+      "samples": 10584,
+      "sources": [
+        "chirp",
+        "bell"
+      ],
+      "edits": [
+        {
+          "source": "chirp",
+          "clip": "chirp.mp3",
+          "start": 6393,
+          "at": 0,
+          "speed": 1.36,
+          "duration": 236.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "bell",
+          "clip": "bell.mp3",
+          "start": 3068,
+          "at": 3,
+          "speed": 0.62,
+          "duration": 143.99,
+          "gain": -13,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 14,
+      "name": "破绽开放",
+      "file": "09_音效/角色/破绽开放.wav",
+      "category": "角色",
+      "type": "替换",
+      "ms": 315.01,
+      "trigger": "可反击的破绽开启。A166",
+      "design": "锁扣弹开，护罩碎片散落",
+      "target": -16.5,
+      "peak": -2.96,
+      "level": -16.51,
+      "samples": 13892,
+      "sources": [
+        "rpg-audio",
+        "coin",
+        "impact-sounds",
+        "bell"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 0,
+          "speed": 0.87,
+          "duration": 200.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 15353,
+          "at": 40,
+          "speed": 1.18,
+          "duration": 241.97,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_001.ogg",
+          "start": 0,
+          "at": 46,
+          "speed": 1.51,
+          "duration": 148.93,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "bell",
+          "clip": "bell.mp3",
+          "start": 6311,
+          "at": 76,
+          "speed": 0.76,
+          "duration": 184.97,
+          "gain": -10,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 15,
+      "name": "探爪冲刺",
+      "file": "09_音效/技能/探爪冲刺.wav",
+      "category": "技能",
+      "type": "替换",
+      "ms": 247.21,
+      "trigger": "X001 / X006 起手，持续位移 240 ms",
+      "design": "起步响亮，衣角与爪风迅速掠过",
+      "target": -16.4,
+      "peak": -3.85,
+      "level": -16.4,
+      "samples": 10902,
+      "sources": [
+        "rpg-audio",
+        "whip",
+        "rod",
+        "flap"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep07.ogg",
+          "start": 22,
+          "at": 0,
+          "speed": 1.34,
+          "duration": 97.98,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 13,
+          "at": 0,
+          "speed": 0.88,
+          "duration": 230.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rod",
+          "clip": "rod.mp3",
+          "start": 14795,
+          "at": 3,
+          "speed": 0.69,
+          "duration": 223.95,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "knifeSlice2.ogg",
+          "start": 74,
+          "at": 18,
+          "speed": 1.22,
+          "duration": 221.97,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "flap",
+          "clip": "flap.mp3",
+          "start": 2058,
+          "at": 46,
+          "speed": 0.93,
+          "duration": 192.97,
+          "gain": -4,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 16,
+      "name": "老吴撼地掌",
+      "file": "09_音效/技能/老吴撼地掌.wav",
+      "category": "技能",
+      "type": "替换",
+      "ms": 473.81,
+      "trigger": "X002 / X007 第 250 ms 落掌。蓄力另播",
+      "design": "掌面拍响，木梁震动，石屑落下",
+      "target": -14.6,
+      "peak": -2.92,
+      "level": -14.62,
+      "samples": 20895,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds",
+        "sci-fi-sounds",
+        "leaves"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace2.ogg",
+          "start": 57,
+          "at": 0,
+          "speed": 0.83,
+          "duration": 259.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "doorClose_2.ogg",
+          "start": 44,
+          "at": 0,
+          "speed": 1.01,
+          "duration": 290.98,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPunch_heavy_001.ogg",
+          "start": 11,
+          "at": 0,
+          "speed": 1.21,
+          "duration": 305.99,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "chop.ogg",
+          "start": 47,
+          "at": 0,
+          "speed": 0.91,
+          "duration": 157.98,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "sci-fi-sounds",
+          "clip": "explosionCrunch_001.ogg",
+          "start": 190,
+          "at": 12,
+          "speed": 1.46,
+          "duration": 444.97,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "leaves",
+          "clip": "leaves.mp3",
+          "start": 3096,
+          "at": 24,
+          "speed": 1.08,
+          "duration": 383.97,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 92,
+          "speed": 1.48,
+          "duration": 112.97,
+          "gain": -10,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 17,
+      "name": "夜枭滑翔",
+      "file": "09_音效/技能/夜枭滑翔.wav",
+      "category": "技能",
+      "type": "替换",
+      "ms": 525.31,
+      "trigger": "X003 / X008 首次展翼。滑翔过程中不重复",
+      "design": "展翼先后两拍，绸面羽片贴着风展开",
+      "target": -18.5,
+      "peak": -3.37,
+      "level": -18.5,
+      "samples": 23166,
+      "sources": [
+        "wings",
+        "flap",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "wings",
+          "clip": "wings.mp3",
+          "start": 1397,
+          "at": 0,
+          "speed": 0.94,
+          "duration": 511.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "flap",
+          "clip": "flap.mp3",
+          "start": 2058,
+          "at": 0,
+          "speed": 1.13,
+          "duration": 209.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "flap",
+          "clip": "flap.mp3",
+          "start": 1420,
+          "at": 144,
+          "speed": 0.83,
+          "duration": 319.95,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookFlip1.ogg",
+          "start": 266,
+          "at": 2,
+          "speed": 0.86,
+          "duration": 483.97,
+          "gain": -8,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "cloth4.ogg",
+          "start": 16,
+          "at": 32,
+          "speed": 0.82,
+          "duration": 442.97,
+          "gain": -6,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 18,
+      "name": "圆头哈气",
+      "file": "09_音效/技能/圆头哈气.wav",
+      "category": "技能",
+      "type": "替换",
+      "ms": 350.2,
+      "trigger": "X004 / X009 第 0 ms 向外释放",
+      "design": "真猫哈气，气声向外炸开",
+      "target": -16.8,
+      "peak": -4.95,
+      "level": -16.8,
+      "samples": 15444,
+      "sources": [
+        "hiss",
+        "whip"
+      ],
+      "edits": [
+        {
+          "source": "hiss",
+          "clip": "hiss.wav",
+          "start": 1412,
+          "at": 0,
+          "speed": 1.42,
+          "duration": 349.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 13,
+          "at": 4,
+          "speed": 1.15,
+          "duration": 208.98,
+          "gain": -7,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 19,
+      "name": "同频呼噜",
+      "file": "09_音效/技能/同频呼噜.wav",
+      "category": "技能",
+      "type": "替换",
+      "ms": 2000.0,
+      "trigger": "X005 / X010 或双人交涉开始，完整播放 2 秒",
+      "design": "近处的猫呼噜，另一只猫轻轻回应",
+      "target": -19.7,
+      "peak": -2.5,
+      "level": -20.28,
+      "samples": 88200,
+      "sources": [
+        "purr",
+        "trill",
+        "chirp"
+      ],
+      "edits": [
+        {
+          "source": "purr",
+          "clip": "purr.oga",
+          "start": 6017,
+          "at": 0,
+          "speed": 1,
+          "duration": 2000.0,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "trill",
+          "clip": "trill.mp3",
+          "start": 99,
+          "at": 457,
+          "speed": 1.07,
+          "duration": 612.97,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "chirp",
+          "clip": "chirp.mp3",
+          "start": 4840,
+          "at": 1295,
+          "speed": 0.98,
+          "duration": 485.99,
+          "gain": -10,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 20,
+      "name": "信物授予",
+      "file": "09_音效/技能/信物授予.wav",
+      "category": "技能",
+      "type": "替换",
+      "ms": 1060.0,
+      "trigger": "首次获得技能信物。A127 至 A135 中对应的授予事件",
+      "design": "金属小扣落入掌心，黄铜铃的余音渐远",
+      "target": -17.8,
+      "peak": -2.82,
+      "level": -17.81,
+      "samples": 46746,
+      "sources": [
+        "flap",
+        "toggle",
+        "latch",
+        "pot",
+        "ding",
+        "chimes"
+      ],
+      "edits": [
+        {
+          "source": "flap",
+          "clip": "506940_717697-hq.mp3",
+          "start": 2059,
+          "at": 0,
+          "speed": 1.05,
+          "reverse": false,
+          "duration": 238.0,
+          "gain": -4,
+          "eq": "wind",
+          "attack": 10,
+          "release": 66
+        },
+        {
+          "source": "toggle",
+          "clip": "778444_8927049-hq.mp3",
+          "start": 145,
+          "at": 99,
+          "speed": 1.14,
+          "reverse": false,
+          "duration": 161.0,
+          "gain": -1,
+          "eq": "clean",
+          "attack": 1,
+          "release": 30
+        },
+        {
+          "source": "latch",
+          "clip": "760626_13862037-hq.mp3",
+          "start": 382,
+          "at": 109,
+          "speed": 0.76,
+          "reverse": false,
+          "duration": 121.0,
+          "gain": -9,
+          "eq": "glass",
+          "attack": 1,
+          "release": 31
+        },
+        {
+          "source": "pot",
+          "clip": "447845_5923045-hq.mp3",
+          "start": 0,
+          "at": 114,
+          "speed": 1.21,
+          "reverse": false,
+          "duration": 881.0,
+          "gain": -5,
+          "eq": "soft",
+          "attack": 1.2,
+          "release": 218
+        },
+        {
+          "source": "ding",
+          "clip": "331674_1433145-hq.mp3",
+          "start": 56,
+          "at": 114,
+          "speed": 0.48,
+          "reverse": false,
+          "duration": 940.0,
+          "gain": -4,
+          "eq": "glass",
+          "attack": 9,
+          "release": 202
+        },
+        {
+          "source": "chimes",
+          "clip": "222893_2386532-hq.mp3",
+          "start": 45928,
+          "at": 120,
+          "speed": 1.17,
+          "reverse": false,
+          "duration": 851.0,
+          "gain": -7,
+          "eq": "air",
+          "attack": 112,
+          "release": 249
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 21,
+      "name": "对话",
+      "file": "09_音效/商店与交互/对话.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 160.0,
+      "trigger": "对话气泡出现时。每句一次",
+      "design": "猫咪轻声应答，每句对话响一次",
+      "target": -22,
+      "peak": -11.8,
+      "level": -22.0,
+      "samples": 7056,
+      "sources": [
+        "chirp"
+      ],
+      "edits": [
+        {
+          "source": "chirp",
+          "clip": "chirp.mp3",
+          "start": 2756,
+          "at": 0,
+          "speed": 1.23,
+          "duration": 159.98,
+          "gain": 0,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 22,
+      "name": "选中",
+      "file": "09_音效/商店与交互/选中.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 100.0,
+      "trigger": "焦点移到新选项，每次移动一次",
+      "design": "轻敲木面，带一点脆响",
+      "target": -23,
+      "peak": -5.83,
+      "level": -23.0,
+      "samples": 4410,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "chop.ogg",
+          "start": 44,
+          "at": 0,
+          "speed": 1.82,
+          "duration": 80.98,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactWood_light_001.ogg",
+          "start": 0,
+          "at": 1,
+          "speed": 1.46,
+          "duration": 97.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_000.ogg",
+          "start": 0,
+          "at": 3,
+          "speed": 1.56,
+          "duration": 83.97,
+          "gain": -12,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 23,
+      "name": "购买成功",
+      "file": "09_音效/商店与交互/购买成功.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 420.0,
+      "trigger": "成交且已扣币。A173",
+      "design": "匣盖合上，几枚硬币滑进钱匣",
+      "target": -18.8,
+      "peak": -2.52,
+      "level": -19.06,
+      "samples": 18522,
+      "sources": [
+        "rpg-audio",
+        "coin",
+        "bell"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace1.ogg",
+          "start": 46,
+          "at": 0,
+          "speed": 1.44,
+          "duration": 95.99,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalClick.ogg",
+          "start": 79,
+          "at": 0,
+          "speed": 1.15,
+          "duration": 153.97,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 17748,
+          "at": 43,
+          "speed": 1.14,
+          "duration": 289.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleCoins2.ogg",
+          "start": 47,
+          "at": 84,
+          "speed": 0.83,
+          "duration": 318.98,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "bell",
+          "clip": "bell.mp3",
+          "start": 1858,
+          "at": 163,
+          "speed": 0.57,
+          "duration": 189.98,
+          "gain": -13,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 24,
+      "name": "不可购买",
+      "file": "09_音效/商店与交互/不可购买.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 205.01,
+      "trigger": "余额不足或满血购买回复品。A174 / A175",
+      "design": "木制抽屉连卡两下，第二声更低",
+      "target": -20.5,
+      "peak": -3.17,
+      "level": -20.5,
+      "samples": 9041,
+      "sources": [
+        "impact-sounds",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "impact-sounds",
+          "clip": "impactWood_light_002.ogg",
+          "start": 0,
+          "at": 0,
+          "speed": 1.63,
+          "duration": 104.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 0,
+          "speed": 1.63,
+          "duration": 104.97,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactWood_light_002.ogg",
+          "start": 0,
+          "at": 89,
+          "speed": 1.16,
+          "duration": 104.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 89,
+          "speed": 1.16,
+          "duration": 104.97,
+          "gain": -4,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 25,
+      "name": "鱼干币",
+      "file": "09_音效/商店与交互/鱼干币.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 240.0,
+      "trigger": "P01 吸附到角色。A123",
+      "design": "一枚硬币在木桌上弹起，碰到另一枚后停住",
+      "target": -22.3,
+      "peak": -3.6,
+      "level": -22.3,
+      "samples": 10584,
+      "sources": [
+        "coin",
+        "toast"
+      ],
+      "edits": [
+        {
+          "source": "coin",
+          "clip": "776504_457982-hq.mp3",
+          "start": 4376,
+          "at": 0,
+          "speed": 1.07,
+          "reverse": false,
+          "duration": 229.0,
+          "gain": -1,
+          "eq": "clean",
+          "attack": 1.1,
+          "release": 53
+        },
+        {
+          "source": "coin",
+          "clip": "776504_457982-hq.mp3",
+          "start": 40911,
+          "at": 35,
+          "speed": 0.82,
+          "reverse": false,
+          "duration": 127.01,
+          "gain": -8,
+          "eq": "glass",
+          "attack": 2,
+          "release": 44
+        },
+        {
+          "source": "toast",
+          "clip": "458408_9159316-hq.mp3",
+          "start": 1555,
+          "at": 20,
+          "speed": 0.78,
+          "reverse": false,
+          "duration": 201.0,
+          "gain": -8,
+          "eq": "glass",
+          "attack": 2,
+          "release": 69
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 26,
+      "name": "回复",
+      "file": "09_音效/商店与交互/回复.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 506.01,
+      "trigger": "实际恢复生命。A119",
+      "design": "猫薄荷沙沙作响，随后一声满足的轻叫",
+      "target": -19.9,
+      "peak": -7.4,
+      "level": -19.9,
+      "samples": 22315,
+      "sources": [
+        "leaves",
+        "rpg-audio",
+        "trill",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "leaves",
+          "clip": "leaves.mp3",
+          "start": 847,
+          "at": 0,
+          "speed": 1.5,
+          "duration": 139.0,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookFlip3.ogg",
+          "start": 18,
+          "at": 17,
+          "speed": 1.32,
+          "duration": 165.1,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "trill",
+          "clip": "trill.mp3",
+          "start": 9867,
+          "at": 106,
+          "speed": 1.14,
+          "duration": 394.99,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_001.ogg",
+          "start": 0,
+          "at": 110,
+          "speed": 0.82,
+          "duration": 199.98,
+          "gain": -11,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 27,
+      "name": "铃铛引诱",
+      "file": "09_音效/商店与交互/铃铛引诱.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 950.0,
+      "trigger": "引诱铃铛真正摆响时。A116",
+      "design": "黄铜小铃来回摇晃，夹着项圈金属环的细响",
+      "target": -18.6,
+      "peak": -10.03,
+      "level": -18.6,
+      "samples": 41895,
+      "sources": [
+        "ding",
+        "bell",
+        "wine"
+      ],
+      "edits": [
+        {
+          "source": "ding",
+          "clip": "331674_1433145-hq.mp3",
+          "start": 63,
+          "at": 0,
+          "speed": 0.53,
+          "reverse": false,
+          "duration": 933.99,
+          "gain": -2,
+          "eq": "glass",
+          "attack": 1,
+          "release": 169
+        },
+        {
+          "source": "bell",
+          "clip": "874632_16682330-hq.mp3",
+          "start": 6308,
+          "at": 0,
+          "speed": 0.49,
+          "reverse": false,
+          "duration": 498.0,
+          "gain": -8,
+          "eq": "glass",
+          "attack": 4,
+          "release": 86
+        },
+        {
+          "source": "wine",
+          "clip": "549899_11663790-hq.mp3",
+          "start": 0,
+          "at": 3,
+          "speed": 0.58,
+          "reverse": false,
+          "duration": 520.0,
+          "gain": -5,
+          "eq": "glass",
+          "attack": 2,
+          "release": 137
+        },
+        {
+          "source": "bell",
+          "clip": "874632_16682330-hq.mp3",
+          "start": 7422,
+          "at": 375,
+          "speed": 0.47,
+          "reverse": false,
+          "duration": 548.0,
+          "gain": -10,
+          "eq": "glass",
+          "attack": 8,
+          "release": 124
+        },
+        {
+          "source": "wine",
+          "clip": "549899_11663790-hq.mp3",
+          "start": 0,
+          "at": 391,
+          "speed": 0.56,
+          "reverse": false,
+          "duration": 532.99,
+          "gain": -9,
+          "eq": "glass",
+          "attack": 3,
+          "release": 184
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 28,
+      "name": "管道",
+      "file": "09_音效/商店与交互/管道.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 412.02,
+      "trigger": "进入管道时一次。M09",
+      "design": "穿过空管，管壁的轻撞和气泡回声逐渐远去",
+      "target": -19,
+      "peak": -3.64,
+      "level": -19.0,
+      "samples": 18170,
+      "sources": [
+        "bamboo",
+        "whip",
+        "drops"
+      ],
+      "edits": [
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 3704,
+          "at": 0,
+          "speed": 0.64,
+          "reverse": false,
+          "duration": 221.0,
+          "gain": -5,
+          "eq": "warm",
+          "attack": 1,
+          "release": 69
+        },
+        {
+          "source": "whip",
+          "clip": "389590_6512973-hq.mp3",
+          "start": 3,
+          "at": 1,
+          "speed": 0.74,
+          "reverse": false,
+          "duration": 300.0,
+          "gain": -3,
+          "eq": "air",
+          "attack": 18,
+          "release": 85
+        },
+        {
+          "source": "drops",
+          "clip": "395556_2247456-hq.mp3",
+          "start": 1439,
+          "at": 7,
+          "speed": 1.17,
+          "reverse": false,
+          "duration": 140.0,
+          "gain": -3,
+          "eq": "warm",
+          "attack": 1,
+          "release": 43
+        },
+        {
+          "source": "drops",
+          "clip": "395556_2247456-hq.mp3",
+          "start": 1680,
+          "at": 110,
+          "speed": 0.95,
+          "reverse": false,
+          "duration": 156.01,
+          "gain": -6,
+          "eq": "clean",
+          "attack": 3,
+          "release": 54
+        },
+        {
+          "source": "drops",
+          "clip": "395556_2247456-hq.mp3",
+          "start": 1944,
+          "at": 224,
+          "speed": 0.8,
+          "reverse": false,
+          "duration": 172.0,
+          "gain": -9,
+          "eq": "clean",
+          "attack": 4,
+          "release": 63
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 29,
+      "name": "传送门",
+      "file": "09_音效/商店与交互/传送门.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 380.0,
+      "trigger": "通过配对门的瞬间。M06",
+      "design": "门心吸入一阵风，另一端有一声空灵的回响",
+      "target": -18,
+      "peak": -7.32,
+      "level": -18.0,
+      "samples": 16758,
+      "sources": [
+        "wings",
+        "whip",
+        "pot",
+        "flap",
+        "chimes",
+        "rod"
+      ],
+      "edits": [
+        {
+          "source": "wings",
+          "clip": "651753_10633223-hq.mp3",
+          "start": 1590,
+          "at": 0,
+          "speed": 1.16,
+          "reverse": true,
+          "duration": 186.01,
+          "gain": -6,
+          "eq": "wind",
+          "attack": 28,
+          "release": 10
+        },
+        {
+          "source": "whip",
+          "clip": "389590_6512973-hq.mp3",
+          "start": 18,
+          "at": 0,
+          "speed": 1.05,
+          "reverse": true,
+          "duration": 200.0,
+          "gain": -1,
+          "eq": "cut",
+          "attack": 21,
+          "release": 9
+        },
+        {
+          "source": "pot",
+          "clip": "447845_5923045-hq.mp3",
+          "start": 0,
+          "at": 13,
+          "speed": 1.08,
+          "reverse": true,
+          "duration": 159.0,
+          "gain": -6,
+          "eq": "warm",
+          "attack": 42,
+          "release": 11
+        },
+        {
+          "source": "flap",
+          "clip": "506940_717697-hq.mp3",
+          "start": 745,
+          "at": 106,
+          "speed": 1.01,
+          "reverse": false,
+          "duration": 262.0,
+          "gain": -2,
+          "eq": "wind",
+          "attack": 14,
+          "release": 63
+        },
+        {
+          "source": "chimes",
+          "clip": "222893_2386532-hq.mp3",
+          "start": 1158,
+          "at": 135,
+          "speed": 1.53,
+          "reverse": false,
+          "duration": 242.99,
+          "gain": -7,
+          "eq": "cut",
+          "attack": 27,
+          "release": 91
+        },
+        {
+          "source": "rod",
+          "clip": "371313_2402876-hq.mp3",
+          "start": 2703,
+          "at": 112,
+          "speed": 0.57,
+          "reverse": false,
+          "duration": 212.99,
+          "gain": -9,
+          "eq": "glass",
+          "attack": 7,
+          "release": 56
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 30,
+      "name": "吊桶落下",
+      "file": "09_音效/商店与交互/吊桶落下.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 319.32,
+      "trigger": "A115 第 1000 ms 桶底砸地。松绳另播",
+      "design": "空桶砸地，提手弹起后敲到桶沿",
+      "target": -15.2,
+      "peak": -4.11,
+      "level": -15.2,
+      "samples": 14082,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "metalPot3.ogg",
+          "start": 56,
+          "at": 0,
+          "speed": 0.98,
+          "duration": 315.99,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactWood_heavy_000.ogg",
+          "start": 0,
+          "at": 0,
+          "speed": 1.39,
+          "duration": 228.62,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace1.ogg",
+          "start": 46,
+          "at": 0,
+          "speed": 0.82,
+          "duration": 208.96,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalClick.ogg",
+          "start": 79,
+          "at": 88,
+          "speed": 0.77,
+          "duration": 210.95,
+          "gain": -6,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 31,
+      "name": "踏钮触发",
+      "file": "09_音效/商店与交互/踏钮触发.wav",
+      "category": "商店与交互",
+      "type": "替换",
+      "ms": 180.0,
+      "trigger": "踏钮首次压下或重新激活。T04",
+      "design": "踏板压下后锁舌就位",
+      "target": -19.8,
+      "peak": -4.08,
+      "level": -19.8,
+      "samples": 7938,
+      "sources": [
+        "impact-sounds",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "impact-sounds",
+          "clip": "impactWood_medium_003.ogg",
+          "start": 0,
+          "at": 0,
+          "speed": 1.47,
+          "duration": 131.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalClick.ogg",
+          "start": 79,
+          "at": 2,
+          "speed": 1.39,
+          "duration": 88.98,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 69,
+          "speed": 0.89,
+          "duration": 110.98,
+          "gain": -1,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 32,
+      "name": "通用预警",
+      "file": "09_音效/陷阱/通用预警.wav",
+      "category": "陷阱",
+      "type": "替换",
+      "ms": 350.0,
+      "trigger": "A176 至 A181 进入预警时播放一次",
+      "design": "竹片敲击两次，第二下更轻",
+      "target": -17.7,
+      "peak": -2.57,
+      "level": -17.76,
+      "samples": 15435,
+      "sources": [
+        "bamboo",
+        "toggle",
+        "latch"
+      ],
+      "edits": [
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 857,
+          "at": 0,
+          "speed": 0.96,
+          "reverse": false,
+          "duration": 143.99,
+          "gain": 0,
+          "eq": "clean",
+          "attack": 1,
+          "release": 26
+        },
+        {
+          "source": "toggle",
+          "clip": "778444_8927049-hq.mp3",
+          "start": 152,
+          "at": 1,
+          "speed": 1.04,
+          "reverse": false,
+          "duration": 119.0,
+          "gain": -7,
+          "eq": "clean",
+          "attack": 1,
+          "release": 29
+        },
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 3706,
+          "at": 196,
+          "speed": 0.98,
+          "reverse": false,
+          "duration": 149.0,
+          "gain": -2,
+          "eq": "clean",
+          "attack": 1,
+          "release": 41
+        },
+        {
+          "source": "latch",
+          "clip": "760626_13862037-hq.mp3",
+          "start": 3224,
+          "at": 198,
+          "speed": 0.61,
+          "reverse": false,
+          "duration": 118.0,
+          "gain": -11,
+          "eq": "glass",
+          "attack": 1,
+          "release": 31
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 33,
+      "name": "尖刺弹出",
+      "file": "09_音效/陷阱/尖刺弹出.wav",
+      "category": "陷阱",
+      "type": "替换",
+      "ms": 164.81,
+      "trigger": "A176 第 2100 ms 尖刺进入危险段",
+      "design": "钢针出槽，末端卡进止挡",
+      "target": -16.4,
+      "peak": -3.17,
+      "level": -16.41,
+      "samples": 7268,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds",
+        "whip"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "knifeSlice2.ogg",
+          "start": 74,
+          "at": 0,
+          "speed": 1.34,
+          "duration": 154.99,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactMetal_medium_001.ogg",
+          "start": 0,
+          "at": 58,
+          "speed": 1.39,
+          "duration": 103.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 39,
+          "speed": 1.08,
+          "duration": 88.98,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 13,
+          "at": 0,
+          "speed": 1.36,
+          "duration": 153.97,
+          "gain": -5,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 34,
+      "name": "压板落下",
+      "file": "09_音效/陷阱/压板落下.wav",
+      "category": "陷阱",
+      "type": "替换",
+      "ms": 319.32,
+      "trigger": "压板触地。A117 第 2700 ms，A177 危险开始后 400 ms",
+      "design": "闸板触底，气阀卸压",
+      "target": -15,
+      "peak": -2.88,
+      "level": -15.02,
+      "samples": 14082,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds",
+        "sci-fi-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace2.ogg",
+          "start": 57,
+          "at": 0,
+          "speed": 0.87,
+          "duration": 176.98,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "doorClose_1.ogg",
+          "start": 3.85,
+          "at": 0,
+          "speed": 1.38,
+          "duration": 302.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_002.ogg",
+          "start": 0,
+          "at": 9,
+          "speed": 0.83,
+          "duration": 294.99,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPunch_heavy_000.ogg",
+          "start": 0,
+          "at": 0,
+          "speed": 1.31,
+          "duration": 262.97,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "sci-fi-sounds",
+          "clip": "thrusterFire_001.ogg",
+          "start": 630,
+          "at": 39,
+          "speed": 1.43,
+          "duration": 256.98,
+          "gain": -8,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 35,
+      "name": "蒸汽喷出",
+      "file": "09_音效/陷阱/蒸汽喷出.wav",
+      "category": "陷阱",
+      "type": "替换",
+      "ms": 824.01,
+      "trigger": "A178 第 2400 ms 开阀，喷汽 800 ms",
+      "design": "阀扣一弹，压缩空气喷出后迅速收住",
+      "target": -19.8,
+      "peak": -3.14,
+      "level": -19.81,
+      "samples": 36339,
+      "sources": [
+        "toggle",
+        "latch",
+        "spray",
+        "air",
+        "flap"
+      ],
+      "edits": [
+        {
+          "source": "toggle",
+          "clip": "778444_8927049-hq.mp3",
+          "start": 149,
+          "at": 0,
+          "speed": 1.16,
+          "reverse": false,
+          "duration": 211.0,
+          "gain": -1,
+          "eq": "clean",
+          "attack": 0.7,
+          "release": 51
+        },
+        {
+          "source": "latch",
+          "clip": "760626_13862037-hq.mp3",
+          "start": 8252,
+          "at": 0,
+          "speed": 0.69,
+          "reverse": false,
+          "duration": 142.0,
+          "gain": -9,
+          "eq": "glass",
+          "attack": 2,
+          "release": 35
+        },
+        {
+          "source": "spray",
+          "clip": "825617_11938538-hq.mp3",
+          "start": 1170,
+          "at": 4,
+          "speed": 0.84,
+          "reverse": false,
+          "duration": 792.0,
+          "gain": -4,
+          "eq": "valve",
+          "attack": 6,
+          "release": 99
+        },
+        {
+          "source": "air",
+          "clip": "211096_1038806-hq.mp3",
+          "start": 166,
+          "at": 5,
+          "speed": 0.48,
+          "reverse": false,
+          "duration": 778.0,
+          "gain": -5,
+          "eq": "valve",
+          "attack": 18,
+          "release": 164
+        },
+        {
+          "source": "flap",
+          "clip": "506940_717697-hq.mp3",
+          "start": 4676,
+          "at": 7,
+          "speed": 0.77,
+          "reverse": false,
+          "duration": 313.99,
+          "gain": -6,
+          "eq": "wind",
+          "attack": 5,
+          "release": 114
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 36,
+      "name": "齿轮滚动",
+      "file": "09_音效/陷阱/齿轮滚动.wav",
+      "category": "陷阱",
+      "type": "替换",
+      "ms": 1500.0,
+      "trigger": "A179 第 1500 ms 启动。每个单程播放一次",
+      "design": "齿牙逐个咬合，金属轴摩擦到头停住",
+      "target": -19.3,
+      "peak": -5.59,
+      "level": -19.3,
+      "samples": 66150,
+      "sources": [
+        "sci-fi-sounds",
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "sci-fi-sounds",
+          "clip": "engineCircular_000.ogg",
+          "start": 1138,
+          "at": 0,
+          "speed": 0.87,
+          "duration": 1490.98,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "creak3.ogg",
+          "start": 24.46,
+          "at": 19,
+          "speed": 0.85,
+          "duration": 377.48,
+          "gain": -8,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_000.ogg",
+          "start": 0,
+          "at": 4,
+          "speed": 0.89,
+          "duration": 135.99,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 26,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_001.ogg",
+          "start": 0,
+          "at": 118,
+          "speed": 0.78,
+          "duration": 135.99,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 140,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -11,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_002.ogg",
+          "start": 0,
+          "at": 224,
+          "speed": 0.91,
+          "duration": 135.99,
+          "gain": -8,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 246,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -12,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_003.ogg",
+          "start": 0,
+          "at": 338,
+          "speed": 0.85,
+          "duration": 135.99,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 360,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -13,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_000.ogg",
+          "start": 0,
+          "at": 445,
+          "speed": 0.78,
+          "duration": 135.99,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 467,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_001.ogg",
+          "start": 0,
+          "at": 559,
+          "speed": 0.89,
+          "duration": 135.99,
+          "gain": -8,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 581,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -11,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_002.ogg",
+          "start": 0,
+          "at": 673,
+          "speed": 0.78,
+          "duration": 135.99,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 695,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -12,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_003.ogg",
+          "start": 0,
+          "at": 779,
+          "speed": 0.91,
+          "duration": 135.99,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 801,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -13,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_000.ogg",
+          "start": 0,
+          "at": 893,
+          "speed": 0.85,
+          "duration": 135.99,
+          "gain": -8,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 915,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_001.ogg",
+          "start": 0,
+          "at": 1000,
+          "speed": 0.78,
+          "duration": 135.99,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 1022,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -11,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_002.ogg",
+          "start": 0,
+          "at": 1114,
+          "speed": 0.89,
+          "duration": 135.99,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 1136,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -12,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_003.ogg",
+          "start": 0,
+          "at": 1228,
+          "speed": 0.78,
+          "duration": 135.99,
+          "gain": -8,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 1250,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -13,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_000.ogg",
+          "start": 0,
+          "at": 1334,
+          "speed": 0.91,
+          "duration": 135.99,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 1356,
+          "speed": 0.66,
+          "duration": 83.97,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "doorClose_2.ogg",
+          "start": 39,
+          "at": 1333,
+          "speed": 1.3,
+          "duration": 161.97,
+          "gain": -2,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 37,
+      "name": "电板通电",
+      "file": "09_音效/陷阱/电板通电.wav",
+      "category": "陷阱",
+      "type": "替换",
+      "ms": 1100.02,
+      "trigger": "A180 第 2700 ms。三块板共用一声",
+      "design": "开关压下，电弧不规则地噼啪作响",
+      "target": -18.8,
+      "peak": -2.73,
+      "level": -18.83,
+      "samples": 48511,
+      "sources": [
+        "toggle",
+        "hum",
+        "weld",
+        "spark",
+        "arc"
+      ],
+      "edits": [
+        {
+          "source": "toggle",
+          "clip": "778444_8927049-hq.mp3",
+          "start": 53,
+          "at": 0,
+          "speed": 1.12,
+          "reverse": false,
+          "duration": 237.01,
+          "gain": 0,
+          "eq": "clean",
+          "attack": 1,
+          "release": 43
+        },
+        {
+          "source": "hum",
+          "clip": "740458_14631530-hq.mp3",
+          "start": 746,
+          "at": 2,
+          "speed": 1.55,
+          "reverse": false,
+          "duration": 1097.01,
+          "gain": -13,
+          "eq": "power",
+          "attack": 9,
+          "release": 42
+        },
+        {
+          "source": "weld",
+          "clip": "256915_1149179-hq.mp3",
+          "start": 1406,
+          "at": 4,
+          "speed": 1.08,
+          "reverse": false,
+          "duration": 1009.0,
+          "gain": -6,
+          "eq": "power",
+          "attack": 3,
+          "release": 77
+        },
+        {
+          "source": "spark",
+          "clip": "403252_7809148-hq.mp3",
+          "start": 779,
+          "at": 14,
+          "speed": 0.68,
+          "reverse": false,
+          "duration": 151.0,
+          "gain": -3,
+          "eq": "whisper",
+          "attack": 4,
+          "release": 46
+        },
+        {
+          "source": "spark",
+          "clip": "403252_7809148-hq.mp3",
+          "start": 1682,
+          "at": 322,
+          "speed": 0.81,
+          "reverse": false,
+          "duration": 151.0,
+          "gain": -5,
+          "eq": "whisper",
+          "attack": 4,
+          "release": 46
+        },
+        {
+          "source": "spark",
+          "clip": "403252_7809148-hq.mp3",
+          "start": 2267,
+          "at": 477,
+          "speed": 0.79,
+          "reverse": false,
+          "duration": 151.0,
+          "gain": -6,
+          "eq": "whisper",
+          "attack": 4,
+          "release": 46
+        },
+        {
+          "source": "spark",
+          "clip": "403252_7809148-hq.mp3",
+          "start": 837,
+          "at": 871,
+          "speed": 0.72,
+          "reverse": false,
+          "duration": 151.0,
+          "gain": -4,
+          "eq": "whisper",
+          "attack": 4,
+          "release": 46
+        },
+        {
+          "source": "arc",
+          "clip": "396240_453602-hq.mp3",
+          "start": 1566,
+          "at": 620,
+          "speed": 1.08,
+          "reverse": false,
+          "duration": 331.0,
+          "gain": -6,
+          "eq": "soft",
+          "attack": 14,
+          "release": 92
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 38,
+      "name": "引力闭合",
+      "file": "09_音效/陷阱/引力闭合.wav",
+      "category": "陷阱",
+      "type": "替换",
+      "ms": 309.0,
+      "trigger": "A181 第 3700 ms 引力环闭合",
+      "design": "空气迅速收紧，锁舌弹回，留下一声短响",
+      "target": -16.6,
+      "peak": -2.65,
+      "level": -16.68,
+      "samples": 13627,
+      "sources": [
+        "whip",
+        "air",
+        "toggle",
+        "drops",
+        "latch"
+      ],
+      "edits": [
+        {
+          "source": "whip",
+          "clip": "389590_6512973-hq.mp3",
+          "start": 11,
+          "at": 0,
+          "speed": 0.95,
+          "reverse": true,
+          "duration": 197.01,
+          "gain": -1,
+          "eq": "cut",
+          "attack": 6,
+          "release": 16
+        },
+        {
+          "source": "air",
+          "clip": "211096_1038806-hq.mp3",
+          "start": 150,
+          "at": 2,
+          "speed": 0.64,
+          "reverse": true,
+          "duration": 112.99,
+          "gain": -8,
+          "eq": "whisper",
+          "attack": 26,
+          "release": 15
+        },
+        {
+          "source": "toggle",
+          "clip": "778444_8927049-hq.mp3",
+          "start": 146,
+          "at": 81,
+          "speed": 0.91,
+          "reverse": false,
+          "duration": 202.99,
+          "gain": 0,
+          "eq": "clean",
+          "attack": 2,
+          "release": 59
+        },
+        {
+          "source": "drops",
+          "clip": "395556_2247456-hq.mp3",
+          "start": 5925,
+          "at": 92,
+          "speed": 0.9,
+          "reverse": false,
+          "duration": 149.0,
+          "gain": -5,
+          "eq": "warm",
+          "attack": 2,
+          "release": 53
+        },
+        {
+          "source": "latch",
+          "clip": "760626_13862037-hq.mp3",
+          "start": 3223,
+          "at": 100,
+          "speed": 0.55,
+          "reverse": false,
+          "duration": 155.01,
+          "gain": -7,
+          "eq": "glass",
+          "attack": 1,
+          "release": 36
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 39,
+      "name": "激光预警",
+      "file": "09_音效/陷阱/激光预警.wav",
+      "category": "陷阱",
+      "type": "替换",
+      "ms": 800.0,
+      "trigger": "A182 第 2000 ms 一次。第二声已含在文件内",
+      "design": "两下玻璃短敲，间隔 400 毫秒",
+      "target": -17.2,
+      "peak": -6.43,
+      "level": -17.2,
+      "samples": 35280,
+      "sources": [
+        "toast",
+        "bamboo",
+        "latch"
+      ],
+      "edits": [
+        {
+          "source": "toast",
+          "clip": "458408_9159316-hq.mp3",
+          "start": 36,
+          "at": 0,
+          "speed": 0.8,
+          "reverse": false,
+          "duration": 168.0,
+          "gain": -2,
+          "eq": "glass",
+          "attack": 1,
+          "release": 56
+        },
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 1256,
+          "at": 0,
+          "speed": 0.96,
+          "reverse": false,
+          "duration": 136.01,
+          "gain": -4,
+          "eq": "warm",
+          "attack": 1,
+          "release": 53
+        },
+        {
+          "source": "latch",
+          "clip": "760626_13862037-hq.mp3",
+          "start": 381,
+          "at": 0,
+          "speed": 0.62,
+          "reverse": false,
+          "duration": 102.0,
+          "gain": -11,
+          "eq": "glass",
+          "attack": 1.2,
+          "release": 34
+        },
+        {
+          "source": "toast",
+          "clip": "458408_9159316-hq.mp3",
+          "start": 36,
+          "at": 400,
+          "speed": 0.81,
+          "reverse": false,
+          "duration": 168.0,
+          "gain": -2,
+          "eq": "glass",
+          "attack": 1,
+          "release": 56
+        },
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 1256,
+          "at": 400,
+          "speed": 0.96,
+          "reverse": false,
+          "duration": 136.01,
+          "gain": -4,
+          "eq": "warm",
+          "attack": 1,
+          "release": 53
+        },
+        {
+          "source": "latch",
+          "clip": "760626_13862037-hq.mp3",
+          "start": 381,
+          "at": 400,
+          "speed": 0.62,
+          "reverse": false,
+          "duration": 102.0,
+          "gain": -11,
+          "eq": "glass",
+          "attack": 1.2,
+          "release": 34
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 40,
+      "name": "激光发射",
+      "file": "09_音效/陷阱/激光发射.wav",
+      "category": "陷阱",
+      "type": "替换",
+      "ms": 1000.0,
+      "trigger": "A182 第 2800 ms。光带亮起后持续 1 秒",
+      "design": "触点合上，真实变压器嗡鸣伴随一秒电弧声",
+      "target": -18.2,
+      "peak": -2.8,
+      "level": -18.22,
+      "samples": 44100,
+      "sources": [
+        "toggle",
+        "spark",
+        "hum",
+        "weld",
+        "air"
+      ],
+      "edits": [
+        {
+          "source": "toggle",
+          "clip": "778444_8927049-hq.mp3",
+          "start": 150,
+          "at": 0,
+          "speed": 1.29,
+          "reverse": false,
+          "duration": 198.0,
+          "gain": 0,
+          "eq": "clean",
+          "attack": 0.7,
+          "release": 61
+        },
+        {
+          "source": "spark",
+          "clip": "403252_7809148-hq.mp3",
+          "start": 2268,
+          "at": 0,
+          "speed": 0.72,
+          "reverse": false,
+          "duration": 162.99,
+          "gain": -7,
+          "eq": "whisper",
+          "attack": 1.6,
+          "release": 58
+        },
+        {
+          "source": "hum",
+          "clip": "740458_14631530-hq.mp3",
+          "start": 2239,
+          "at": 0,
+          "speed": 1.23,
+          "reverse": false,
+          "duration": 1000.0,
+          "gain": -2,
+          "eq": "power",
+          "attack": 6,
+          "release": 12
+        },
+        {
+          "source": "weld",
+          "clip": "256915_1149179-hq.mp3",
+          "start": 9040,
+          "at": 5,
+          "speed": 0.81,
+          "reverse": false,
+          "duration": 990.0,
+          "gain": -13,
+          "eq": "valve",
+          "attack": 9,
+          "release": 37
+        },
+        {
+          "source": "air",
+          "clip": "211096_1038806-hq.mp3",
+          "start": 453,
+          "at": 1,
+          "speed": 0.64,
+          "reverse": false,
+          "duration": 990.0,
+          "gain": -17,
+          "eq": "valve",
+          "attack": 3,
+          "release": 27
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 41,
+      "name": "激光复位",
+      "file": "09_音效/陷阱/激光复位.wav",
+      "category": "陷阱",
+      "type": "替换",
+      "ms": 206.01,
+      "trigger": "A182 第 3800 ms 回到安全状态。有效声在 200 ms 内",
+      "design": "电闸松开，金属卡口轻弹",
+      "target": -19.7,
+      "peak": -6.07,
+      "level": -19.7,
+      "samples": 9085,
+      "sources": [
+        "toggle",
+        "latch",
+        "spray"
+      ],
+      "edits": [
+        {
+          "source": "toggle",
+          "clip": "778444_8927049-hq.mp3",
+          "start": 441,
+          "at": 0,
+          "speed": 1.02,
+          "reverse": false,
+          "duration": 180.34,
+          "gain": 0,
+          "eq": "warm",
+          "attack": 2,
+          "release": 43
+        },
+        {
+          "source": "latch",
+          "clip": "760626_13862037-hq.mp3",
+          "start": 3220,
+          "at": 26,
+          "speed": 0.64,
+          "reverse": false,
+          "duration": 116.01,
+          "gain": -7,
+          "eq": "glass",
+          "attack": 3,
+          "release": 52
+        },
+        {
+          "source": "spray",
+          "clip": "825617_11938538-hq.mp3",
+          "start": 9248,
+          "at": 0,
+          "speed": 1.22,
+          "reverse": false,
+          "duration": 131.0,
+          "gain": -12,
+          "eq": "whisper",
+          "attack": 2,
+          "release": 32
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 42,
+      "name": "交托",
+      "file": "09_音效/结局/交托.wav",
+      "category": "结局",
+      "type": "替换",
+      "ms": 2070.0,
+      "trigger": "确认交托，八片碎片离手时播放",
+      "design": "布袋滑开，八枚碎片依次落入，绳口收紧",
+      "target": -19.2,
+      "peak": -2.58,
+      "level": -19.2,
+      "samples": 91287,
+      "sources": [
+        "rpg-audio",
+        "coin",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "cloth4.ogg",
+          "start": 16,
+          "at": 0,
+          "speed": 0.87,
+          "duration": 370.98,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 4374,
+          "at": 245,
+          "speed": 0.97,
+          "duration": 161.97,
+          "gain": -3.0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_000.ogg",
+          "start": 0,
+          "at": 249,
+          "speed": 1.14,
+          "duration": 195.01,
+          "gain": -6.0,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 12842,
+          "at": 423,
+          "speed": 1.1099999999999999,
+          "duration": 161.97,
+          "gain": -3.45,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_001.ogg",
+          "start": 0,
+          "at": 427,
+          "speed": 1.24,
+          "duration": 181.38,
+          "gain": -6.4,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 15353,
+          "at": 560,
+          "speed": 1.25,
+          "duration": 162.0,
+          "gain": -3.9,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_002.ogg",
+          "start": 0,
+          "at": 564,
+          "speed": 1.3399999999999999,
+          "duration": 157.01,
+          "gain": -6.8,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 8129,
+          "at": 690,
+          "speed": 0.97,
+          "duration": 161.97,
+          "gain": -4.35,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_003.ogg",
+          "start": 0,
+          "at": 694,
+          "speed": 1.14,
+          "duration": 184.56,
+          "gain": -7.2,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 1301,
+          "at": 784,
+          "speed": 1.1099999999999999,
+          "duration": 161.97,
+          "gain": -4.8,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_000.ogg",
+          "start": 0,
+          "at": 788,
+          "speed": 1.24,
+          "duration": 186.05,
+          "gain": -7.6,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 4374,
+          "at": 888,
+          "speed": 1.25,
+          "duration": 162.0,
+          "gain": -5.25,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_001.ogg",
+          "start": 0,
+          "at": 892,
+          "speed": 1.3399999999999999,
+          "duration": 167.85,
+          "gain": -8.0,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 12842,
+          "at": 984,
+          "speed": 0.97,
+          "duration": 161.97,
+          "gain": -5.7,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_002.ogg",
+          "start": 0,
+          "at": 988,
+          "speed": 1.14,
+          "duration": 184.56,
+          "gain": -8.4,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 17748,
+          "at": 1055,
+          "speed": 1.1099999999999999,
+          "duration": 161.97,
+          "gain": -6.15,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_003.ogg",
+          "start": 0,
+          "at": 1059,
+          "speed": 1.24,
+          "duration": 169.68,
+          "gain": -8.8,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleCoins.ogg",
+          "start": 104,
+          "at": 958,
+          "speed": 0.94,
+          "duration": 466.98,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "cloth3.ogg",
+          "start": 65,
+          "at": 1217,
+          "speed": 0.76,
+          "duration": 547.96,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather.ogg",
+          "start": 66,
+          "at": 1333,
+          "speed": 0.71,
+          "duration": 404.65,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "dropLeather.ogg",
+          "start": 69,
+          "at": 1536,
+          "speed": 0.86,
+          "duration": 373.95,
+          "gain": -2,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 43,
+      "name": "共享",
+      "file": "09_音效/结局/共享.wav",
+      "category": "结局",
+      "type": "替换",
+      "ms": 2000.0,
+      "trigger": "共享确认时播放。可与同频呼噜同时起播",
+      "design": "风铃沿光带渐远，毛线球轻弹后滚回脚边",
+      "target": -21.6,
+      "peak": -9.58,
+      "level": -21.6,
+      "samples": 88200,
+      "sources": [
+        "chimes",
+        "wings",
+        "bell",
+        "bamboo",
+        "leaves",
+        "flap"
+      ],
+      "edits": [
+        {
+          "source": "chimes",
+          "clip": "222893_2386532-hq.mp3",
+          "start": 785,
+          "at": 0,
+          "speed": 1.15,
+          "reverse": false,
+          "duration": 1329.0,
+          "gain": -3,
+          "eq": "air",
+          "attack": 78,
+          "release": 412
+        },
+        {
+          "source": "chimes",
+          "clip": "222893_2386532-hq.mp3",
+          "start": 45821,
+          "at": 199,
+          "speed": 1.46,
+          "reverse": false,
+          "duration": 1016.01,
+          "gain": -9,
+          "eq": "cut",
+          "attack": 127,
+          "release": 381
+        },
+        {
+          "source": "wings",
+          "clip": "651753_10633223-hq.mp3",
+          "start": 1460,
+          "at": 33,
+          "speed": 0.94,
+          "reverse": false,
+          "duration": 952.0,
+          "gain": -4,
+          "eq": "wind",
+          "attack": 95,
+          "release": 320
+        },
+        {
+          "source": "bell",
+          "clip": "874632_16682330-hq.mp3",
+          "start": 7078,
+          "at": 192,
+          "speed": 0.59,
+          "reverse": false,
+          "duration": 533.99,
+          "gain": -12,
+          "eq": "glass",
+          "attack": 164,
+          "release": 151
+        },
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 1254,
+          "at": 1080,
+          "speed": 0.52,
+          "reverse": false,
+          "duration": 132.0,
+          "gain": -1,
+          "eq": "soft",
+          "attack": 5,
+          "release": 45
+        },
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 856,
+          "at": 1310,
+          "speed": 0.61,
+          "reverse": false,
+          "duration": 132.0,
+          "gain": -4,
+          "eq": "soft",
+          "attack": 5,
+          "release": 45
+        },
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 1658,
+          "at": 1440,
+          "speed": 0.71,
+          "reverse": false,
+          "duration": 132.0,
+          "gain": -7,
+          "eq": "soft",
+          "attack": 5,
+          "release": 45
+        },
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 440,
+          "at": 1524,
+          "speed": 0.78,
+          "reverse": false,
+          "duration": 132.0,
+          "gain": -10,
+          "eq": "soft",
+          "attack": 5,
+          "release": 45
+        },
+        {
+          "source": "wings",
+          "clip": "651753_10633223-hq.mp3",
+          "start": 2205,
+          "at": 1321,
+          "speed": 1.03,
+          "reverse": false,
+          "duration": 539.0,
+          "gain": -8,
+          "eq": "wind",
+          "attack": 47,
+          "release": 123
+        },
+        {
+          "source": "leaves",
+          "clip": "179339_544580-hq.mp3",
+          "start": 775,
+          "at": 1445,
+          "speed": 0.89,
+          "reverse": false,
+          "duration": 406.01,
+          "gain": -14,
+          "eq": "soft",
+          "attack": 61,
+          "release": 117
+        },
+        {
+          "source": "flap",
+          "clip": "506940_717697-hq.mp3",
+          "start": 1443,
+          "at": 1763,
+          "speed": 1.43,
+          "reverse": false,
+          "duration": 207.01,
+          "gain": -6,
+          "eq": "warm",
+          "attack": 17,
+          "release": 56
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 44,
+      "name": "木栈桥_01",
+      "file": "扩展音效/五关脚步/木栈桥_01.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 122.0,
+      "trigger": "罐头夜市，奔跑触地时三选一，相邻两步避免相同",
+      "design": "爪尖轻敲木板，肉垫随后压下",
+      "target": -25.8,
+      "peak": -6.93,
+      "level": -25.8,
+      "samples": 5380,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep00.ogg",
+          "start": 24,
+          "at": 0,
+          "speed": 1.5552000000000001,
+          "duration": 90.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace2.ogg",
+          "start": 57,
+          "at": 3,
+          "speed": 1.7172000000000003,
+          "duration": 93.97,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactWood_light_000.ogg",
+          "start": 0,
+          "at": 1,
+          "speed": 0.84,
+          "duration": 111.97,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather.ogg",
+          "start": 66,
+          "at": 4,
+          "speed": 1.75,
+          "duration": 96.98,
+          "gain": -12,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 45,
+      "name": "木栈桥_02",
+      "file": "扩展音效/五关脚步/木栈桥_02.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 112.0,
+      "trigger": "罐头夜市，奔跑触地时三选一，相邻两步避免相同",
+      "design": "爪尖轻敲木板，肉垫随后压下",
+      "target": -27.3,
+      "peak": -11.03,
+      "level": -27.3,
+      "samples": 4939,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep07.ogg",
+          "start": 22,
+          "at": 0,
+          "speed": 1.7376,
+          "duration": 90.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 1,
+          "speed": 1.9186,
+          "duration": 93.97,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactWood_light_001.ogg",
+          "start": 0,
+          "at": 1,
+          "speed": 0.9209999999999999,
+          "duration": 110.98,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather2.ogg",
+          "start": 65,
+          "at": 4,
+          "speed": 1.75,
+          "duration": 96.98,
+          "gain": -12,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 46,
+      "name": "木栈桥_03",
+      "file": "扩展音效/五关脚步/木栈桥_03.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 131.0,
+      "trigger": "罐头夜市，奔跑触地时三选一，相邻两步避免相同",
+      "design": "爪尖轻敲木板，肉垫随后压下",
+      "target": -26.9,
+      "peak": -12.24,
+      "level": -26.9,
+      "samples": 5777,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep06.ogg",
+          "start": 3,
+          "at": 0,
+          "speed": 1.4207999999999998,
+          "duration": 90.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace1.ogg",
+          "start": 46,
+          "at": 6,
+          "speed": 1.5688,
+          "duration": 93.97,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactWood_light_002.ogg",
+          "start": 0,
+          "at": 1,
+          "speed": 1.002,
+          "duration": 111.97,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather.ogg",
+          "start": 66,
+          "at": 4,
+          "speed": 1.75,
+          "duration": 96.98,
+          "gain": -12,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 47,
+      "name": "林叶_01",
+      "file": "扩展音效/五关脚步/林叶_01.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 124.99,
+      "trigger": "曼波森林，奔跑触地时三选一，相邻两步避免相同",
+      "design": "枯叶受压，枝梗短促擦过",
+      "target": -25.8,
+      "peak": -10.71,
+      "level": -25.8,
+      "samples": 5512,
+      "sources": [
+        "rpg-audio",
+        "leaves"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep00.ogg",
+          "start": 24,
+          "at": 0,
+          "speed": 1.62,
+          "duration": 86.98,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "leaves",
+          "clip": "leaves.mp3",
+          "start": 411,
+          "at": 0,
+          "speed": 1.59,
+          "duration": 115.99,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookFlip3.ogg",
+          "start": 18,
+          "at": 8,
+          "speed": 1.48,
+          "duration": 90.98,
+          "gain": -12,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 48,
+      "name": "林叶_02",
+      "file": "扩展音效/五关脚步/林叶_02.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 115.01,
+      "trigger": "曼波森林，奔跑触地时三选一，相邻两步避免相同",
+      "design": "枯叶受压，枝梗短促擦过",
+      "target": -27.3,
+      "peak": -9.05,
+      "level": -27.3,
+      "samples": 5072,
+      "sources": [
+        "rpg-audio",
+        "leaves"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep07.ogg",
+          "start": 22,
+          "at": 0,
+          "speed": 1.81,
+          "duration": 86.98,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "leaves",
+          "clip": "leaves.mp3",
+          "start": 847,
+          "at": 0,
+          "speed": 1.36,
+          "duration": 114.99,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookFlip3.ogg",
+          "start": 18,
+          "at": 8,
+          "speed": 1.48,
+          "duration": 90.98,
+          "gain": -12,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 49,
+      "name": "林叶_03",
+      "file": "扩展音效/五关脚步/林叶_03.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 133.99,
+      "trigger": "曼波森林，奔跑触地时三选一，相邻两步避免相同",
+      "design": "枯叶受压，枝梗短促擦过",
+      "target": -26.9,
+      "peak": -9.25,
+      "level": -26.9,
+      "samples": 5909,
+      "sources": [
+        "rpg-audio",
+        "leaves"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep06.ogg",
+          "start": 3,
+          "at": 0,
+          "speed": 1.48,
+          "duration": 86.98,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "leaves",
+          "clip": "leaves.mp3",
+          "start": 1460,
+          "at": 0,
+          "speed": 1.67,
+          "duration": 115.99,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookFlip3.ogg",
+          "start": 18,
+          "at": 8,
+          "speed": 1.48,
+          "duration": 90.98,
+          "gain": -12,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 50,
+      "name": "钢板_01",
+      "file": "扩展音效/五关脚步/钢板_01.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 128.0,
+      "trigger": "废弃罐头工坊，奔跑触地时三选一，相邻两步避免相同",
+      "design": "踏到钢板，铆钉跟着轻响",
+      "target": -25.8,
+      "peak": -7.07,
+      "level": -25.8,
+      "samples": 5645,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep00.ogg",
+          "start": 24,
+          "at": 0,
+          "speed": 1.4256000000000002,
+          "duration": 94.99,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_001.ogg",
+          "start": 0,
+          "at": 2,
+          "speed": 1.25,
+          "duration": 120.0,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalClick.ogg",
+          "start": 79,
+          "at": 5,
+          "speed": 1.33,
+          "duration": 87.98,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalPot1.ogg",
+          "start": 86,
+          "at": 3,
+          "speed": 0.91,
+          "duration": 122.97,
+          "gain": -7,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 51,
+      "name": "钢板_02",
+      "file": "扩展音效/五关脚步/钢板_02.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 118.0,
+      "trigger": "废弃罐头工坊，奔跑触地时三选一，相邻两步避免相同",
+      "design": "踏到钢板，铆钉跟着轻响",
+      "target": -27.3,
+      "peak": -10.9,
+      "level": -27.3,
+      "samples": 5204,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep07.ogg",
+          "start": 22,
+          "at": 0,
+          "speed": 1.5928,
+          "duration": 94.99,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_002.ogg",
+          "start": 0,
+          "at": 2,
+          "speed": 1.43,
+          "duration": 115.99,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalClick.ogg",
+          "start": 79,
+          "at": 5,
+          "speed": 1.5,
+          "duration": 87.98,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalPot1.ogg",
+          "start": 86,
+          "at": 3,
+          "speed": 0.97,
+          "duration": 114.99,
+          "gain": -7,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 52,
+      "name": "钢板_03",
+      "file": "扩展音效/五关脚步/钢板_03.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 137.01,
+      "trigger": "废弃罐头工坊，奔跑触地时三选一，相邻两步避免相同",
+      "design": "踏到钢板，铆钉跟着轻响",
+      "target": -26.9,
+      "peak": -12.09,
+      "level": -26.9,
+      "samples": 6042,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep06.ogg",
+          "start": 3,
+          "at": 0,
+          "speed": 1.3024,
+          "duration": 94.99,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_003.ogg",
+          "start": 0,
+          "at": 2,
+          "speed": 1.15,
+          "duration": 119.98,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalClick.ogg",
+          "start": 79,
+          "at": 5,
+          "speed": 1.6700000000000002,
+          "duration": 87.98,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalPot1.ogg",
+          "start": 86,
+          "at": 3,
+          "speed": 0.88,
+          "duration": 122.97,
+          "gain": -7,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 53,
+      "name": "玻璃_01",
+      "file": "扩展音效/五关脚步/玻璃_01.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 131.0,
+      "trigger": "霓虹喵城，奔跑触地时三选一，相邻两步避免相同",
+      "design": "玻璃台面留下一声轻脆的回弹",
+      "target": -25.8,
+      "peak": -7.85,
+      "level": -25.8,
+      "samples": 5777,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace2.ogg",
+          "start": 57,
+          "at": 2,
+          "speed": 1.9116,
+          "duration": 101.97,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "footstep00.ogg",
+          "start": 24,
+          "at": 0,
+          "speed": 1.62,
+          "duration": 89.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_001.ogg",
+          "start": 0,
+          "at": 4,
+          "speed": 1.2,
+          "duration": 106.98,
+          "gain": -4,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 54,
+      "name": "玻璃_02",
+      "file": "扩展音效/五关脚步/玻璃_02.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 121.0,
+      "trigger": "霓虹喵城，奔跑触地时三选一，相邻两步避免相同",
+      "design": "玻璃台面留下一声轻脆的回弹",
+      "target": -27.3,
+      "peak": -10.8,
+      "level": -27.3,
+      "samples": 5336,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace1.ogg",
+          "start": 46,
+          "at": 2,
+          "speed": 2.1358,
+          "duration": 101.97,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "footstep07.ogg",
+          "start": 22,
+          "at": 0,
+          "speed": 1.81,
+          "duration": 89.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_000.ogg",
+          "start": 0,
+          "at": 4,
+          "speed": 1.35,
+          "duration": 106.98,
+          "gain": -4,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 55,
+      "name": "玻璃_03",
+      "file": "扩展音效/五关脚步/玻璃_03.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 140.0,
+      "trigger": "霓虹喵城，奔跑触地时三选一，相邻两步避免相同",
+      "design": "玻璃台面留下一声轻脆的回弹",
+      "target": -26.9,
+      "peak": -11.37,
+      "level": -26.9,
+      "samples": 6174,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 2,
+          "speed": 1.7464,
+          "duration": 101.97,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "footstep06.ogg",
+          "start": 3,
+          "at": 0,
+          "speed": 1.48,
+          "duration": 89.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_002.ogg",
+          "start": 0,
+          "at": 4,
+          "speed": 1.26,
+          "duration": 106.98,
+          "gain": -4,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 56,
+      "name": "星晶_01",
+      "file": "扩展音效/五关脚步/星晶_01.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 133.99,
+      "trigger": "失落喵星，奔跑触地时三选一，相邻两步避免相同",
+      "design": "细小晶粒随脚步轻碰",
+      "target": -25.8,
+      "peak": -8.29,
+      "level": -25.8,
+      "samples": 5909,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds",
+        "bell",
+        "coin"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep00.ogg",
+          "start": 24,
+          "at": 2,
+          "speed": 1.539,
+          "duration": 103.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "footstep_snow_000.ogg",
+          "start": 0,
+          "at": 0,
+          "speed": 1.62,
+          "duration": 112.97,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "bell",
+          "clip": "bell.mp3",
+          "start": 2291,
+          "at": 5,
+          "speed": 0.46,
+          "duration": 112.97,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 4374,
+          "at": 8,
+          "speed": 1.17,
+          "duration": 109.98,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_002.ogg",
+          "start": 0,
+          "at": 22,
+          "speed": 1.53,
+          "duration": 111.97,
+          "gain": -9,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 57,
+      "name": "星晶_02",
+      "file": "扩展音效/五关脚步/星晶_02.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 123.99,
+      "trigger": "失落喵星，奔跑触地时三选一，相邻两步避免相同",
+      "design": "细小晶粒随脚步轻碰",
+      "target": -27.3,
+      "peak": -10.66,
+      "level": -27.3,
+      "samples": 5468,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds",
+        "bell",
+        "coin"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep07.ogg",
+          "start": 22,
+          "at": 2,
+          "speed": 1.7195,
+          "duration": 103.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "footstep_snow_001.ogg",
+          "start": 0,
+          "at": 0,
+          "speed": 1.81,
+          "duration": 112.97,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "bell",
+          "clip": "bell.mp3",
+          "start": 3068,
+          "at": 5,
+          "speed": 0.5,
+          "duration": 112.97,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 12842,
+          "at": 8,
+          "speed": 1.2999999999999998,
+          "duration": 109.98,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_002.ogg",
+          "start": 0,
+          "at": 22,
+          "speed": 1.47,
+          "duration": 101.97,
+          "gain": -9,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 58,
+      "name": "星晶_03",
+      "file": "扩展音效/五关脚步/星晶_03.wav",
+      "category": "五关脚步",
+      "type": "新增",
+      "ms": 142.99,
+      "trigger": "失落喵星，奔跑触地时三选一，相邻两步避免相同",
+      "design": "细小晶粒随脚步轻碰",
+      "target": -26.9,
+      "peak": -12.36,
+      "level": -26.9,
+      "samples": 6306,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds",
+        "bell",
+        "coin"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "footstep06.ogg",
+          "start": 3,
+          "at": 2,
+          "speed": 1.406,
+          "duration": 103.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "footstep_snow_002.ogg",
+          "start": 0,
+          "at": 0,
+          "speed": 1.48,
+          "duration": 112.97,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "bell",
+          "clip": "bell.mp3",
+          "start": 6311,
+          "at": 5,
+          "speed": 0.54,
+          "duration": 112.95,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 8129,
+          "at": 8,
+          "speed": 1.43,
+          "duration": 109.98,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_002.ogg",
+          "start": 0,
+          "at": 22,
+          "speed": 1.57,
+          "duration": 116.98,
+          "gain": -9,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 59,
+      "name": "轻击_01",
+      "file": "扩展音效/战斗反馈/轻击_01.wav",
+      "category": "战斗反馈",
+      "type": "新增",
+      "ms": 147.01,
+      "trigger": "J1 命中或 J3 第一爪实际命中",
+      "design": "掌面短拍，带一点皮革折响",
+      "target": -16.7,
+      "peak": -2.83,
+      "level": -16.74,
+      "samples": 6483,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace2.ogg",
+          "start": 57,
+          "at": 0,
+          "speed": 1.31,
+          "duration": 142.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPunch_medium_000.ogg",
+          "start": 16,
+          "at": 0,
+          "speed": 1.77,
+          "duration": 137.98,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather2.ogg",
+          "start": 65,
+          "at": 5,
+          "speed": 1.39,
+          "duration": 121.97,
+          "gain": -7,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 60,
+      "name": "轻击_02",
+      "file": "扩展音效/战斗反馈/轻击_02.wav",
+      "category": "战斗反馈",
+      "type": "新增",
+      "ms": 158.0,
+      "trigger": "J2 命中，可与轻击 01 轮换",
+      "design": "爪尖先触到，掌垫随后拍下",
+      "target": -16.7,
+      "peak": -2.92,
+      "level": -16.71,
+      "samples": 6968,
+      "sources": [
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookClose.ogg",
+          "start": 61,
+          "at": 0,
+          "speed": 1.18,
+          "duration": 128.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "chop.ogg",
+          "start": 46,
+          "at": 0,
+          "speed": 1.2,
+          "duration": 115.99,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "footstep07.ogg",
+          "start": 22,
+          "at": 4,
+          "speed": 1.28,
+          "duration": 122.97,
+          "gain": -3,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 61,
+      "name": "重击",
+      "file": "扩展音效/战斗反馈/重击.wav",
+      "category": "战斗反馈",
+      "type": "新增",
+      "ms": 215.01,
+      "trigger": "J3 第二爪或强力攻击实际命中",
+      "design": "掌面重拍，低频稍晚结束，布料回弹",
+      "target": -15.5,
+      "peak": -2.87,
+      "level": -15.53,
+      "samples": 9482,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace1.ogg",
+          "start": 46,
+          "at": 0,
+          "speed": 0.89,
+          "duration": 188.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "chop.ogg",
+          "start": 48,
+          "at": 0,
+          "speed": 0.77,
+          "duration": 156.98,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPunch_heavy_003.ogg",
+          "start": 0,
+          "at": 0,
+          "speed": 1.21,
+          "duration": 210.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather2.ogg",
+          "start": 65,
+          "at": 18,
+          "speed": 1.12,
+          "duration": 163.97,
+          "gain": -6,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 62,
+      "name": "夜市追抓",
+      "file": "扩展音效/战斗反馈/夜市追抓.wav",
+      "category": "战斗反馈",
+      "type": "新增",
+      "ms": 140.0,
+      "trigger": "Q01 整套追加，J3 第 300 ms。命中另判",
+      "design": "追抓的风声更细，末尾掠过爪尖",
+      "target": -18.3,
+      "peak": -3.68,
+      "level": -18.3,
+      "samples": 6174,
+      "sources": [
+        "rod",
+        "whip",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "rod",
+          "clip": "rod.mp3",
+          "start": 15966,
+          "at": 0,
+          "speed": 0.98,
+          "duration": 135.99,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 13,
+          "at": 0,
+          "speed": 1.48,
+          "duration": 130.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "drawKnife1.ogg",
+          "start": 72,
+          "at": 0,
+          "speed": 1.34,
+          "duration": 138.98,
+          "gain": -7,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 63,
+      "name": "敌人败退",
+      "file": "扩展音效/战斗反馈/敌人败退.wav",
+      "category": "战斗反馈",
+      "type": "新增",
+      "ms": 347.01,
+      "trigger": "普通敌人耐久归零。A163",
+      "design": "小猫低低叫一声，退到远处",
+      "target": -19.5,
+      "peak": -9.41,
+      "level": -19.5,
+      "samples": 15303,
+      "sources": [
+        "trill",
+        "flap",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "trill",
+          "clip": "trill.mp3",
+          "start": 6140,
+          "at": 0,
+          "speed": 1.36,
+          "duration": 341.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "flap",
+          "clip": "flap.mp3",
+          "start": 3383,
+          "at": 7,
+          "speed": 1.13,
+          "duration": 176.98,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather.ogg",
+          "start": 66,
+          "at": 8,
+          "speed": 1.39,
+          "duration": 153.97,
+          "gain": -8,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 64,
+      "name": "地形击败",
+      "file": "扩展音效/战斗反馈/地形击败.wav",
+      "category": "战斗反馈",
+      "type": "新增",
+      "ms": 462.0,
+      "trigger": "环境完成击败结算。A169，每个目标一次",
+      "design": "坠落时带起一阵风，尾声是奖励落袋",
+      "target": -18,
+      "peak": -3.61,
+      "level": -18.0,
+      "samples": 20374,
+      "sources": [
+        "whip",
+        "coin",
+        "bell",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 4,
+          "at": 0,
+          "speed": 0.72,
+          "duration": 252.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 1301,
+          "at": 137,
+          "speed": 1.34,
+          "duration": 250.98,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "bell",
+          "clip": "bell.mp3",
+          "start": 6311,
+          "at": 170,
+          "speed": 0.61,
+          "duration": 261.95,
+          "gain": -9,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_001.ogg",
+          "start": 0,
+          "at": 148,
+          "speed": 1.53,
+          "duration": 147.01,
+          "gain": -5,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 65,
+      "name": "敌方远射",
+      "file": "扩展音效/战斗反馈/敌方远射.wav",
+      "category": "战斗反馈",
+      "type": "新增",
+      "ms": 202.0,
+      "trigger": "远程敌人的弹体离开发射点",
+      "design": "弹体离弦，带短促的弹性抽响",
+      "target": -18.5,
+      "peak": -6.19,
+      "level": -18.5,
+      "samples": 8908,
+      "sources": [
+        "rod",
+        "whip",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "rod",
+          "clip": "rod.mp3",
+          "start": 216,
+          "at": 0,
+          "speed": 0.82,
+          "duration": 191.95,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 13,
+          "at": 0,
+          "speed": 1.39,
+          "duration": 172.97,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookOpen.ogg",
+          "start": 30,
+          "at": 0,
+          "speed": 1.94,
+          "duration": 71.79,
+          "gain": -7,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 66,
+      "name": "弹体消散",
+      "file": "扩展音效/战斗反馈/弹体消散.wav",
+      "category": "战斗反馈",
+      "type": "新增",
+      "ms": 178.0,
+      "trigger": "弹体碰墙或消失。A165",
+      "design": "薄壳碎开，零星碎屑落下",
+      "target": -21,
+      "peak": -2.96,
+      "level": -21.01,
+      "samples": 7850,
+      "sources": [
+        "leaves",
+        "impact-sounds",
+        "coin"
+      ],
+      "edits": [
+        {
+          "source": "leaves",
+          "clip": "leaves.mp3",
+          "start": 3096,
+          "at": 0,
+          "speed": 1.66,
+          "duration": 169.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_003.ogg",
+          "start": 0,
+          "at": 1,
+          "speed": 1.34,
+          "duration": 145.99,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 15353,
+          "at": 9,
+          "speed": 1.33,
+          "duration": 148.98,
+          "gain": -7,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 67,
+      "name": "盾兵垂盾",
+      "file": "扩展音效/战斗反馈/盾兵垂盾.wav",
+      "category": "战斗反馈",
+      "type": "新增",
+      "ms": 304.99,
+      "trigger": "盾兵冲刺结束，进入可击窗口。A157",
+      "design": "盾边擦地，盾扣垂落",
+      "target": -18.2,
+      "peak": -5.96,
+      "level": -18.2,
+      "samples": 13450,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "drawKnife1.ogg",
+          "start": 72,
+          "at": 0,
+          "speed": 0.98,
+          "duration": 204.97,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalPot3.ogg",
+          "start": 57,
+          "at": 72,
+          "speed": 1.13,
+          "duration": 220.98,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 75,
+          "speed": 1.09,
+          "duration": 126.98,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_002.ogg",
+          "start": 0,
+          "at": 91,
+          "speed": 0.81,
+          "duration": 209.98,
+          "gain": -4,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 68,
+      "name": "锁定方向",
+      "file": "扩展音效/战斗反馈/锁定方向.wav",
+      "category": "战斗反馈",
+      "type": "新增",
+      "ms": 182.99,
+      "trigger": "显示锁向实线时一次。A155",
+      "design": "棘轮先后咬合，锁住方向",
+      "target": -18.8,
+      "peak": -3.23,
+      "level": -18.8,
+      "samples": 8070,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "metalClick.ogg",
+          "start": 79,
+          "at": 0,
+          "speed": 1.62,
+          "duration": 106.98,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 66,
+          "speed": 1.18,
+          "duration": 116.96,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_002.ogg",
+          "start": 0,
+          "at": 68,
+          "speed": 1.06,
+          "duration": 101.97,
+          "gain": -1,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 69,
+      "name": "抓藤",
+      "file": "扩展音效/动作与交互/抓藤.wav",
+      "category": "动作与交互",
+      "type": "新增",
+      "ms": 211.0,
+      "trigger": "第二关抓住藤蔓。X037 首次进入",
+      "design": "藤条绷紧，枝叶和爪子摩擦",
+      "target": -21.1,
+      "peak": -6.74,
+      "level": -21.1,
+      "samples": 9305,
+      "sources": [
+        "leaves",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "leaves",
+          "clip": "leaves.mp3",
+          "start": 1460,
+          "at": 0,
+          "speed": 1.14,
+          "duration": 182.97,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather2.ogg",
+          "start": 65,
+          "at": 0,
+          "speed": 1.2,
+          "duration": 191.97,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "creak3.ogg",
+          "start": 24.46,
+          "at": 11,
+          "speed": 1.58,
+          "duration": 190.98,
+          "gain": -6,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 70,
+      "name": "坠崖",
+      "file": "扩展音效/动作与交互/坠崖.wav",
+      "category": "动作与交互",
+      "type": "新增",
+      "ms": 548.0,
+      "trigger": "越过关卡下界时一次。A003",
+      "design": "下坠的喵叫，声音逐渐远去",
+      "target": -17.8,
+      "peak": -10.16,
+      "level": -17.8,
+      "samples": 24167,
+      "sources": [
+        "meow",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "meow",
+          "clip": "meow.oga",
+          "start": 292,
+          "at": 0,
+          "speed": 1.26,
+          "duration": 543.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "cloth4.ogg",
+          "start": 16,
+          "at": 0,
+          "speed": 0.78,
+          "duration": 403.97,
+          "gain": -11,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 71,
+      "name": "掌心蓄力",
+      "file": "扩展音效/动作与交互/掌心蓄力.wav",
+      "category": "动作与交互",
+      "type": "新增",
+      "ms": 250.0,
+      "trigger": "X002 / X007 起手。落掌时另播老吴撼地掌",
+      "design": "布料和木板受力，向落掌收紧",
+      "target": -19.5,
+      "peak": -2.52,
+      "level": -19.66,
+      "samples": 11025,
+      "sources": [
+        "rpg-audio",
+        "leaves"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "cloth1.ogg",
+          "start": 81,
+          "at": 0,
+          "speed": 1.17,
+          "duration": 247.98,
+          "gain": 0,
+          "reverse": true
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookClose.ogg",
+          "start": 64,
+          "at": 45,
+          "speed": 0.84,
+          "duration": 178.0,
+          "gain": -6,
+          "reverse": true
+        },
+        {
+          "source": "leaves",
+          "clip": "leaves.mp3",
+          "start": 2244,
+          "at": 106,
+          "speed": 1.13,
+          "duration": 138.98,
+          "gain": -8,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 72,
+      "name": "九命碎片",
+      "file": "扩展音效/动作与交互/九命碎片.wav",
+      "category": "动作与交互",
+      "type": "新增",
+      "ms": 762.0,
+      "trigger": "P02 普通碎片入手。A128 等拾取光柱",
+      "design": "小块玻璃轻碰，碎片在掌中滑动两下",
+      "target": -18.1,
+      "peak": -5.91,
+      "level": -18.1,
+      "samples": 33604,
+      "sources": [
+        "toast",
+        "wine",
+        "coin",
+        "chimes"
+      ],
+      "edits": [
+        {
+          "source": "toast",
+          "clip": "458408_9159316-hq.mp3",
+          "start": 2686,
+          "at": 0,
+          "speed": 0.85,
+          "reverse": false,
+          "duration": 427.01,
+          "gain": -2,
+          "eq": "glass",
+          "attack": 2,
+          "release": 130
+        },
+        {
+          "source": "wine",
+          "clip": "549899_11663790-hq.mp3",
+          "start": 0,
+          "at": 43,
+          "speed": 0.57,
+          "reverse": false,
+          "duration": 673.99,
+          "gain": -5,
+          "eq": "glass",
+          "attack": 2.1,
+          "release": 198
+        },
+        {
+          "source": "coin",
+          "clip": "776504_457982-hq.mp3",
+          "start": 17744,
+          "at": 56,
+          "speed": 1.11,
+          "reverse": false,
+          "duration": 262.99,
+          "gain": -7,
+          "eq": "glass",
+          "attack": 4,
+          "release": 53
+        },
+        {
+          "source": "chimes",
+          "clip": "222893_2386532-hq.mp3",
+          "start": 1176,
+          "at": 7,
+          "speed": 1.45,
+          "reverse": false,
+          "duration": 693.99,
+          "gain": -9,
+          "eq": "air",
+          "attack": 56,
+          "release": 200
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 73,
+      "name": "技能就绪",
+      "file": "扩展音效/动作与交互/技能就绪.wav",
+      "category": "动作与交互",
+      "type": "新增",
+      "ms": 172.0,
+      "trigger": "可选提示。冷却清零且能量充足时一次",
+      "design": "一颗小玻璃珠清脆弹回",
+      "target": -23.6,
+      "peak": -10.94,
+      "level": -23.6,
+      "samples": 7585,
+      "sources": [
+        "impact-sounds",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_000.ogg",
+          "start": 0,
+          "at": 0,
+          "speed": 1.62,
+          "duration": 142.4,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalClick.ogg",
+          "start": 79,
+          "at": 1,
+          "speed": 1.63,
+          "duration": 95.99,
+          "gain": -10,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 74,
+      "name": "超级结束",
+      "file": "扩展音效/动作与交互/超级结束.wav",
+      "category": "动作与交互",
+      "type": "新增",
+      "ms": 564.99,
+      "trigger": "超级形态计时结束时一次",
+      "design": "衣料落回，颈铃最后一晃",
+      "target": -20,
+      "peak": -4.71,
+      "level": -20.0,
+      "samples": 24916,
+      "sources": [
+        "rpg-audio",
+        "bell",
+        "trill"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "cloth3.ogg",
+          "start": 65,
+          "at": 0,
+          "speed": 0.81,
+          "duration": 427.98,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "bell",
+          "clip": "bell.mp3",
+          "start": 7132,
+          "at": 58,
+          "speed": 0.49,
+          "duration": 419.95,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "footstep07.ogg",
+          "start": 22,
+          "at": 304,
+          "speed": 1.19,
+          "duration": 143.97,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "trill",
+          "clip": "trill.mp3",
+          "start": 12451,
+          "at": 0,
+          "speed": 1.07,
+          "duration": 541.97,
+          "gain": -6,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 75,
+      "name": "吊桶松绳",
+      "file": "扩展音效/动作与交互/吊桶松绳.wav",
+      "category": "动作与交互",
+      "type": "新增",
+      "ms": 350.0,
+      "trigger": "A115 第 650 ms 松绳。第 1000 ms 另播吊桶落下",
+      "design": "绳结滑开，转轴越转越快",
+      "target": -19.3,
+      "peak": -7.6,
+      "level": -19.3,
+      "samples": 15435,
+      "sources": [
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 0,
+          "speed": 0.92,
+          "duration": 148.98,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "creak1.ogg",
+          "start": 159.7,
+          "at": 0,
+          "speed": 1.39,
+          "duration": 341.97,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "cloth4.ogg",
+          "start": 16,
+          "at": 2,
+          "speed": 1.06,
+          "duration": 323.97,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 43,
+          "speed": 1.76,
+          "duration": 45.99,
+          "gain": -9,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 138,
+          "speed": 1.84,
+          "duration": 45.99,
+          "gain": -9,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 213,
+          "speed": 1.92,
+          "duration": 45.99,
+          "gain": -9,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 269,
+          "speed": 2.0,
+          "duration": 46.01,
+          "gain": -9,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 314,
+          "speed": 2.08,
+          "duration": 35.99,
+          "gain": -9,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 76,
+      "name": "装备穿戴",
+      "file": "扩展音效/动作与交互/装备穿戴.wav",
+      "category": "动作与交互",
+      "type": "新增",
+      "ms": 277.01,
+      "trigger": "确认更换头、颈或尾部装备",
+      "design": "穿过皮带，搭扣卡紧",
+      "target": -20.3,
+      "peak": -4.64,
+      "level": -20.3,
+      "samples": 12216,
+      "sources": [
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather.ogg",
+          "start": 66,
+          "at": 0,
+          "speed": 1.1,
+          "duration": 219.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "clothBelt2.ogg",
+          "start": 37,
+          "at": 13,
+          "speed": 1.34,
+          "duration": 242.97,
+          "gain": -9,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 109,
+          "speed": 1.1,
+          "duration": 152.97,
+          "gain": -3,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 77,
+      "name": "出口解锁",
+      "file": "扩展音效/动作与交互/出口解锁.wav",
+      "category": "动作与交互",
+      "type": "新增",
+      "ms": 768.0,
+      "trigger": "清场出口开启。A118",
+      "design": "门闩拉开，门板擦过轨道",
+      "target": -17.8,
+      "peak": -3.35,
+      "level": -17.8,
+      "samples": 33869,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "metalClick.ogg",
+          "start": 79,
+          "at": 0,
+          "speed": 0.81,
+          "duration": 186.98,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "doorOpen_2.ogg",
+          "start": 51,
+          "at": 0,
+          "speed": 1.45,
+          "duration": 744.97,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace1.ogg",
+          "start": 46,
+          "at": 577,
+          "speed": 1.09,
+          "duration": 145.99,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_003.ogg",
+          "start": 0,
+          "at": 570,
+          "speed": 0.96,
+          "duration": 195.01,
+          "gain": -8,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 78,
+      "name": "收翼",
+      "file": "扩展音效/动作与交互/收翼.wav",
+      "category": "动作与交互",
+      "type": "新增",
+      "ms": 282.99,
+      "trigger": "滑翔结束或手动收翼",
+      "design": "两翼贴回背部，羽缘轻擦",
+      "target": -21.4,
+      "peak": -8.0,
+      "level": -21.4,
+      "samples": 12480,
+      "sources": [
+        "wings",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "wings",
+          "clip": "wings.mp3",
+          "start": 2204,
+          "at": 0,
+          "speed": 1.05,
+          "duration": 279.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "handleSmallLeather.ogg",
+          "start": 66,
+          "at": 4,
+          "speed": 0.94,
+          "duration": 251.97,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookFlip3.ogg",
+          "start": 24,
+          "at": 34,
+          "speed": 0.94,
+          "duration": 225.49,
+          "gain": -9,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 79,
+      "name": "长颈探扑",
+      "file": "扩展音效/首领与双舱/长颈探扑.wav",
+      "category": "首领与双舱",
+      "type": "新增",
+      "ms": 350.0,
+      "trigger": "B01，X011 第 1000 ms 扑击",
+      "design": "喉音往上挑，紧接一次凌厉飞扑",
+      "target": -15.7,
+      "peak": -2.55,
+      "level": -15.79,
+      "samples": 15435,
+      "sources": [
+        "happy",
+        "flap",
+        "rod",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "happy",
+          "clip": "happy.mp3",
+          "start": 85,
+          "at": 0,
+          "speed": 0.85,
+          "duration": 342.97,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "flap",
+          "clip": "flap.mp3",
+          "start": 2690,
+          "at": 53,
+          "speed": 0.85,
+          "duration": 261.95,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "rod",
+          "clip": "rod.mp3",
+          "start": 4065,
+          "at": 79,
+          "speed": 0.73,
+          "duration": 205.99,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace1.ogg",
+          "start": 46,
+          "at": 171,
+          "speed": 1.05,
+          "duration": 171.97,
+          "gain": -6,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 80,
+      "name": "震地气浪",
+      "file": "扩展音效/首领与双舱/震地气浪.wav",
+      "category": "首领与双舱",
+      "type": "新增",
+      "ms": 500.0,
+      "trigger": "B02，X016 第 1000 ms 气浪离爪",
+      "design": "木梁先响，地面震动，断枝碎叶接连飞起",
+      "target": -14,
+      "peak": -2.8,
+      "level": -14.04,
+      "samples": 22050,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds",
+        "leaves",
+        "flap",
+        "sci-fi-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace2.ogg",
+          "start": 57,
+          "at": 0,
+          "speed": 0.72,
+          "duration": 265.99,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPunch_heavy_002.ogg",
+          "start": 6.37,
+          "at": 0,
+          "speed": 1.15,
+          "duration": 306.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "doorClose_2.ogg",
+          "start": 47,
+          "at": 0,
+          "speed": 0.86,
+          "duration": 368.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "leaves",
+          "clip": "leaves.mp3",
+          "start": 3096,
+          "at": 20,
+          "speed": 0.77,
+          "duration": 443.97,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "flap",
+          "clip": "flap.mp3",
+          "start": 2690,
+          "at": 49,
+          "speed": 0.72,
+          "duration": 368.98,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "sci-fi-sounds",
+          "clip": "explosionCrunch_001.ogg",
+          "start": 92,
+          "at": 41,
+          "speed": 0.98,
+          "duration": 438.98,
+          "gain": -6,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 81,
+      "name": "展翼俯冲",
+      "file": "扩展音效/首领与双舱/展翼俯冲.wav",
+      "category": "首领与双舱",
+      "type": "新增",
+      "ms": 450.0,
+      "trigger": "B03，X022 第 1100 ms 俯冲",
+      "design": "大翼连拍近身，末端带风切声",
+      "target": -16,
+      "peak": -2.78,
+      "level": -16.04,
+      "samples": 19845,
+      "sources": [
+        "wings",
+        "whip",
+        "rod",
+        "rpg-audio"
+      ],
+      "edits": [
+        {
+          "source": "wings",
+          "clip": "wings.mp3",
+          "start": 1390,
+          "at": 0,
+          "speed": 1.16,
+          "duration": 446.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "whip",
+          "clip": "whip.mp3",
+          "start": 13,
+          "at": 121,
+          "speed": 0.72,
+          "duration": 327.96,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rod",
+          "clip": "rod.mp3",
+          "start": 5288,
+          "at": 192,
+          "speed": 0.56,
+          "duration": 221.97,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookFlip3.ogg",
+          "start": 18,
+          "at": 76,
+          "speed": 0.74,
+          "duration": 269.98,
+          "gain": -9,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 82,
+      "name": "圆身跳压",
+      "file": "扩展音效/首领与双舱/圆身跳压.wav",
+      "category": "首领与双舱",
+      "type": "新增",
+      "ms": 358.0,
+      "trigger": "B04，X025 第 1450 ms 落地重压",
+      "design": "厚肉垫着地，颈铃因惯性颤一下",
+      "target": -14.7,
+      "peak": -2.52,
+      "level": -14.86,
+      "samples": 15788,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds",
+        "bell"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "bookClose.ogg",
+          "start": 61,
+          "at": 0,
+          "speed": 0.81,
+          "duration": 214.99,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPunch_heavy_000.ogg",
+          "start": 4,
+          "at": 0,
+          "speed": 1.1,
+          "duration": 337.98,
+          "gain": -1,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "dropLeather.ogg",
+          "start": 88,
+          "at": 4,
+          "speed": 1.02,
+          "duration": 313.97,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "bell",
+          "clip": "bell.mp3",
+          "start": 7442,
+          "at": 68,
+          "speed": 0.56,
+          "duration": 250.95,
+          "gain": -9,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookPlace3.ogg",
+          "start": 21,
+          "at": 167,
+          "speed": 1.27,
+          "duration": 144.97,
+          "gain": -7,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 83,
+      "name": "飞碟星波",
+      "file": "扩展音效/首领与双舱/飞碟星波.wav",
+      "category": "首领与双舱",
+      "type": "新增",
+      "ms": 700.0,
+      "trigger": "B05，X028 第 900 ms 一次，三线共用",
+      "design": "细长的破空声接连掠下，尾部散出星屑",
+      "target": -16.3,
+      "peak": -6.0,
+      "level": -16.3,
+      "samples": 30870,
+      "sources": [
+        "whip",
+        "flap",
+        "rod",
+        "bell",
+        "chimes"
+      ],
+      "edits": [
+        {
+          "source": "whip",
+          "clip": "389590_6512973-hq.mp3",
+          "start": 6,
+          "at": 0,
+          "speed": 0.68,
+          "reverse": false,
+          "duration": 438.0,
+          "gain": 0,
+          "eq": "cut",
+          "attack": 7,
+          "release": 98
+        },
+        {
+          "source": "flap",
+          "clip": "506940_717697-hq.mp3",
+          "start": 4628,
+          "at": 3,
+          "speed": 0.88,
+          "reverse": false,
+          "duration": 306.01,
+          "gain": -2,
+          "eq": "wind",
+          "attack": 11,
+          "release": 95
+        },
+        {
+          "source": "rod",
+          "clip": "371313_2402876-hq.mp3",
+          "start": 2660,
+          "at": 0,
+          "speed": 0.64,
+          "reverse": false,
+          "duration": 338.0,
+          "gain": -5,
+          "eq": "whisper",
+          "attack": 7,
+          "release": 87
+        },
+        {
+          "source": "rod",
+          "clip": "371313_2402876-hq.mp3",
+          "start": 5283,
+          "at": 47,
+          "speed": 0.55,
+          "reverse": false,
+          "duration": 333.99,
+          "gain": -8,
+          "eq": "glass",
+          "attack": 6,
+          "release": 74
+        },
+        {
+          "source": "rod",
+          "clip": "371313_2402876-hq.mp3",
+          "start": 15940,
+          "at": 85,
+          "speed": 0.49,
+          "reverse": false,
+          "duration": 290.0,
+          "gain": -8,
+          "eq": "glass",
+          "attack": 8,
+          "release": 76
+        },
+        {
+          "source": "bell",
+          "clip": "874632_16682330-hq.mp3",
+          "start": 7064,
+          "at": 103,
+          "speed": 0.53,
+          "reverse": false,
+          "duration": 518.0,
+          "gain": -10,
+          "eq": "glass",
+          "attack": 77,
+          "release": 180
+        },
+        {
+          "source": "chimes",
+          "clip": "222893_2386532-hq.mp3",
+          "start": 853,
+          "at": 3,
+          "speed": 1.44,
+          "reverse": true,
+          "duration": 662.99,
+          "gain": -8,
+          "eq": "cut",
+          "attack": 22,
+          "release": 183
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 84,
+      "name": "青菱形舱",
+      "file": "扩展音效/首领与双舱/青菱形舱.wav",
+      "category": "首领与双舱",
+      "type": "新增",
+      "ms": 538.0,
+      "trigger": "B05，第1轮目标舱亮起时从对应门播放",
+      "design": "左门用玻璃杯沿轻碰，短而明亮",
+      "target": -18.4,
+      "peak": -7.49,
+      "level": -18.4,
+      "samples": 23726,
+      "sources": [
+        "toast",
+        "wine",
+        "latch",
+        "bamboo"
+      ],
+      "edits": [
+        {
+          "source": "toast",
+          "clip": "458408_9159316-hq.mp3",
+          "start": 37,
+          "at": 0,
+          "speed": 0.88,
+          "reverse": false,
+          "duration": 361.0,
+          "gain": -2,
+          "eq": "glass",
+          "attack": 1,
+          "release": 115
+        },
+        {
+          "source": "wine",
+          "clip": "549899_11663790-hq.mp3",
+          "start": 0,
+          "at": 5,
+          "speed": 0.6,
+          "reverse": false,
+          "duration": 527.01,
+          "gain": -8,
+          "eq": "glass",
+          "attack": 2,
+          "release": 142
+        },
+        {
+          "source": "latch",
+          "clip": "760626_13862037-hq.mp3",
+          "start": 3222,
+          "at": 0,
+          "speed": 0.74,
+          "reverse": false,
+          "duration": 151.0,
+          "gain": -8,
+          "eq": "glass",
+          "attack": 1,
+          "release": 61
+        },
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 1256,
+          "at": 1,
+          "speed": 1.13,
+          "reverse": false,
+          "duration": 230.0,
+          "gain": -6,
+          "eq": "warm",
+          "attack": 0.6,
+          "release": 81
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 85,
+      "name": "琥珀圆环舱",
+      "file": "扩展音效/首领与双舱/琥珀圆环舱.wav",
+      "category": "首领与双舱",
+      "type": "新增",
+      "ms": 538.0,
+      "trigger": "B05，第2轮目标舱亮起时从对应门播放",
+      "design": "右门用布槌轻敲陶碗，声音低而圆",
+      "target": -18.3,
+      "peak": -2.65,
+      "level": -18.39,
+      "samples": 23726,
+      "sources": [
+        "pot",
+        "toggle",
+        "bamboo"
+      ],
+      "edits": [
+        {
+          "source": "pot",
+          "clip": "447845_5923045-hq.mp3",
+          "start": 0,
+          "at": 1,
+          "speed": 0.83,
+          "reverse": false,
+          "duration": 535.01,
+          "gain": -2,
+          "eq": "warm",
+          "attack": 1.3,
+          "release": 166
+        },
+        {
+          "source": "toggle",
+          "clip": "778444_8927049-hq.mp3",
+          "start": 153,
+          "at": 0,
+          "speed": 0.91,
+          "reverse": false,
+          "duration": 138.0,
+          "gain": -6,
+          "eq": "clean",
+          "attack": 1,
+          "release": 45
+        },
+        {
+          "source": "bamboo",
+          "clip": "739142_14605753-hq.mp3",
+          "start": 3699,
+          "at": 3,
+          "speed": 0.68,
+          "reverse": false,
+          "duration": 256.01,
+          "gain": -3,
+          "eq": "warm",
+          "attack": 2,
+          "release": 87
+        }
+      ],
+      "updated": true
+    },
+    {
+      "id": 86,
+      "name": "双星追点",
+      "file": "扩展音效/首领与双舱/双星追点.wav",
+      "category": "首领与双舱",
+      "type": "新增",
+      "ms": 219.0,
+      "trigger": "B05，X031 第 850 和 1500 ms 各播一次",
+      "design": "一点星光急收，碎裂成数个细小亮点",
+      "target": -17.3,
+      "peak": -2.89,
+      "level": -17.32,
+      "samples": 9658,
+      "sources": [
+        "sci-fi-sounds",
+        "rpg-audio",
+        "coin",
+        "impact-sounds"
+      ],
+      "edits": [
+        {
+          "source": "sci-fi-sounds",
+          "clip": "laserSmall_003.ogg",
+          "start": 0,
+          "at": 1,
+          "speed": 1.24,
+          "duration": 216.98,
+          "gain": -7,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "bookClose.ogg",
+          "start": 61,
+          "at": 0,
+          "speed": 1.28,
+          "duration": 135.99,
+          "gain": -2,
+          "reverse": false
+        },
+        {
+          "source": "coin",
+          "clip": "coin.mp3",
+          "start": 17748,
+          "at": 13,
+          "speed": 1.27,
+          "duration": 199.98,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactGlass_light_003.ogg",
+          "start": 0,
+          "at": 6,
+          "speed": 1.25,
+          "duration": 168.32,
+          "gain": -5,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 87,
+      "name": "供能锁断开",
+      "file": "扩展音效/首领与双舱/供能锁断开.wav",
+      "category": "首领与双舱",
+      "type": "新增",
+      "ms": 462.99,
+      "trigger": "B05，J 敲开锁扣且供能灯熄灭时",
+      "design": "金属锁脱开，电源断开后迅速衰减",
+      "target": -17.1,
+      "peak": -5.84,
+      "level": -17.1,
+      "samples": 20418,
+      "sources": [
+        "rpg-audio",
+        "impact-sounds",
+        "sci-fi-sounds"
+      ],
+      "edits": [
+        {
+          "source": "rpg-audio",
+          "clip": "metalLatch.ogg",
+          "start": 34,
+          "at": 0,
+          "speed": 1,
+          "duration": 150.0,
+          "gain": -4,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "doorClose_2.ogg",
+          "start": 41,
+          "at": 0,
+          "speed": 1.14,
+          "duration": 418.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "impact-sounds",
+          "clip": "impactPlate_light_002.ogg",
+          "start": 0,
+          "at": 14,
+          "speed": 0.92,
+          "duration": 300.98,
+          "gain": -5,
+          "reverse": false
+        },
+        {
+          "source": "sci-fi-sounds",
+          "clip": "doorClose_000.ogg",
+          "start": 21,
+          "at": 13,
+          "speed": 0.94,
+          "duration": 437.98,
+          "gain": -10,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    },
+    {
+      "id": 88,
+      "name": "转阶段",
+      "file": "扩展音效/首领与双舱/转阶段.wav",
+      "category": "首领与双舱",
+      "type": "新增",
+      "ms": 800.0,
+      "trigger": "前四名首领阶段切换，战斗计时暂停 800 ms",
+      "design": "首领发出一声低叫，周围衣料被气浪掀开",
+      "target": -16.1,
+      "peak": -4.73,
+      "level": -16.1,
+      "samples": 35280,
+      "sources": [
+        "trill",
+        "flap",
+        "rpg-audio",
+        "leaves"
+      ],
+      "edits": [
+        {
+          "source": "trill",
+          "clip": "trill.mp3",
+          "start": 5173,
+          "at": 9,
+          "speed": 0.71,
+          "duration": 777.98,
+          "gain": 0,
+          "reverse": false
+        },
+        {
+          "source": "flap",
+          "clip": "flap.mp3",
+          "start": 4650,
+          "at": 0,
+          "speed": 0.68,
+          "duration": 404.94,
+          "gain": -3,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "cloth4.ogg",
+          "start": 16,
+          "at": 13,
+          "speed": 0.75,
+          "duration": 450.98,
+          "gain": -6,
+          "reverse": false
+        },
+        {
+          "source": "leaves",
+          "clip": "leaves.mp3",
+          "start": 3096,
+          "at": 131,
+          "speed": 0.79,
+          "duration": 588.98,
+          "gain": -10,
+          "reverse": false
+        },
+        {
+          "source": "rpg-audio",
+          "clip": "metalPot1.ogg",
+          "start": 86,
+          "at": 3,
+          "speed": 0.86,
+          "duration": 666.96,
+          "gain": -9,
+          "reverse": false
+        }
+      ],
+      "updated": false
+    }
+  ]
+}

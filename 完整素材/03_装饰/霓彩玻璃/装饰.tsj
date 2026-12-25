@@ -1,0 +1,1009 @@
+{
+  "type": "tileset",
+  "name": "霓彩玻璃装饰",
+  "version": "1.10",
+  "columns": 0,
+  "tilecount": 30,
+  "tilewidth": 256,
+  "tileheight": 144,
+  "margin": 0,
+  "spacing": 0,
+  "grid": {
+    "orientation": "orthogonal",
+    "width": 16,
+    "height": 16
+  },
+  "objectalignment": "bottom",
+  "tiles": [
+    {
+      "id": 0,
+      "image": "散图/大件/L01_高架电车.png",
+      "imagewidth": 256,
+      "imageheight": 144,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "高架电车"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L01"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "image": "散图/大件/L02_扇形花窗.png",
+      "imagewidth": 160,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "扇形花窗"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L02"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "image": "散图/大件/L03_霓虹锦鲤.png",
+      "imagewidth": 160,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "霓虹锦鲤"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L03"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "image": "散图/大件/L04_玻璃候车亭.png",
+      "imagewidth": 176,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "玻璃候车亭"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L04"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "image": "散图/大件/L05_夜景阳台.png",
+      "imagewidth": 176,
+      "imageheight": 112,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "夜景阳台"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L05"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "image": "散图/大件/L06_饮料柜.png",
+      "imagewidth": 96,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "饮料柜"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L06"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "image": "散图/大件/L07_屋顶天线.png",
+      "imagewidth": 160,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "屋顶天线"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L07"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "image": "散图/大件/L08_彩叶花槽.png",
+      "imagewidth": 128,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "彩叶花槽"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L08"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "image": "散图/大件/L09_复古出租车.png",
+      "imagewidth": 160,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "复古出租车"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L09"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "image": "散图/大件/L10_双喇叭音箱.png",
+      "imagewidth": 128,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "双喇叭音箱"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "L10"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "image": "散图/小件/S01_琉璃吊灯.png",
+      "imagewidth": 32,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "琉璃吊灯"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S01"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "悬挂"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "image": "散图/小件/S02_面碗灯牌.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "面碗灯牌"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S02"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "悬挂"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "image": "散图/小件/S03_方形风机.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "方形风机"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S03"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "image": "散图/小件/S04_紫花灯罩.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "紫花灯罩"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S04"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "image": "散图/小件/S05_壁挂空调.png",
+      "imagewidth": 64,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "壁挂空调"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S05"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "image": "散图/小件/S06_收拢阳伞.png",
+      "imagewidth": 32,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "收拢阳伞"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S06"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "image": "散图/小件/S07_彩色花窗.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "彩色花窗"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S07"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "image": "散图/小件/S08_磁带.png",
+      "imagewidth": 32,
+      "imageheight": 16,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "磁带"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S08"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "image": "散图/小件/S09_棱纹壁灯.png",
+      "imagewidth": 32,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "棱纹壁灯"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S09"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "image": "散图/小件/S10_饮料杯.png",
+      "imagewidth": 16,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "饮料杯"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S10"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "image": "散图/小件/S11_双线缆.png",
+      "imagewidth": 64,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "双线缆"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S11"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "悬挂"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "image": "散图/小件/S12_三角梅.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "三角梅"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S12"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "image": "散图/小件/S13_相机.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "相机"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S13"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "image": "散图/小件/S14_轮滑鞋.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "轮滑鞋"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S14"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "image": "散图/小件/S15_垂叶花盆.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "垂叶花盆"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S15"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "image": "散图/小件/S16_霓虹灯管.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "霓虹灯管"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S16"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "image": "散图/小件/S17_老收音机.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "老收音机"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S17"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "image": "散图/小件/S18_汽水瓶.png",
+      "imagewidth": 16,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "汽水瓶"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S18"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "image": "散图/小件/S19_黑胶唱片.png",
+      "imagewidth": 32,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "黑胶唱片"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S19"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "落地"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "image": "散图/小件/S20_青色百叶窗.png",
+      "imagewidth": 48,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "名称",
+          "type": "string",
+          "value": "青色百叶窗"
+        },
+        {
+          "name": "编号",
+          "type": "string",
+          "value": "S20"
+        },
+        {
+          "name": "建议位置",
+          "type": "string",
+          "value": "贴墙"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    }
+  ]
+}

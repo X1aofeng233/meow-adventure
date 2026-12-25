@@ -1,0 +1,59 @@
+{
+  "id": "A073",
+  "name": "展翼俯冲",
+  "tag": "原包",
+  "sheet": "03_Boss/铆钢工业/B03_Meowl/招牌动作/展翼俯冲/图集.png",
+  "width": 208,
+  "height": 152,
+  "cols": 5,
+  "count": 5,
+  "ms": [
+    180,
+    370,
+    550,
+    450,
+    150
+  ],
+  "durationMs": 1700,
+  "loop": false,
+  "labels": [
+    "警戒",
+    "蓄力",
+    "起手",
+    "出击",
+    "收势"
+  ],
+  "events": [
+    {
+      "atMs": 1100,
+      "frame": 4,
+      "event": "俯冲"
+    },
+    {
+      "atMs": 1550,
+      "frame": 5,
+      "event": "收翼"
+    }
+  ],
+  "pivot": [
+    104,
+    144
+  ],
+  "actor": "B03",
+  "frames": [
+    "03_Boss/铆钢工业/B03_Meowl/招牌动作/展翼俯冲/逐帧/01.png",
+    "03_Boss/铆钢工业/B03_Meowl/招牌动作/展翼俯冲/逐帧/02.png",
+    "03_Boss/铆钢工业/B03_Meowl/招牌动作/展翼俯冲/逐帧/03.png",
+    "03_Boss/铆钢工业/B03_Meowl/招牌动作/展翼俯冲/逐帧/04.png",
+    "03_Boss/铆钢工业/B03_Meowl/招牌动作/展翼俯冲/逐帧/05.png"
+  ],
+  "meta": "03_Boss/铆钢工业/B03_Meowl/招牌动作/展翼俯冲/帧表.json",
+  "sourceMs": [
+    155,
+    235,
+    110,
+    160,
+    260
+  ],
+  "asepriteFromPack": "09_Aseprite工程/03_Boss/A073_B03_展翼俯冲.aseprite"
+}

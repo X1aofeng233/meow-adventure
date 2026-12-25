@@ -1,0 +1,1816 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "霓彩玻璃 · 半砖和坡面",
+  "spacing": 0,
+  "margin": 0,
+  "columns": 10,
+  "tilecount": 180,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "imagewidth": 160,
+  "imageheight": 288,
+  "image": "forms.png",
+  "tiles": [
+    {
+      "id": 0,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "曜紫黑砖 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "曜紫黑砖 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "曜紫黑砖 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "曜紫黑砖 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "曜紫黑砖 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "曜紫黑砖 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "曜紫黑砖 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "曜紫黑砖 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "曜紫黑砖 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "曜紫黑砖 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藏蓝金属 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藏蓝金属 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藏蓝金属 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藏蓝金属 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藏蓝金属 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藏蓝金属 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藏蓝金属 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藏蓝金属 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藏蓝金属 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藏蓝金属 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红漆木板 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红漆木板 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红漆木板 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红漆木板 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红漆木板 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红漆木板 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红漆木板 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红漆木板 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红漆木板 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "红漆木板 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗红棱板 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗红棱板 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗红棱板 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗红棱板 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗红棱板 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗红棱板 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗红棱板 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗红棱板 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗红棱板 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暗红棱板 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青瓷路面 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青瓷路面 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青瓷路面 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青瓷路面 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青瓷路面 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青瓷路面 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青瓷路面 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青瓷路面 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青瓷路面 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青瓷路面 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "霜白云石 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "霜白云石 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "霜白云石 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "霜白云石 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "霜白云石 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "霜白云石 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "霜白云石 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "霜白云石 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "霜白云石 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "霜白云石 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫釉叠瓦 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫釉叠瓦 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫釉叠瓦 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫釉叠瓦 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫釉叠瓦 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫釉叠瓦 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫釉叠瓦 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫釉叠瓦 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫釉叠瓦 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫釉叠瓦 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱花夜窗 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱花夜窗 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱花夜窗 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱花夜窗 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱花夜窗 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱花夜窗 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱花夜窗 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱花夜窗 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱花夜窗 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "菱花夜窗 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "冰青光砖 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "冰青光砖 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "冰青光砖 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "冰青光砖 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "冰青光砖 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "冰青光砖 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "冰青光砖 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "冰青光砖 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "冰青光砖 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "冰青光砖 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蔷薇光砖 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蔷薇光砖 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蔷薇光砖 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蔷薇光砖 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蔷薇光砖 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蔷薇光砖 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蔷薇光砖 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蔷薇光砖 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蔷薇光砖 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蔷薇光砖 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钴蓝方墙 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钴蓝方墙 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钴蓝方墙 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钴蓝方墙 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钴蓝方墙 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钴蓝方墙 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钴蓝方墙 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钴蓝方墙 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钴蓝方墙 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "钴蓝方墙 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "雾青玻璃 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "雾青玻璃 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "雾青玻璃 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "雾青玻璃 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "雾青玻璃 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "雾青玻璃 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "雾青玻璃 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "雾青玻璃 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "雾青玻璃 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "雾青玻璃 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫金回纹 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫金回纹 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫金回纹 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫金回纹 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫金回纹 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫金回纹 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫金回纹 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫金回纹 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫金回纹 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "紫金回纹 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暮色背板 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暮色背板 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暮色背板 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暮色背板 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暮色背板 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暮色背板 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暮色背板 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暮色背板 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暮色背板 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "暮色背板 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蓝钢斜撑 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蓝钢斜撑 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蓝钢斜撑 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蓝钢斜撑 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蓝钢斜撑 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蓝钢斜撑 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蓝钢斜撑 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蓝钢斜撑 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蓝钢斜撑 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蓝钢斜撑 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "靛蓝格窗 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "靛蓝格窗 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "靛蓝格窗 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "靛蓝格窗 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "靛蓝格窗 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "靛蓝格窗 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "靛蓝格窗 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "靛蓝格窗 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "靛蓝格窗 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "靛蓝格窗 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "玫瑰铜带 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "玫瑰铜带 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "玫瑰铜带 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "玫瑰铜带 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "玫瑰铜带 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "玫瑰铜带 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "玫瑰铜带 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "玫瑰铜带 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "玫瑰铜带 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "玫瑰铜带 · 右缓坡高段"
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "碳纹网板 · 实块"
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "碳纹网板 · 上半砖"
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "碳纹网板 · 下半砖"
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "碳纹网板 · 右高坡"
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "碳纹网板 · 左高坡"
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "碳纹网板 · 右上角"
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "碳纹网板 · 左上角"
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "碳纹网板 · 顶尖"
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "碳纹网板 · 右缓坡低段"
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "碳纹网板 · 右缓坡高段"
+        }
+      ]
+    }
+  ]
+}

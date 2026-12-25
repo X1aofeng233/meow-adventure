@@ -1,0 +1,736 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "林木树屋 · 背景墙",
+  "spacing": 0,
+  "margin": 0,
+  "columns": 12,
+  "tilecount": 72,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "imagewidth": 192,
+  "imageheight": 96,
+  "image": "wall.png",
+  "tiles": [
+    {
+      "id": 0,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "湿润苔土 左上"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "湿润苔土 右上"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青岩碎块 左上"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青岩碎块 右上"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "浅橡树皮 左上"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "浅橡树皮 右上"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "肉桂树皮 左上"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "肉桂树皮 右上"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "盘根土层 左上"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "盘根土层 右上"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藓纹砂岩 左上"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藓纹砂岩 右上"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "湿润苔土 左下"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "湿润苔土 右下"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青岩碎块 左下"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "青岩碎块 右下"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "浅橡树皮 左下"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "浅橡树皮 右下"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "肉桂树皮 左下"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "肉桂树皮 右下"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "盘根土层 左下"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "盘根土层 右下"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藓纹砂岩 左下"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "藓纹砂岩 右下"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "阳面翠叶 左上"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "阳面翠叶 右上"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蜜色菱窗 左上"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蜜色菱窗 右上"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "杉木瓦 左上"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "杉木瓦 右上"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "背阴叶丛 左上"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "背阴叶丛 右上"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "溪绿石砖 左上"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "溪绿石砖 右上"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "顶冠嫩叶 左上"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "顶冠嫩叶 右上"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "阳面翠叶 左下"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "阳面翠叶 右下"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蜜色菱窗 左下"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "蜜色菱窗 右下"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "杉木瓦 左下"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "杉木瓦 右下"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "背阴叶丛 左下"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "背阴叶丛 右下"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "溪绿石砖 左下"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "溪绿石砖 右下"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "顶冠嫩叶 左下"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "顶冠嫩叶 右下"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "柳编格壁 左上"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "柳编格壁 右上"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "深林叶幕 左上"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "深林叶幕 右上"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "虎纹年轮 左上"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "虎纹年轮 右上"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "腐殖土 左上"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "腐殖土 右上"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "苔绒层 左上"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "苔绒层 右上"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "朱红菌盖 左上"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "朱红菌盖 右上"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "柳编格壁 左下"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "柳编格壁 右下"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "深林叶幕 左下"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "深林叶幕 右下"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "虎纹年轮 左下"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "虎纹年轮 右下"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "腐殖土 左下"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "腐殖土 右下"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "苔绒层 左下"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "苔绒层 右下"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "朱红菌盖 左下"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "properties": [
+        {
+          "name": "用途",
+          "type": "string",
+          "value": "朱红菌盖 右下"
+        }
+      ]
+    }
+  ]
+}
