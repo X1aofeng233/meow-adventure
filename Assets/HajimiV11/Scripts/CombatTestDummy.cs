@@ -5,20 +5,20 @@ public class CombatTestDummy : MonoBehaviour
 {
     [Min(1)] public int hitsToDefeat = 3;
     public SpriteRenderer visual;
-    [SerializeField] private int remainingHits;
-    private Collider2D[] colliders;
+    [SerializeField] protected int remainingHits;
+    protected Collider2D[] colliders;
     private bool[] originalColliderStates;
-    private Color originalColor;
-    private bool originalVisible;
-    private float flashUntil;
-    private Vector3 startPosition;
-    private bool initialized;
-    private Rigidbody2D body;
+    protected Color originalColor;
+    protected bool originalVisible;
+    protected float flashUntil;
+    protected Vector3 startPosition;
+    protected bool initialized;
+    protected Rigidbody2D body;
     public float pushSlowdown = 12f;
     public float fallBelowY = -6f;
-    private PlayerExtraActions lastPusher;
-    private float environmentCreditUntil;
-    public bool IsDead { get { return initialized && remainingHits <= 0; } }
+    protected PlayerExtraActions lastPusher;
+    protected float environmentCreditUntil;
+    public virtual bool IsDead { get { return initialized && remainingHits <= 0; } }
     public int RemainingHits { get { return remainingHits; } }
 
     protected virtual void Awake()
@@ -104,7 +104,7 @@ public class CombatTestDummy : MonoBehaviour
         flashUntil = Time.time + 0.12f;
     }
 
-    public void DefeatByEnvironment()
+    public virtual void DefeatByEnvironment()
     {
         if (IsDead) return;
         remainingHits = 0;
