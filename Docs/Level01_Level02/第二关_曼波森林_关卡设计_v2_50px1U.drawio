@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-21T09:40:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="level2-combat-room-v2" name="第二关_战斗房_v2(50px=1U)">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="25" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3840" pageHeight="1040" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title & Physics Spec Banner -->
+        <mxCell id="t_title" value="第二关：曼波森林（Manbo森林）— 战斗房关卡设计 v2（统一比例 50px = 1U，已按 HajimiPlayer v1.1 与 XuEnemyKit 体检校准）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontStyle=1;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="14" width="1420" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_spec" value="实机参数对齐：50px=1U（总宽 74.2U × 高 18.8U）｜HajimiPlayer v1.1：单跳最高 1.7U / 跨度 3.4U，二段跳最高 3.4U（舒适 ≤2.6U）/ 跨度 5.8~6.8U｜图层：L6=Ground, L7=Enemy, L8=EnemyOnlyBarrier" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=1.5;align=left;spacingLeft=10;fontSize=11;fontStyle=1;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="14" width="1480" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend Bar -->
+        <mxCell id="lg_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="56" width="1660" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_0" value="图例：" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="52" y="64" width="46" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_1" value="近战" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=1.5;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="64" width="30" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_1t" value="E06 苔背野猫 (Melee)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="134" y="64" width="135" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_2" value="远程" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="274" y="64" width="30" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_2t" value="E07 松果卷尾猫 (Ranged)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="308" y="64" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_3" value="混合" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="462" y="64" width="30" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_3t" value="E08 藤帽斑点猫 (Hybrid)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="496" y="64" width="145" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_4" value="盾兵" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="646" y="64" width="30" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_4t" value="E09 树皮盾猫 (Shield)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="680" y="64" width="135" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_5" value="精英" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=3;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="820" y="64" width="30" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_5t" value="E10 古树鬃猫 (Elite)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="854" y="64" width="130" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="990" y="70" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_6t" value="实体平台(L6)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1028" y="64" width="80" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1112" y="70" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_7t" value="单向薄台(L6)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="64" width="80" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1236" y="70" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_8t" value="v2新增/微调" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1274" y="64" width="80" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#94a3b8;strokeColor=#334155;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="70" width="18" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_9t" value="树桩/墙" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1382" y="64" width="54" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_10" value="CP" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;strokeWidth=1.5;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1444" y="66" width="26" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_10t" value="分区坠崖重生点" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1474" y="64" width="100" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_11" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#16a34a;strokeColor=#14532d;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1584" y="66" width="14" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_11t" value="可攀爬藤蔓" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1604" y="64" width="80" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Zone Dividers & Labels (x_px = 40 + 50*X) -->
+        <!-- Zone 1: X 0~15 (40..790) -->
+        <mxCell id="z1_lbl" value="Zone 1：起点与树桩连跳热身（X: 0 ~ 15U）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;strokeWidth=1;dashed=1;fontSize=11;fontStyle=1;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="45" y="902" width="740" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_div1" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1;strokeColor=#cbd5e1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="790" y="115" as="sourcePoint"/><mxPoint x="790" y="935" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Zone 2: X 15~29.5 (790..1515) -->
+        <mxCell id="z2_lbl" value="Zone 2：C型悬挑地形 &amp; 藤蔓教学（X: 15 ~ 29.5U）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#2d6a4f;strokeWidth=1;dashed=1;fontSize=11;fontStyle=1;fontColor=#2d6a4f;" vertex="1" parent="1">
+          <mxGeometry x="795" y="902" width="715" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_div2" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1;strokeColor=#cbd5e1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1515" y="115" as="sourcePoint"/><mxPoint x="1515" y="935" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Zone 3: X 29.5~46.8 (1515..2380) -->
+        <mxCell id="z3_lbl" value="Zone 3：盾兵高台 &amp; 连续藤蔓跑酷峡谷（X: 29.5 ~ 46.8U）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1d4ed8;strokeWidth=1;dashed=1;fontSize=11;fontStyle=1;fontColor=#1d4ed8;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="902" width="855" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_div3" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1;strokeColor=#cbd5e1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="2380" y="115" as="sourcePoint"/><mxPoint x="2380" y="935" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Zone 4: X 46.8~63.2 (2380..3200) -->
+        <mxCell id="z4_lbl" value="Zone 4：双层树冠混合战 &amp; 登塔攀爬（X: 46.8 ~ 63.2U）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b45309;strokeWidth=1;dashed=1;fontSize=11;fontStyle=1;fontColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="2385" y="902" width="810" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_div4" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1;strokeColor=#cbd5e1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="3200" y="115" as="sourcePoint"/><mxPoint x="3200" y="935" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Zone 5: X 63.2~75 (3200..3790) -->
+        <mxCell id="z5_lbl" value="Zone 5：终极高塔精英封闭战 &amp; 出口（X: 63.2 ~ 74.2U）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#7c3aed;strokeWidth=1;dashed=1;fontSize=11;fontStyle=1;fontColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="3205" y="902" width="565" height="26" as="geometry"/>
+        </mxCell>
+
+        <!-- Bottom Hazard Bar (Y = 0U => y_px = 940) -->
+        <mxCell id="hazard" value="▼ 底部悬崖坠落区 PitTestZone（Y = 0U，fallBelowY = -1.0U；普通敌人/盾兵掉落触发地形杀，哈基米跌落扣血传回最近 CP 检查点） ▼" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#ef4444;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#b91c1c;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="940" width="3730" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Decorative Trunk Pillars (background) -->
+        <mxCell id="tr_p3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="545" y="740" width="60" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tr_p4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="910" y="740" width="60" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tr_safe" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="785" width="50" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="tr_p6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1645" y="570" width="60" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="tr_p8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="2505" y="510" width="60" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="tr_p9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="2855" y="700" width="60" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="tr_p11" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="3420" y="495" width="140" height="405" as="geometry"/>
+        </mxCell>
+
+        <!-- Overhead Canopy Anchors for Vines -->
+        <mxCell id="an_v1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#166534;strokeColor=#14532d;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="248" width="90" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_v2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#166534;strokeColor=#14532d;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="228" width="90" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_v345" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#166534;strokeColor=#14532d;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="2010" y="138" width="360" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_v7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#166534;strokeColor=#14532d;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="3110" y="198" width="90" height="12" as="geometry"/>
+        </mxCell>
+
+        <!-- Vines (x_px = 40 + 50*X, y_px = 940 - 50*TopY) -->
+        <!-- Vine 1: X=21.6..22.2 (1120..1150), Y=9.6..13.6 (y=260..460, h=200) -->
+        <mxCell id="v1" value="藤蔓1&#xa;X=21.9&#xa;Y:9.6~13.6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#15803d;strokeWidth=2;fontSize=9;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="260" width="30" height="200" as="geometry"/>
+        </mxCell>
+        <!-- Vine 2: X=28.0..28.6 (1440..1470), Y=10.0..14.0 (y=240..440, h=200) -->
+        <mxCell id="v2" value="藤蔓2&#xa;X=28.3&#xa;Y:10~14" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#15803d;strokeWidth=2;fontSize=9;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="240" width="30" height="200" as="geometry"/>
+        </mxCell>
+        <!-- Vine 3: X=40.2..40.8 (2050..2080), Y=11.8..15.8 (y=150..350, h=200) -->
+        <mxCell id="v3" value="藤蔓3&#xa;X=40.5&#xa;连荡" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#15803d;strokeWidth=2;fontSize=9;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="2050" y="150" width="30" height="200" as="geometry"/>
+        </mxCell>
+        <!-- Vine 4: X=42.8..43.4 (2180..2210), Y=10.8..14.8 (y=200..400, h=200) -->
+        <mxCell id="v4" value="藤蔓4&#xa;X=43.1&#xa;连荡" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#15803d;strokeWidth=2;fontSize=9;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="2180" y="200" width="30" height="200" as="geometry"/>
+        </mxCell>
+        <!-- Vine 5: X=45.4..46.0 (2310..2340), Y=11.8..15.8 (y=150..350, h=200) -->
+        <mxCell id="v5" value="藤蔓5&#xa;X=45.7&#xa;连荡" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#15803d;strokeWidth=2;fontSize=9;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="2310" y="150" width="30" height="200" as="geometry"/>
+        </mxCell>
+        <!-- Vine 6: X=52.6..53.2 (2670..2700), Y=9.4..13.4 (y=270..470, h=200) -->
+        <mxCell id="v6" value="藤蔓6&#xa;X=52.9&#xa;攀爬" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#15803d;strokeWidth=2;fontSize=9;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="2670" y="270" width="30" height="200" as="geometry"/>
+        </mxCell>
+        <!-- Vine 7: X=62.0..62.6 (3140..3170), Y=9.8..14.6 (y=210..450, h=240) -->
+        <mxCell id="v7" value="藤蔓7&#xa;X=62.3&#xa;登塔" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#15803d;strokeWidth=2;fontSize=9;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="3140" y="210" width="30" height="240" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ZONE 1 PLATFORMS ==================== -->
+        <!-- P1: X[0..4], Y=2.4 => x=40, w=200, y=820, h=30 -->
+        <mxCell id="p1" value="P1 起点  X[0.0~4.0] Y=2.4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=2;fontSize=10;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="820" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <!-- Stump: X[5.2..6.8], Y=3.6 => x=300, w=80, y=760, h=80 -->
+        <mxCell id="p_stump" value="树桩&#xa;X[5.2~6.8]&#xa;Y=3.6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#94a3b8;strokeColor=#334155;strokeWidth=2;fontSize=9;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="760" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <!-- P2: X[3.8..7.4], Y=6.1 => x=230, w=180, y=635, h=20 -->
+        <mxCell id="p2" value="P2 高台  X[3.8~7.4] Y=6.1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="230" y="635" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <!-- P3: X[8.4..13.0], Y=4.6 => x=460, w=230, y=710, h=30 -->
+        <mxCell id="p3" value="P3 地形杀#1  X[8.4~13.0] Y=4.6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=2;fontSize=10;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="710" width="230" height="30" as="geometry"/>
+        </mxCell>
+        <!-- P3_top (Adjusted!): X[8.8..12.6], Y=7.2 => x=480, w=190, y=580, h=20 -->
+        <mxCell id="p3_top" value="P3 上层(调低)  X[8.8~12.6] Y=7.2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;dashed=1;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="480" y="580" width="190" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ZONE 2 PLATFORMS ==================== -->
+        <!-- P4: X[15.6..20.4], Y=4.6 => x=820, w=240, y=710, h=30 -->
+        <mxCell id="p4" value="P4 地形杀#2  X[15.6~20.4] Y=4.6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=2;fontSize=10;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="820" y="710" width="240" height="30" as="geometry"/>
+        </mxCell>
+        <!-- P4 left wall: X[15.6..16.2], Y[4.6..9.1] => x=820, w=30, y=485, h=225 -->
+        <mxCell id="p4_wall" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#94a3b8;strokeColor=#334155;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="820" y="485" width="30" height="225" as="geometry"/>
+        </mxCell>
+        <!-- P4_mid (NEW!): X[20.6..22.4], Y=7.0 => x=1070, w=90, y=590, h=20 -->
+        <mxCell id="p4_mid" value="P4_mid(新增)&#xa;Y=7.0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;dashed=1;fontSize=8;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="590" width="90" height="24" as="geometry"/>
+        </mxCell>
+        <!-- P4_top: X[15.6..19.8], Y=9.6 => x=820, w=210, y=460, h=25 -->
+        <mxCell id="p4_top" value="P4 悬挑台  X[15.6~19.8] Y=9.6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=2;fontSize=10;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="820" y="460" width="210" height="25" as="geometry"/>
+        </mxCell>
+        <!-- P4_top right block: X[18.6..19.8], Y[9.6..10.8] => x=970, w=60, y=400, h=60 -->
+        <mxCell id="p4_blk" value="挡块&#xa;Y=10.8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#94a3b8;strokeColor=#334155;strokeWidth=2;fontSize=8;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="400" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <!-- High branch: X[13.8..17.0], Y=12.2 => x=730, w=160, y=330, h=20 -->
+        <mxCell id="p4_hi" value="高空枝台  X[13.8~17.0] Y=12.2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="730" y="330" width="160" height="20" as="geometry"/>
+        </mxCell>
+        <!-- P5: X[23.4..26.0], Y=8.4 => x=1210, w=130, y=520, h=20 -->
+        <mxCell id="p5" value="P5 落脚  X[23.4~26] Y=8.4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="520" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <!-- Safety Stump: X[22.8..26.8], Y=3.6 => x=1180, w=200, y=760, h=25 -->
+        <mxCell id="p_safe" value="保底树桩  X[22.8~26.8] Y=3.6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=2;fontSize=10;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="760" width="200" height="25" as="geometry"/>
+        </mxCell>
+        <!-- Return step (NEW!): X[27.0..28.8], Y=6.0 => x=1390, w=90, y=640, h=24 -->
+        <mxCell id="p5_step" value="回线台(新增)&#xa;Y=6.0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;dashed=1;fontSize=8;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="640" width="90" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ZONE 3 PLATFORMS ==================== -->
+        <!-- P6: X[30.2..35.2], Y=8.0 => x=1550, w=250, y=540, h=30 -->
+        <mxCell id="p6" value="P6 盾兵台(地形杀#3)  X[30.2~35.2] Y=8.0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=2;fontSize=10;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1550" y="540" width="250" height="30" as="geometry"/>
+        </mxCell>
+        <!-- P7: X[36.4..38.8], Y=10.4 => x=1860, w=120, y=420, h=20 -->
+        <mxCell id="p7" value="P7 起跳  Y=10.4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1860" y="420" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <!-- Canyon Sniper: X[41.2..44.4], Y=7.6 => x=2100, w=160, y=560, h=20 -->
+        <mxCell id="p_sniper" value="峡谷狙击台  X[41.2~44.4] Y=7.6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="2100" y="560" width="160" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ZONE 4 PLATFORMS ==================== -->
+        <!-- P8: X[47.4..52.4], Y=9.2 => x=2410, w=250, y=480, h=30 -->
+        <mxCell id="p8" value="P8 树冠中台(地形杀#4)  X[47.4~52.4] Y=9.2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=2;fontSize=10;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2410" y="480" width="250" height="30" as="geometry"/>
+        </mxCell>
+        <!-- P8_hi: X[49.2..53.6], Y=13.2 => x=2500, w=220, y=280, h=20 -->
+        <mxCell id="p8_hi" value="P8 上层树冠  X[49.2~53.6] Y=13.2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="2500" y="280" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <!-- P9: X[54.2..59.6], Y=5.4 => x=2750, w=270, y=670, h=30 -->
+        <mxCell id="p9" value="P9 下层树台(地形杀#5)  X[54.2~59.6] Y=5.4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=2;fontSize=10;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2750" y="670" width="270" height="30" as="geometry"/>
+        </mxCell>
+        <!-- P9 left block: X[54.2..55.4], Y[5.4..6.6] => x=2750, w=60, y=610, h=60 -->
+        <mxCell id="p9_blk" value="挡块&#xa;Y=6.6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#94a3b8;strokeColor=#334155;strokeWidth=2;fontSize=8;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2750" y="610" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <!-- P10 (Adjusted!): X[60.6..62.8], Y=7.9 => x=3070, w=110, y=545, h=22 -->
+        <mxCell id="p10" value="P10 跃升(调低)&#xa;Y=7.9" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;dashed=1;fontSize=8;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="3070" y="545" width="110" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ZONE 5 PLATFORMS ==================== -->
+        <!-- P11: X[63.8..74.2], Y=9.6 => x=3230, w=520, y=460, h=35 -->
+        <mxCell id="p11" value="P11 终极高塔精英封闭区（严禁地形杀）  X[63.8~74.2] Y=9.6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=2;fontSize=10;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="3230" y="460" width="520" height="35" as="geometry"/>
+        </mxCell>
+        <!-- Left Wall: X[63.8..64.4], Y[9.6..12.6] => x=3230, w=30, y=310, h=150 -->
+        <mxCell id="p11_wl" value="左墙&#xa;H=3U" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#94a3b8;strokeColor=#334155;strokeWidth=2;fontSize=8;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="3230" y="310" width="30" height="150" as="geometry"/>
+        </mxCell>
+        <!-- Right Wall: X[73.6..74.2], Y[9.6..14.6] => x=3720, w=30, y=210, h=250 -->
+        <mxCell id="p11_wr" value="右墙" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#94a3b8;strokeColor=#334155;strokeWidth=2;fontSize=8;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="3720" y="210" width="30" height="250" as="geometry"/>
+        </mxCell>
+        <!-- Elite inner high platform: X[69.2..71.6], Y=12.1 => x=3500, w=120, y=335, h=20 -->
+        <mxCell id="p11_hi" value="高台  Y=12.1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="3500" y="335" width="120" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== CHECKPOINTS (Dynamic SpawnPoint) ==================== -->
+        <mxCell id="cp1" value="CP1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;strokeWidth=1.5;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="155" y="792" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="cp2" value="CP2" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;strokeWidth=1.5;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="432" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="cp3" value="CP3" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;strokeWidth=1.5;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="512" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="cp4" value="CP4" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;strokeWidth=1.5;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2430" y="452" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="cp5" value="CP5" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;strokeWidth=1.5;fontSize=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="3280" y="432" width="28" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== PLAYER & EXIT DOOR ==================== -->
+        <mxCell id="player_spawn" value="哈基米(出生)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;strokeWidth=2;fontSize=10;fontStyle=1;fontColor=#c2410c;" vertex="1" parent="1">
+          <mxGeometry x="72" y="766" width="76" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="exit_door" value="猫耳出口&#xa;(去商店/Boss)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#7c3aed;strokeWidth=2;fontSize=9;fontStyle=1;fontColor=#6d28d9;" vertex="1" parent="1">
+          <mxGeometry x="3645" y="396" width="66" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ENEMIES (16 Total, XuEnemyKit Mapped) ==================== -->
+        <mxCell id="e1" value="E07&#xa;远程" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="296" y="587" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="E06&#xa;近战" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="552" y="662" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="E06&#xa;近战" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="552" y="532" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="E06&#xa;近战" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="890" y="662" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="E09&#xa;盾兵" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="965" y="662" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="E07&#xa;远程" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="787" y="282" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="E08&#xa;混合" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1257" y="712" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="E09&#xa;盾兵" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1635" y="492" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="E08&#xa;混合" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="492" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="E07&#xa;远程" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2157" y="512" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" value="E08&#xa;混合" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2512" y="432" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" value="E07&#xa;远程" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2587" y="232" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e13" value="E09&#xa;盾兵" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2840" y="622" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e14" value="E08&#xa;混合" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2920" y="622" width="46" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e15" value="E10&#xa;精英★" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=3.5;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="3375" y="402" width="56" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="e16" value="E07&#xa;远程" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.8;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="3537" y="287" width="46" height="46" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== JUMP DELTA CALLOUTS (Green = Verified) ==================== -->
+        <mxCell id="d_1" value="ΔX=1.2 / ΔY=+1.2 (单跳)" style="text;html=1;strokeColor=none;fillColor=#f0fdf4;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="220" y="790" width="110" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_2" value="ΔY=+2.5 (二段跳)" style="text;html=1;strokeColor=none;fillColor=#f0fdf4;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="285" y="695" width="90" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_3" value="ΔY=+2.6 (二段跳✔)" style="text;html=1;strokeColor=none;fillColor=#f0fdf4;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="610" y="635" width="96" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_4" value="ΔY=+2.4 → +2.6✔" style="text;html=1;strokeColor=none;fillColor=#f0fdf4;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="555" width="96" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_5" value="ΔY=+2.4 → +2.0✔" style="text;html=1;strokeColor=none;fillColor=#f0fdf4;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="685" width="96" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_6" value="ΔY=+2.4 (二段跳✔)" style="text;html=1;strokeColor=none;fillColor=#f0fdf4;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="1775" y="465" width="96" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_7" value="连荡间距 2.0U✔" style="text;html=1;strokeColor=none;fillColor=#f0fdf4;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="2140" y="120" width="96" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_8" value="ΔY=+2.5 (二段跳✔)" style="text;html=1;strokeColor=none;fillColor=#f0fdf4;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="3015" y="610" width="96" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_9" value="藤蔓顶比左墙高 +2.0U✔" style="text;html=1;strokeColor=none;fillColor=#f0fdf4;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="3165" y="255" width="120" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_10" value="ΔY=+2.5✔" style="text;html=1;strokeColor=none;fillColor=#f0fdf4;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="3525" y="390" width="60" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== DESIGN NOTES ==================== -->
+        <mxCell id="n1" value="【v2校准】P3上层下调至 Y=7.2：&lt;br&gt;既可从 P3 直接二段跳上去（ΔY=2.6），也可从 P2 跳过；K 键可推落近战怪" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#f59e0b;strokeWidth=1;align=left;spacingLeft=6;spacingRight=6;fontSize=10;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="425" y="775" width="290" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="n2" value="【v2防卡死】C型台右侧新增 P4_mid 过渡薄台：&lt;br&gt;在底层打完盾兵后可顺势跳上悬挑台，不必倒回 Zone 1 绕路" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#f59e0b;strokeWidth=1;align=left;spacingLeft=6;spacingRight=6;fontSize=10;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="815" y="775" width="295" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="【v2防卡死】保底树桩右侧新增回线台(Y=6.0)：&lt;br&gt;掉下来清完混合怪后，可二段跳回 P5 或直接跳上 P6 主线" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#f59e0b;strokeWidth=1;align=left;spacingLeft=6;spacingRight=6;fontSize=10;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="810" width="295" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="n4" value="核心藤蔓连荡段：藤蔓3→4→5 间距 2.0U，脱离即重置二段跳；&lt;br&gt;下方狙击台远程怪发射松果干扰，保持节奏与紧迫感" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#f59e0b;strokeWidth=1;align=left;spacingLeft=6;spacingRight=6;fontSize=10;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="2020" y="610" width="315" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="n5" value="【v2校准】P10 下调至 Y=7.9（相对 P9 ΔY=2.5U）：&lt;br&gt;从 P9 二段跳稳上 P10，再抓藤蔓7 翻越左墙进入精英封闭房" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#f59e0b;strokeWidth=1;align=left;spacingLeft=6;spacingRight=6;fontSize=10;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="2750" y="730" width="315" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="n6" value="精英防地形杀区：左右实墙封堵 + isEliteFenced=true，确保 E10 古树鬃猫只能正面击败；&lt;br&gt;全房敌人清零（订阅 XuEnemyAgent.Defeated）后猫耳出口解锁" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#f59e0b;strokeWidth=1;align=left;spacingLeft=6;spacingRight=6;fontSize=10;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="3230" y="520" width="520" height="48" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="level2-boss-arena-v2" name="第二关_Boss房_备用(50px=1U)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="25" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1460" pageHeight="760" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="b_2" value="第二关：老吴猫 Boss 房立体场地（26U × 12U，50px = 1U，后续扩展备用）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="80" y="18" width="820" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1f4e79;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="1300" height="600" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_4" value="顶部悬空古树冠（y = 10.2～12.0 U，二阶段隐蔽点与飞贼式垂直坠击锚点）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d8f3dc;strokeColor=#2e6b3e;strokeWidth=1.5;fontSize=12;fontStyle=1;fontColor=#1b4332;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="1300" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_5" value="左下地坪 (-13 ~ -1.5 U)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;strokeWidth=2.5;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="680" width="575" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_6" value="右下地坪 (+1.5 ~ +13 U)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;strokeWidth=2.5;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="805" y="680" width="575" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_7" value="中央荆棘深涧 (-1.5~+1.5U)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;strokeWidth=1.5;dashed=1;fontSize=9;fontStyle=1;fontColor=#b91c1c;" vertex="1" parent="1">
+          <mxGeometry x="655" y="680" width="150" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_8" value="左一层树桩台 (y=1.8U)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#1f4e79;strokeWidth=2;dashed=1;fontSize=9;fontStyle=1;fontColor=#1f4e79;" vertex="1" parent="1">
+          <mxGeometry x="140" y="590" width="165" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_9" value="右一层树桩台 (y=1.8U)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#1f4e79;strokeWidth=2;dashed=1;fontSize=9;fontStyle=1;fontColor=#1f4e79;" vertex="1" parent="1">
+          <mxGeometry x="1155" y="590" width="165" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_10" value="左二层藤桥台 (y=3.6U)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#1f4e79;strokeWidth=2;dashed=1;fontSize=9;fontStyle=1;fontColor=#1f4e79;" vertex="1" parent="1">
+          <mxGeometry x="355" y="500" width="200" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_11" value="右二层藤桥台 (y=3.6U)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#1f4e79;strokeWidth=2;dashed=1;fontSize=9;fontStyle=1;fontColor=#1f4e79;" vertex="1" parent="1">
+          <mxGeometry x="905" y="500" width="200" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_12" value="左三层瞭望台 (y=5.5U)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#1f4e79;strokeWidth=2;dashed=1;fontSize=9;fontStyle=1;fontColor=#1f4e79;" vertex="1" parent="1">
+          <mxGeometry x="170" y="405" width="160" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_13" value="右三层瞭望台 (y=5.5U)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#1f4e79;strokeWidth=2;dashed=1;fontSize=9;fontStyle=1;fontColor=#1f4e79;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="405" width="160" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_14" value="中央树冠主台 (y=5.2U)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#1f4e79;strokeWidth=2;dashed=1;fontSize=9;fontStyle=1;fontColor=#1f4e79;" vertex="1" parent="1">
+          <mxGeometry x="610" y="420" width="240" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_15" value="左藤蔓" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#15803d;strokeWidth=2;fontSize=9;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="206" y="405" width="28" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_16" value="右藤蔓" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#15803d;strokeWidth=2;fontSize=9;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="1226" y="405" width="28" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_17" value="草丛1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#74c69d;strokeColor=#2d6a4f;strokeWidth=1.5;fontSize=9;fontStyle=1;fontColor=#1b4332;" vertex="1" parent="1">
+          <mxGeometry x="425" y="652" width="60" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_18" value="草丛2" style="ellipse;whiteSpace=wrap;html=1;fillColor=#74c69d;strokeColor=#2d6a4f;strokeWidth=1.5;fontSize=9;fontStyle=1;fontColor=#1b4332;" vertex="1" parent="1">
+          <mxGeometry x="975" y="652" width="60" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_19" value="草丛3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#74c69d;strokeColor=#2d6a4f;strokeWidth=1.5;fontSize=9;fontStyle=1;fontColor=#1b4332;" vertex="1" parent="1">
+          <mxGeometry x="425" y="472" width="60" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_20" value="草丛4" style="ellipse;whiteSpace=wrap;html=1;fillColor=#74c69d;strokeColor=#2d6a4f;strokeWidth=1.5;fontSize=9;fontStyle=1;fontColor=#1b4332;" vertex="1" parent="1">
+          <mxGeometry x="975" y="472" width="60" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_21" value="草丛5" style="ellipse;whiteSpace=wrap;html=1;fillColor=#74c69d;strokeColor=#2d6a4f;strokeWidth=1.5;fontSize=9;fontStyle=1;fontColor=#1b4332;" vertex="1" parent="1">
+          <mxGeometry x="220" y="377" width="60" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_22" value="草丛6" style="ellipse;whiteSpace=wrap;html=1;fillColor=#74c69d;strokeColor=#2d6a4f;strokeWidth=1.5;fontSize=9;fontStyle=1;fontColor=#1b4332;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="377" width="60" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_23" value="哈基米" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;strokeWidth=2;fontSize=10;fontStyle=1;fontColor=#c2410c;" vertex="1" parent="1">
+          <mxGeometry x="506" y="628" width="68" height="51" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_24" value="老吴猫(一阶段)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2.5;fontSize=10;fontStyle=1;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="875" y="624" width="90" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_25" value="低空藤蔓 y=1.0U" style="endArrow=classic;dashed=1;html=1;strokeWidth=2;strokeColor=#ea580c;fontColor=#ea580c;fontSize=9;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="630" as="sourcePoint"/><mxPoint x="205" y="630" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="b_26" value="中空藤蔓 y=3.6U" style="endArrow=classic;dashed=1;html=1;strokeWidth=2;strokeColor=#2563eb;fontColor=#2563eb;fontSize=9;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1380" y="500" as="sourcePoint"/><mxPoint x="1255" y="500" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="b_27" value="高空藤蔓 y=5.8U" style="endArrow=classic;dashed=1;html=1;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;fontSize=9;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="390" as="sourcePoint"/><mxPoint x="205" y="390" as="targetPoint"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
