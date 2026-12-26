@@ -1,0 +1,85 @@
+{
+  "key": "superExit",
+  "action": "exit",
+  "sup": true,
+  "id": "X042",
+  "name": "管道钻出",
+  "count": 3,
+  "ms": [
+    70,
+    60,
+    70
+  ],
+  "loop": false,
+  "cols": 3,
+  "events": [],
+  "title": "X042_超级_管道钻出",
+  "labels": [
+    "探出",
+    "跃出",
+    "落地"
+  ],
+  "duration": 200,
+  "src": "01_Aseprite/X042_超级_管道钻出.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/superExit.png",
+    "Q01-N": "02_逐件图集/Q01-N/superExit.png",
+    "Q01-T": "02_逐件图集/Q01-T/superExit.png",
+    "Q02-H": "02_逐件图集/Q02-H/superExit.png",
+    "Q02-N": "02_逐件图集/Q02-N/superExit.png",
+    "Q02-T": "02_逐件图集/Q02-T/superExit.png",
+    "Q03-H": "02_逐件图集/Q03-H/superExit.png",
+    "Q03-N": "02_逐件图集/Q03-N/superExit.png",
+    "Q03-T": "02_逐件图集/Q03-T/superExit.png",
+    "Q04-H": "02_逐件图集/Q04-H/superExit.png",
+    "Q04-N": "02_逐件图集/Q04-N/superExit.png",
+    "Q04-T": "02_逐件图集/Q04-T/superExit.png",
+    "Q05-H": "02_逐件图集/Q05-H/superExit.png",
+    "Q05-N": "02_逐件图集/Q05-N/superExit.png",
+    "Q05-T": "02_逐件图集/Q05-T/superExit.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/superExit.png",
+    "Q02": "03_整套图集/Q02_森林叶语/superExit.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/superExit.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/superExit.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/superExit.png"
+  },
+  "plates": {
+    "body": "05_预览资源/superExit_body.png",
+    "front": "05_预览资源/superExit_fx.png",
+    "back": "05_预览资源/superExit_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 70
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 60
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 70
+    }
+  ]
+}

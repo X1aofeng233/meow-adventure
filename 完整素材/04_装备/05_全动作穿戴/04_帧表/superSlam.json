@@ -1,0 +1,176 @@
+{
+  "key": "superSlam",
+  "action": "slam",
+  "sup": true,
+  "id": "X007",
+  "name": "老吴撼地掌",
+  "count": 15,
+  "ms": [
+    45,
+    45,
+    40,
+    40,
+    40,
+    40,
+    38,
+    37,
+    38,
+    37,
+    60,
+    60,
+    60,
+    60,
+    60
+  ],
+  "loop": false,
+  "cols": 5,
+  "events": [
+    {
+      "atMs": 250,
+      "frame": 7,
+      "event": "落掌",
+      "windowMs": 150
+    }
+  ],
+  "title": "X007_超级_老吴撼地掌",
+  "labels": [
+    "压肩",
+    "压肩",
+    "蓄力",
+    "蓄力",
+    "蓄力",
+    "蓄力",
+    "拍地",
+    "拍地",
+    "拍地",
+    "拍地",
+    "卸力",
+    "卸力",
+    "卸力",
+    "卸力",
+    "卸力"
+  ],
+  "duration": 700,
+  "src": "01_Aseprite/X007_超级_老吴撼地掌.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/superSlam.png",
+    "Q01-N": "02_逐件图集/Q01-N/superSlam.png",
+    "Q01-T": "02_逐件图集/Q01-T/superSlam.png",
+    "Q02-H": "02_逐件图集/Q02-H/superSlam.png",
+    "Q02-N": "02_逐件图集/Q02-N/superSlam.png",
+    "Q02-T": "02_逐件图集/Q02-T/superSlam.png",
+    "Q03-H": "02_逐件图集/Q03-H/superSlam.png",
+    "Q03-N": "02_逐件图集/Q03-N/superSlam.png",
+    "Q03-T": "02_逐件图集/Q03-T/superSlam.png",
+    "Q04-H": "02_逐件图集/Q04-H/superSlam.png",
+    "Q04-N": "02_逐件图集/Q04-N/superSlam.png",
+    "Q04-T": "02_逐件图集/Q04-T/superSlam.png",
+    "Q05-H": "02_逐件图集/Q05-H/superSlam.png",
+    "Q05-N": "02_逐件图集/Q05-N/superSlam.png",
+    "Q05-T": "02_逐件图集/Q05-T/superSlam.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/superSlam.png",
+    "Q02": "03_整套图集/Q02_森林叶语/superSlam.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/superSlam.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/superSlam.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/superSlam.png"
+  },
+  "plates": {
+    "body": "05_预览资源/superSlam_body.png",
+    "front": "05_预览资源/superSlam_fx.png",
+    "back": "05_预览资源/superSlam_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 45
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 45
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 40
+    },
+    {
+      "x": 480,
+      "y": 0,
+      "ms": 40
+    },
+    {
+      "x": 640,
+      "y": 0,
+      "ms": 40
+    },
+    {
+      "x": 0,
+      "y": 120,
+      "ms": 40
+    },
+    {
+      "x": 160,
+      "y": 120,
+      "ms": 38
+    },
+    {
+      "x": 320,
+      "y": 120,
+      "ms": 37
+    },
+    {
+      "x": 480,
+      "y": 120,
+      "ms": 38
+    },
+    {
+      "x": 640,
+      "y": 120,
+      "ms": 37
+    },
+    {
+      "x": 0,
+      "y": 240,
+      "ms": 60
+    },
+    {
+      "x": 160,
+      "y": 240,
+      "ms": 60
+    },
+    {
+      "x": 320,
+      "y": 240,
+      "ms": 60
+    },
+    {
+      "x": 480,
+      "y": 240,
+      "ms": 60
+    },
+    {
+      "x": 640,
+      "y": 240,
+      "ms": 60
+    }
+  ]
+}

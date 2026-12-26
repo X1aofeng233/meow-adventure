@@ -1,0 +1,113 @@
+{
+  "key": "pit",
+  "action": "pit",
+  "sup": false,
+  "id": "A003",
+  "name": "坠崖消失",
+  "count": 7,
+  "ms": [
+    71,
+    72,
+    71,
+    72,
+    71,
+    72,
+    71
+  ],
+  "loop": false,
+  "cols": 8,
+  "events": [],
+  "title": "A003_普通_坠崖消失",
+  "labels": [
+    "动作01",
+    "动作02",
+    "动作03",
+    "动作04",
+    "动作05",
+    "动作06",
+    "动作07"
+  ],
+  "duration": 500,
+  "src": "01_Aseprite/A003_普通_坠崖消失.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/pit.png",
+    "Q01-N": "02_逐件图集/Q01-N/pit.png",
+    "Q01-T": "02_逐件图集/Q01-T/pit.png",
+    "Q02-H": "02_逐件图集/Q02-H/pit.png",
+    "Q02-N": "02_逐件图集/Q02-N/pit.png",
+    "Q02-T": "02_逐件图集/Q02-T/pit.png",
+    "Q03-H": "02_逐件图集/Q03-H/pit.png",
+    "Q03-N": "02_逐件图集/Q03-N/pit.png",
+    "Q03-T": "02_逐件图集/Q03-T/pit.png",
+    "Q04-H": "02_逐件图集/Q04-H/pit.png",
+    "Q04-N": "02_逐件图集/Q04-N/pit.png",
+    "Q04-T": "02_逐件图集/Q04-T/pit.png",
+    "Q05-H": "02_逐件图集/Q05-H/pit.png",
+    "Q05-N": "02_逐件图集/Q05-N/pit.png",
+    "Q05-T": "02_逐件图集/Q05-T/pit.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/pit.png",
+    "Q02": "03_整套图集/Q02_森林叶语/pit.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/pit.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/pit.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/pit.png"
+  },
+  "plates": {
+    "body": "05_预览资源/pit_body.png",
+    "front": "05_预览资源/pit_fx.png",
+    "back": "05_预览资源/pit_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 71
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 72
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 71
+    },
+    {
+      "x": 480,
+      "y": 0,
+      "ms": 72
+    },
+    {
+      "x": 640,
+      "y": 0,
+      "ms": 71
+    },
+    {
+      "x": 800,
+      "y": 0,
+      "ms": 72
+    },
+    {
+      "x": 960,
+      "y": 0,
+      "ms": 71
+    }
+  ]
+}

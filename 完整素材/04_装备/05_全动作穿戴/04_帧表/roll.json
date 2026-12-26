@@ -1,0 +1,125 @@
+{
+  "key": "roll",
+  "action": "roll",
+  "sup": false,
+  "id": "A008",
+  "name": "翻滚闪避",
+  "count": 7,
+  "ms": [
+    40,
+    40,
+    50,
+    50,
+    60,
+    50,
+    50
+  ],
+  "loop": false,
+  "cols": 7,
+  "events": [
+    {
+      "frame": 1,
+      "event": "闪避无敌",
+      "windowMs": 180,
+      "atMs": 0
+    },
+    {
+      "frame": 6,
+      "event": "恢复",
+      "atMs": 240
+    }
+  ],
+  "title": "A008_普通_翻滚闪避",
+  "labels": [
+    "动作01",
+    "动作02",
+    "动作03",
+    "动作04",
+    "动作05",
+    "动作06",
+    "动作07"
+  ],
+  "duration": 340,
+  "src": "01_Aseprite/A008_普通_翻滚闪避.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/roll.png",
+    "Q01-N": "02_逐件图集/Q01-N/roll.png",
+    "Q01-T": "02_逐件图集/Q01-T/roll.png",
+    "Q02-H": "02_逐件图集/Q02-H/roll.png",
+    "Q02-N": "02_逐件图集/Q02-N/roll.png",
+    "Q02-T": "02_逐件图集/Q02-T/roll.png",
+    "Q03-H": "02_逐件图集/Q03-H/roll.png",
+    "Q03-N": "02_逐件图集/Q03-N/roll.png",
+    "Q03-T": "02_逐件图集/Q03-T/roll.png",
+    "Q04-H": "02_逐件图集/Q04-H/roll.png",
+    "Q04-N": "02_逐件图集/Q04-N/roll.png",
+    "Q04-T": "02_逐件图集/Q04-T/roll.png",
+    "Q05-H": "02_逐件图集/Q05-H/roll.png",
+    "Q05-N": "02_逐件图集/Q05-N/roll.png",
+    "Q05-T": "02_逐件图集/Q05-T/roll.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/roll.png",
+    "Q02": "03_整套图集/Q02_森林叶语/roll.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/roll.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/roll.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/roll.png"
+  },
+  "plates": {
+    "body": "05_预览资源/roll_body.png",
+    "front": "05_预览资源/roll_fx.png",
+    "back": "05_预览资源/roll_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 40
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 40
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 480,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 640,
+      "y": 0,
+      "ms": 60
+    },
+    {
+      "x": 800,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 960,
+      "y": 0,
+      "ms": 50
+    }
+  ]
+}

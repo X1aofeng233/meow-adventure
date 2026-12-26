@@ -1,0 +1,85 @@
+{
+  "key": "superEnter",
+  "action": "enter",
+  "sup": true,
+  "id": "X040",
+  "name": "管道挤入",
+  "count": 3,
+  "ms": [
+    60,
+    70,
+    70
+  ],
+  "loop": false,
+  "cols": 3,
+  "events": [],
+  "title": "X040_超级_管道挤入",
+  "labels": [
+    "探头",
+    "俯身",
+    "入管"
+  ],
+  "duration": 200,
+  "src": "01_Aseprite/X040_超级_管道挤入.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/superEnter.png",
+    "Q01-N": "02_逐件图集/Q01-N/superEnter.png",
+    "Q01-T": "02_逐件图集/Q01-T/superEnter.png",
+    "Q02-H": "02_逐件图集/Q02-H/superEnter.png",
+    "Q02-N": "02_逐件图集/Q02-N/superEnter.png",
+    "Q02-T": "02_逐件图集/Q02-T/superEnter.png",
+    "Q03-H": "02_逐件图集/Q03-H/superEnter.png",
+    "Q03-N": "02_逐件图集/Q03-N/superEnter.png",
+    "Q03-T": "02_逐件图集/Q03-T/superEnter.png",
+    "Q04-H": "02_逐件图集/Q04-H/superEnter.png",
+    "Q04-N": "02_逐件图集/Q04-N/superEnter.png",
+    "Q04-T": "02_逐件图集/Q04-T/superEnter.png",
+    "Q05-H": "02_逐件图集/Q05-H/superEnter.png",
+    "Q05-N": "02_逐件图集/Q05-N/superEnter.png",
+    "Q05-T": "02_逐件图集/Q05-T/superEnter.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/superEnter.png",
+    "Q02": "03_整套图集/Q02_森林叶语/superEnter.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/superEnter.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/superEnter.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/superEnter.png"
+  },
+  "plates": {
+    "body": "05_预览资源/superEnter_body.png",
+    "front": "05_预览资源/superEnter_fx.png",
+    "back": "05_预览资源/superEnter_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 60
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 70
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 70
+    }
+  ]
+}

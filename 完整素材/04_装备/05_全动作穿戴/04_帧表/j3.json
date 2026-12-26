@@ -1,0 +1,121 @@
+{
+  "key": "j3",
+  "action": "j3",
+  "sup": false,
+  "id": "A016",
+  "name": "踏步扑爪",
+  "count": 6,
+  "ms": [
+    70,
+    70,
+    80,
+    80,
+    70,
+    70
+  ],
+  "loop": false,
+  "cols": 6,
+  "events": [
+    {
+      "atMs": 140,
+      "frame": 3,
+      "windowMs": 70,
+      "event": "左爪",
+      "normalAttackUnits": 0.5
+    },
+    {
+      "atMs": 220,
+      "frame": 4,
+      "windowMs": 70,
+      "event": "右爪",
+      "normalAttackUnits": 0.5
+    }
+  ],
+  "title": "A016_普通_踏步扑爪",
+  "labels": [
+    "站定",
+    "压低",
+    "前爪扑击",
+    "后爪跟进",
+    "落脚",
+    "复位"
+  ],
+  "duration": 440,
+  "src": "01_Aseprite/A016_普通_踏步扑爪.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/j3.png",
+    "Q01-N": "02_逐件图集/Q01-N/j3.png",
+    "Q01-T": "02_逐件图集/Q01-T/j3.png",
+    "Q02-H": "02_逐件图集/Q02-H/j3.png",
+    "Q02-N": "02_逐件图集/Q02-N/j3.png",
+    "Q02-T": "02_逐件图集/Q02-T/j3.png",
+    "Q03-H": "02_逐件图集/Q03-H/j3.png",
+    "Q03-N": "02_逐件图集/Q03-N/j3.png",
+    "Q03-T": "02_逐件图集/Q03-T/j3.png",
+    "Q04-H": "02_逐件图集/Q04-H/j3.png",
+    "Q04-N": "02_逐件图集/Q04-N/j3.png",
+    "Q04-T": "02_逐件图集/Q04-T/j3.png",
+    "Q05-H": "02_逐件图集/Q05-H/j3.png",
+    "Q05-N": "02_逐件图集/Q05-N/j3.png",
+    "Q05-T": "02_逐件图集/Q05-T/j3.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/j3.png",
+    "Q02": "03_整套图集/Q02_森林叶语/j3.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/j3.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/j3.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/j3.png"
+  },
+  "plates": {
+    "body": "05_预览资源/j3_body.png",
+    "front": "05_预览资源/j3_fx.png",
+    "back": "05_预览资源/j3_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 70
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 70
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 80
+    },
+    {
+      "x": 480,
+      "y": 0,
+      "ms": 80
+    },
+    {
+      "x": 640,
+      "y": 0,
+      "ms": 70
+    },
+    {
+      "x": 800,
+      "y": 0,
+      "ms": 70
+    }
+  ]
+}
