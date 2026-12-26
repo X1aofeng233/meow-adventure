@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 697b4568839046f589d640451c613231
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 7
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 2
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 1
+    quality: 0.85
+    conversionMode: 0
+    preloadAudioData: 0
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 1
+  userData: Suno A acc760a5-42e5-4ed3-8e52-f841eb9481f3
+  assetBundleName:
+  assetBundleVariant:

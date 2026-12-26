@@ -1,0 +1,129 @@
+﻿哈基米  /  全包音效来源
+
+本次重剪与沿用素材均按最终 WAV 标注。Freesound 使用公开的高质量 MP3，Wikimedia Commons 使用原始录音。Kenney 的授权文件另附。
+CC0 1.0　https://creativecommons.org/publicdomain/zero/1.0/
+Kenney 素材收录页　https://github.com/GeorgeQLe/assets-sfx-combat
+
+GoatsheadCastle　/　Wooden Wind Chimes outside　/　CC0 1.0
+https://freesound.org/people/GoatsheadCastle/sounds/739142/
+用于　01 轻步跳起、02 二段跳、28 管道、32 通用预警、39 激光预警、43 共享、84 青菱形舱、85 琥珀圆环舱
+
+Nakhas　/　Flapping wings (foley)　/　CC0 1.0
+https://freesound.org/people/Nakhas/sounds/506940/
+用于　01 轻步跳起、02 二段跳、05 J2_挑爪、06 J3_扑爪、12 超级变身、15 探爪冲刺、17 夜枭滑翔、20 信物授予、29 传送门、35 蒸汽喷出、43 共享、63 敌人败退、79 长颈探扑、80 震地气浪、83 飞碟星波、88 转阶段
+
+loganzsound　/　Cat Collar Bell Shakes Long　/　CC0 1.0
+https://freesound.org/people/loganzsound/sounds/874632/
+用于　01 轻步跳起、02 二段跳、11 能量满格、12 超级变身、13 发现目标、14 破绽开放、23 购买成功、27 铃铛引诱、43 共享、56 星晶_01、57 星晶_02、58 星晶_03、64 地形击败、74 超级结束、82 圆身跳压、83 飞碟星波
+
+anebulafont　/　Large bird wing flutter.wav　/　CC0 1.0
+https://freesound.org/people/anebulafont/sounds/651753/
+用于　02 二段跳、12 超级变身、17 夜枭滑翔、29 传送门、43 共享、78 收翼、81 展翼俯冲
+
+Kenney　/　RPG Audio　/　CC0 1.0
+https://kenney.nl/assets/rpg-audio
+用于　03 落地、04 J1_挥爪、05 J2_挑爪、06 J3_扑爪、07 推动、08 闪避、09 受击、10 格挡、12 超级变身、14 破绽开放、15 探爪冲刺、16 老吴撼地掌、17 夜枭滑翔、22 选中、23 购买成功、24 不可购买、26 回复、30 吊桶落下、31 踏钮触发、33 尖刺弹出、34 压板落下、36 齿轮滚动、42 交托、44 木栈桥_01、45 木栈桥_02、46 木栈桥_03、47 林叶_01、48 林叶_02、49 林叶_03、50 钢板_01、51 钢板_02、52 钢板_03、53 玻璃_01、54 玻璃_02、55 玻璃_03、56 星晶_01、57 星晶_02、58 星晶_03、59 轻击_01、60 轻击_02、61 重击、62 夜市追抓、63 敌人败退、65 敌方远射、67 盾兵垂盾、68 锁定方向、69 抓藤、70 坠崖、71 掌心蓄力、73 技能就绪、74 超级结束、75 吊桶松绳、76 装备穿戴、77 出口解锁、78 收翼、79 长颈探扑、80 震地气浪、81 展翼俯冲、82 圆身跳压、86 双星追点、87 供能锁断开、88 转阶段
+
+Kenney　/　Impact Sounds　/　CC0 1.0
+https://kenney.nl/assets/impact-sounds
+用于　03 落地、09 受击、10 格挡、14 破绽开放、16 老吴撼地掌、22 选中、24 不可购买、26 回复、30 吊桶落下、31 踏钮触发、33 尖刺弹出、34 压板落下、36 齿轮滚动、42 交托、44 木栈桥_01、45 木栈桥_02、46 木栈桥_03、50 钢板_01、51 钢板_02、52 钢板_03、53 玻璃_01、54 玻璃_02、55 玻璃_03、56 星晶_01、57 星晶_02、58 星晶_03、59 轻击_01、61 重击、64 地形击败、66 弹体消散、67 盾兵垂盾、68 锁定方向、73 技能就绪、77 出口解锁、80 震地气浪、82 圆身跳压、86 双星追点、87 供能锁断开
+
+Jofae　/　Swing Woosh　/　CC0 1.0
+https://freesound.org/people/Jofae/sounds/389590/
+用于　04 J1_挥爪、06 J3_扑爪、07 推动、08 闪避、15 探爪冲刺、18 圆头哈气、28 管道、29 传送门、33 尖刺弹出、38 引力闭合、62 夜市追抓、64 地形击败、65 敌方远射、81 展翼俯冲、83 飞碟星波
+
+Mrthenoronha　/　Fishing Rod Swish Swoosh.wav　/　CC0 1.0
+https://freesound.org/people/Mrthenoronha/sounds/371313/
+用于　04 J1_挥爪、05 J2_挑爪、06 J3_扑爪、15 探爪冲刺、29 传送门、62 夜市追抓、65 敌方远射、79 长颈探扑、81 展翼俯冲、83 飞碟星波
+
+teffita　/　ANMLCat_happy meow collar jingles_ECG_FCS2　/　CC0 1.0
+https://freesound.org/people/teffita/sounds/828247/
+用于　09 受击、12 超级变身、79 长颈探扑
+
+Adelantemos　/　Wind Chimes 02.wav　/　CC0 1.0
+https://freesound.org/people/Adelantemos/sounds/222893/
+用于　11 能量满格、20 信物授予、29 传送门、43 共享、72 九命碎片、83 飞碟星波
+
+Breviceps　/　Glass Ding / Toast with champagne glasses　/　CC0 1.0
+https://freesound.org/people/Breviceps/sounds/458408/
+用于　11 能量满格、25 鱼干币、39 激光预警、72 九命碎片、84 青菱形舱
+
+Tairblenn　/　small wine glass.wav　/　CC0 1.0
+https://freesound.org/people/Tairblenn/sounds/549899/
+用于　11 能量满格、27 铃铛引诱、72 九命碎片、84 青菱形舱
+
+dreamstobecome　/　cat chirp.wav　/　CC0 1.0
+https://freesound.org/people/dreamstobecome/sounds/451250/
+用于　13 发现目标、19 同频呼噜、21 对话
+
+nicoproson　/　Couple of coins on wood top　/　CC0 1.0
+https://freesound.org/people/nicoproson/sounds/776504/
+用于　14 破绽开放、23 购买成功、25 鱼干币、42 交托、56 星晶_01、57 星晶_02、58 星晶_03、64 地形击败、66 弹体消散、72 九命碎片、86 双星追点
+
+Kenney　/　Sci-Fi Sounds　/　CC0 1.0
+https://kenney.nl/assets/sci-fi-sounds
+用于　16 老吴撼地掌、34 压板落下、36 齿轮滚动、80 震地气浪、86 双星追点、87 供能锁断开
+
+lolamadeus　/　Crunchy Footsteps On Leaves.wav　/　CC0 1.0
+https://freesound.org/people/lolamadeus/sounds/179339/
+用于　16 老吴撼地掌、26 回复、43 共享、47 林叶_01、48 林叶_02、49 林叶_03、66 弹体消散、69 抓藤、71 掌心蓄力、80 震地气浪、88 转阶段
+
+Zabuhailo　/　Cat hissing - Zabuhailo.wav　/　CC0 1.0
+https://commons.wikimedia.org/wiki/File:Cat_hissing_-_Zabuhailo.wav
+用于　18 圆头哈气
+
+Mysid　/　Purring cat.oga　/　公共领域
+https://commons.wikimedia.org/wiki/File:Purring_cat.oga
+用于　19 同频呼噜
+
+jsbarrett　/　Cat trilling　/　CC0 1.0
+https://freesound.org/people/jsbarrett/sounds/200336/
+用于　19 同频呼噜、26 回复、63 敌人败退、74 超级结束、88 转阶段
+
+BlondPanda　/　Metallic_Click　/　CC0 1.0
+https://freesound.org/people/BlondPanda/sounds/778444/
+用于　20 信物授予、32 通用预警、35 蒸汽喷出、37 电板通电、38 引力闭合、40 激光发射、41 激光复位、85 琥珀圆环舱
+
+mm4wood　/　Metal Latch　/　CC0 1.0
+https://freesound.org/people/mm4wood/sounds/760626/
+用于　20 信物授予、32 通用预警、35 蒸汽喷出、38 引力闭合、39 激光预警、41 激光复位、84 青菱形舱
+
+Anthousai　/　ceramic bowl - tone - cloth mallet 01.wav　/　CC0 1.0
+https://freesound.org/people/Anthousai/sounds/447845/
+用于　20 信物授予、29 传送门、85 琥珀圆环舱
+
+nicola_ariutti　/　brass_bell_01_take9　/　CC0 1.0
+https://freesound.org/people/nicola_ariutti/sounds/331674/
+用于　20 信物授予、27 铃铛引诱
+
+Kinoton　/　Single Water Bubbles　/　CC0 1.0
+https://freesound.org/people/Kinoton/sounds/395556/
+用于　28 管道、38 引力闭合
+
+mono832　/　Compressed air spray　/　CC0 1.0
+https://freesound.org/people/mono832/sounds/825617/
+用于　35 蒸汽喷出、41 激光复位
+
+unfa　/　Pressure Hiss　/　CC0 1.0
+https://freesound.org/people/unfa/sounds/211096/
+用于　35 蒸汽喷出、38 引力闭合、40 激光发射
+
+FOSSarts　/　doorbell transformer electrical hum 2　/　CC0 1.0
+https://freesound.org/people/FOSSarts/sounds/740458/
+用于　37 电板通电、40 激光发射
+
+squashy555　/　Arc Welding.wav　/　CC0 1.0
+https://freesound.org/people/squashy555/sounds/256915/
+用于　37 电板通电、40 激光发射
+
+The_Chemical_Workshop　/　Taser/High Voltage discharge　/　CC0 1.0
+https://freesound.org/people/The_Chemical_Workshop/sounds/403252/
+用于　37 电板通电、40 激光发射
+
+weaveofkev　/　Welding_Electric Sparks.wav　/　CC0 1.0
+https://freesound.org/people/weaveofkev/sounds/396240/
+用于　37 电板通电
+
+Heismark　/　Meow of a pleading cat.oga　/　公共领域
+https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga
+用于　70 坠崖
