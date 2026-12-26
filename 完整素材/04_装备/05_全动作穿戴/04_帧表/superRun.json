@@ -1,0 +1,103 @@
+{
+  "key": "superRun",
+  "action": "run",
+  "sup": true,
+  "id": "A207",
+  "name": "奔跑",
+  "count": 4,
+  "ms": [
+    83,
+    84,
+    83,
+    83
+  ],
+  "loop": true,
+  "cols": 4,
+  "events": [
+    {
+      "atMs": 0,
+      "frame": 1,
+      "event": "前脚着地"
+    },
+    {
+      "atMs": 250,
+      "frame": 4,
+      "event": "后脚着地"
+    }
+  ],
+  "title": "A207_超级_奔跑",
+  "labels": [
+    "动作01",
+    "动作02",
+    "动作03",
+    "动作04"
+  ],
+  "duration": 333,
+  "src": "01_Aseprite/A207_超级_奔跑.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/superRun.png",
+    "Q01-N": "02_逐件图集/Q01-N/superRun.png",
+    "Q01-T": "02_逐件图集/Q01-T/superRun.png",
+    "Q02-H": "02_逐件图集/Q02-H/superRun.png",
+    "Q02-N": "02_逐件图集/Q02-N/superRun.png",
+    "Q02-T": "02_逐件图集/Q02-T/superRun.png",
+    "Q03-H": "02_逐件图集/Q03-H/superRun.png",
+    "Q03-N": "02_逐件图集/Q03-N/superRun.png",
+    "Q03-T": "02_逐件图集/Q03-T/superRun.png",
+    "Q04-H": "02_逐件图集/Q04-H/superRun.png",
+    "Q04-N": "02_逐件图集/Q04-N/superRun.png",
+    "Q04-T": "02_逐件图集/Q04-T/superRun.png",
+    "Q05-H": "02_逐件图集/Q05-H/superRun.png",
+    "Q05-N": "02_逐件图集/Q05-N/superRun.png",
+    "Q05-T": "02_逐件图集/Q05-T/superRun.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/superRun.png",
+    "Q02": "03_整套图集/Q02_森林叶语/superRun.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/superRun.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/superRun.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/superRun.png"
+  },
+  "plates": {
+    "body": "05_预览资源/superRun_body.png",
+    "front": "05_预览资源/superRun_fx.png",
+    "back": "05_预览资源/superRun_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 83
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 84
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 83
+    },
+    {
+      "x": 480,
+      "y": 0,
+      "ms": 83
+    }
+  ]
+}

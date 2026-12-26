@@ -1,0 +1,106 @@
+{
+  "key": "climb",
+  "action": "climb",
+  "sup": false,
+  "id": "A022",
+  "name": "攀藤上行",
+  "count": 6,
+  "ms": [
+    85,
+    85,
+    80,
+    85,
+    85,
+    80
+  ],
+  "loop": true,
+  "cols": 6,
+  "events": [],
+  "title": "A022_普通_攀藤上行",
+  "labels": [
+    "抓稳",
+    "左爪",
+    "右爪",
+    "收腿",
+    "右爪",
+    "左爪"
+  ],
+  "duration": 500,
+  "src": "01_Aseprite/A022_普通_攀藤上行.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/climb.png",
+    "Q01-N": "02_逐件图集/Q01-N/climb.png",
+    "Q01-T": "02_逐件图集/Q01-T/climb.png",
+    "Q02-H": "02_逐件图集/Q02-H/climb.png",
+    "Q02-N": "02_逐件图集/Q02-N/climb.png",
+    "Q02-T": "02_逐件图集/Q02-T/climb.png",
+    "Q03-H": "02_逐件图集/Q03-H/climb.png",
+    "Q03-N": "02_逐件图集/Q03-N/climb.png",
+    "Q03-T": "02_逐件图集/Q03-T/climb.png",
+    "Q04-H": "02_逐件图集/Q04-H/climb.png",
+    "Q04-N": "02_逐件图集/Q04-N/climb.png",
+    "Q04-T": "02_逐件图集/Q04-T/climb.png",
+    "Q05-H": "02_逐件图集/Q05-H/climb.png",
+    "Q05-N": "02_逐件图集/Q05-N/climb.png",
+    "Q05-T": "02_逐件图集/Q05-T/climb.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/climb.png",
+    "Q02": "03_整套图集/Q02_森林叶语/climb.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/climb.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/climb.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/climb.png"
+  },
+  "plates": {
+    "body": "05_预览资源/climb_body.png",
+    "front": "05_预览资源/climb_fx.png",
+    "back": "05_预览资源/climb_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 85
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 85
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 80
+    },
+    {
+      "x": 480,
+      "y": 0,
+      "ms": 85
+    },
+    {
+      "x": 640,
+      "y": 0,
+      "ms": 85
+    },
+    {
+      "x": 800,
+      "y": 0,
+      "ms": 80
+    }
+  ]
+}

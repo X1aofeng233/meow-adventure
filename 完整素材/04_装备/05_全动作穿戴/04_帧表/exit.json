@@ -1,0 +1,85 @@
+{
+  "key": "exit",
+  "action": "exit",
+  "sup": false,
+  "id": "A028",
+  "name": "管道钻出",
+  "count": 3,
+  "ms": [
+    70,
+    60,
+    70
+  ],
+  "loop": false,
+  "cols": 3,
+  "events": [],
+  "title": "A028_普通_管道钻出",
+  "labels": [
+    "探出",
+    "跃出",
+    "落地"
+  ],
+  "duration": 200,
+  "src": "01_Aseprite/A028_普通_管道钻出.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/exit.png",
+    "Q01-N": "02_逐件图集/Q01-N/exit.png",
+    "Q01-T": "02_逐件图集/Q01-T/exit.png",
+    "Q02-H": "02_逐件图集/Q02-H/exit.png",
+    "Q02-N": "02_逐件图集/Q02-N/exit.png",
+    "Q02-T": "02_逐件图集/Q02-T/exit.png",
+    "Q03-H": "02_逐件图集/Q03-H/exit.png",
+    "Q03-N": "02_逐件图集/Q03-N/exit.png",
+    "Q03-T": "02_逐件图集/Q03-T/exit.png",
+    "Q04-H": "02_逐件图集/Q04-H/exit.png",
+    "Q04-N": "02_逐件图集/Q04-N/exit.png",
+    "Q04-T": "02_逐件图集/Q04-T/exit.png",
+    "Q05-H": "02_逐件图集/Q05-H/exit.png",
+    "Q05-N": "02_逐件图集/Q05-N/exit.png",
+    "Q05-T": "02_逐件图集/Q05-T/exit.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/exit.png",
+    "Q02": "03_整套图集/Q02_森林叶语/exit.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/exit.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/exit.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/exit.png"
+  },
+  "plates": {
+    "body": "05_预览资源/exit_body.png",
+    "front": "05_预览资源/exit_fx.png",
+    "back": "05_预览资源/exit_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 70
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 60
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 70
+    }
+  ]
+}

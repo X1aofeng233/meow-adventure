@@ -1,0 +1,91 @@
+{
+  "key": "superJump",
+  "action": "jump",
+  "sup": true,
+  "id": "A208",
+  "name": "起跳",
+  "count": 3,
+  "ms": [
+    67,
+    66,
+    67
+  ],
+  "loop": false,
+  "cols": 3,
+  "events": [
+    {
+      "atMs": 67,
+      "frame": 2,
+      "event": "离地"
+    }
+  ],
+  "title": "A208_超级_起跳",
+  "labels": [
+    "动作01",
+    "动作02",
+    "动作03"
+  ],
+  "duration": 200,
+  "src": "01_Aseprite/A208_超级_起跳.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/superJump.png",
+    "Q01-N": "02_逐件图集/Q01-N/superJump.png",
+    "Q01-T": "02_逐件图集/Q01-T/superJump.png",
+    "Q02-H": "02_逐件图集/Q02-H/superJump.png",
+    "Q02-N": "02_逐件图集/Q02-N/superJump.png",
+    "Q02-T": "02_逐件图集/Q02-T/superJump.png",
+    "Q03-H": "02_逐件图集/Q03-H/superJump.png",
+    "Q03-N": "02_逐件图集/Q03-N/superJump.png",
+    "Q03-T": "02_逐件图集/Q03-T/superJump.png",
+    "Q04-H": "02_逐件图集/Q04-H/superJump.png",
+    "Q04-N": "02_逐件图集/Q04-N/superJump.png",
+    "Q04-T": "02_逐件图集/Q04-T/superJump.png",
+    "Q05-H": "02_逐件图集/Q05-H/superJump.png",
+    "Q05-N": "02_逐件图集/Q05-N/superJump.png",
+    "Q05-T": "02_逐件图集/Q05-T/superJump.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/superJump.png",
+    "Q02": "03_整套图集/Q02_森林叶语/superJump.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/superJump.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/superJump.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/superJump.png"
+  },
+  "plates": {
+    "body": "05_预览资源/superJump_body.png",
+    "front": "05_预览资源/superJump_fx.png",
+    "back": "05_预览资源/superJump_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 67
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 66
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 67
+    }
+  ]
+}

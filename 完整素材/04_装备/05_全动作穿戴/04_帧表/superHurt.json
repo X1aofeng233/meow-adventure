@@ -1,0 +1,105 @@
+{
+  "key": "superHurt",
+  "action": "hurt",
+  "sup": true,
+  "id": "X053",
+  "name": "受击硬直",
+  "count": 5,
+  "ms": [
+    30,
+    30,
+    33,
+    34,
+    33
+  ],
+  "loop": false,
+  "cols": 3,
+  "events": [
+    {
+      "atMs": 0,
+      "frame": 1,
+      "event": "受击"
+    }
+  ],
+  "title": "X053_超级_受击硬直",
+  "labels": [
+    "击中",
+    "击中",
+    "缓冲",
+    "缓冲",
+    "缓冲"
+  ],
+  "duration": 160,
+  "src": "01_Aseprite/X053_超级_受击硬直.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/superHurt.png",
+    "Q01-N": "02_逐件图集/Q01-N/superHurt.png",
+    "Q01-T": "02_逐件图集/Q01-T/superHurt.png",
+    "Q02-H": "02_逐件图集/Q02-H/superHurt.png",
+    "Q02-N": "02_逐件图集/Q02-N/superHurt.png",
+    "Q02-T": "02_逐件图集/Q02-T/superHurt.png",
+    "Q03-H": "02_逐件图集/Q03-H/superHurt.png",
+    "Q03-N": "02_逐件图集/Q03-N/superHurt.png",
+    "Q03-T": "02_逐件图集/Q03-T/superHurt.png",
+    "Q04-H": "02_逐件图集/Q04-H/superHurt.png",
+    "Q04-N": "02_逐件图集/Q04-N/superHurt.png",
+    "Q04-T": "02_逐件图集/Q04-T/superHurt.png",
+    "Q05-H": "02_逐件图集/Q05-H/superHurt.png",
+    "Q05-N": "02_逐件图集/Q05-N/superHurt.png",
+    "Q05-T": "02_逐件图集/Q05-T/superHurt.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/superHurt.png",
+    "Q02": "03_整套图集/Q02_森林叶语/superHurt.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/superHurt.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/superHurt.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/superHurt.png"
+  },
+  "plates": {
+    "body": "05_预览资源/superHurt_body.png",
+    "front": "05_预览资源/superHurt_fx.png",
+    "back": "05_预览资源/superHurt_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 30
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 30
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 33
+    },
+    {
+      "x": 0,
+      "y": 120,
+      "ms": 34
+    },
+    {
+      "x": 160,
+      "y": 120,
+      "ms": 33
+    }
+  ]
+}

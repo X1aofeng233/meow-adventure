@@ -1,0 +1,85 @@
+{
+  "key": "slide",
+  "action": "slide",
+  "sup": false,
+  "id": "A024",
+  "name": "顺藤滑下",
+  "count": 3,
+  "ms": [
+    130,
+    70,
+    130
+  ],
+  "loop": true,
+  "cols": 3,
+  "events": [],
+  "title": "A024_普通_顺藤滑下",
+  "labels": [
+    "撑腿",
+    "收爪",
+    "撑腿"
+  ],
+  "duration": 330,
+  "src": "01_Aseprite/A024_普通_顺藤滑下.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/slide.png",
+    "Q01-N": "02_逐件图集/Q01-N/slide.png",
+    "Q01-T": "02_逐件图集/Q01-T/slide.png",
+    "Q02-H": "02_逐件图集/Q02-H/slide.png",
+    "Q02-N": "02_逐件图集/Q02-N/slide.png",
+    "Q02-T": "02_逐件图集/Q02-T/slide.png",
+    "Q03-H": "02_逐件图集/Q03-H/slide.png",
+    "Q03-N": "02_逐件图集/Q03-N/slide.png",
+    "Q03-T": "02_逐件图集/Q03-T/slide.png",
+    "Q04-H": "02_逐件图集/Q04-H/slide.png",
+    "Q04-N": "02_逐件图集/Q04-N/slide.png",
+    "Q04-T": "02_逐件图集/Q04-T/slide.png",
+    "Q05-H": "02_逐件图集/Q05-H/slide.png",
+    "Q05-N": "02_逐件图集/Q05-N/slide.png",
+    "Q05-T": "02_逐件图集/Q05-T/slide.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/slide.png",
+    "Q02": "03_整套图集/Q02_森林叶语/slide.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/slide.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/slide.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/slide.png"
+  },
+  "plates": {
+    "body": "05_预览资源/slide_body.png",
+    "front": "05_预览资源/slide_fx.png",
+    "back": "05_预览资源/slide_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 130
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 70
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 130
+    }
+  ]
+}

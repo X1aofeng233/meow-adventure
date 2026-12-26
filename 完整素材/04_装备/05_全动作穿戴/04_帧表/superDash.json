@@ -1,0 +1,134 @@
+{
+  "key": "superDash",
+  "action": "dash",
+  "sup": true,
+  "id": "X006",
+  "name": "探爪冲刺",
+  "count": 9,
+  "ms": [
+    20,
+    20,
+    32,
+    32,
+    32,
+    32,
+    32,
+    20,
+    20
+  ],
+  "loop": false,
+  "cols": 4,
+  "events": [
+    {
+      "atMs": 0,
+      "frame": 1,
+      "event": "冲刺开始",
+      "windowMs": 240
+    }
+  ],
+  "title": "X006_超级_探爪冲刺",
+  "labels": [
+    "伸爪",
+    "伸爪",
+    "穿行",
+    "穿行",
+    "穿行",
+    "穿行",
+    "穿行",
+    "制动",
+    "制动"
+  ],
+  "duration": 240,
+  "src": "01_Aseprite/X006_超级_探爪冲刺.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/superDash.png",
+    "Q01-N": "02_逐件图集/Q01-N/superDash.png",
+    "Q01-T": "02_逐件图集/Q01-T/superDash.png",
+    "Q02-H": "02_逐件图集/Q02-H/superDash.png",
+    "Q02-N": "02_逐件图集/Q02-N/superDash.png",
+    "Q02-T": "02_逐件图集/Q02-T/superDash.png",
+    "Q03-H": "02_逐件图集/Q03-H/superDash.png",
+    "Q03-N": "02_逐件图集/Q03-N/superDash.png",
+    "Q03-T": "02_逐件图集/Q03-T/superDash.png",
+    "Q04-H": "02_逐件图集/Q04-H/superDash.png",
+    "Q04-N": "02_逐件图集/Q04-N/superDash.png",
+    "Q04-T": "02_逐件图集/Q04-T/superDash.png",
+    "Q05-H": "02_逐件图集/Q05-H/superDash.png",
+    "Q05-N": "02_逐件图集/Q05-N/superDash.png",
+    "Q05-T": "02_逐件图集/Q05-T/superDash.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/superDash.png",
+    "Q02": "03_整套图集/Q02_森林叶语/superDash.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/superDash.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/superDash.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/superDash.png"
+  },
+  "plates": {
+    "body": "05_预览资源/superDash_body.png",
+    "front": "05_预览资源/superDash_fx.png",
+    "back": "05_预览资源/superDash_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 20
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 20
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 32
+    },
+    {
+      "x": 480,
+      "y": 0,
+      "ms": 32
+    },
+    {
+      "x": 0,
+      "y": 120,
+      "ms": 32
+    },
+    {
+      "x": 160,
+      "y": 120,
+      "ms": 32
+    },
+    {
+      "x": 320,
+      "y": 120,
+      "ms": 32
+    },
+    {
+      "x": 480,
+      "y": 120,
+      "ms": 20
+    },
+    {
+      "x": 0,
+      "y": 240,
+      "ms": 20
+    }
+  ]
+}

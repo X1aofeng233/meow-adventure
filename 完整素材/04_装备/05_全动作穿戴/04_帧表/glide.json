@@ -1,0 +1,148 @@
+{
+  "key": "glide",
+  "action": "glide",
+  "sup": false,
+  "id": "X003",
+  "name": "夜枭滑翔",
+  "count": 12,
+  "ms": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "loop": true,
+  "cols": 5,
+  "events": [],
+  "title": "X003_普通_夜枭滑翔",
+  "labels": [
+    "展翼",
+    "展翼",
+    "展翼",
+    "滑行",
+    "滑行",
+    "滑行",
+    "下拍",
+    "下拍",
+    "下拍",
+    "提翼",
+    "提翼",
+    "提翼"
+  ],
+  "duration": 600,
+  "src": "01_Aseprite/X003_普通_夜枭滑翔.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/glide.png",
+    "Q01-N": "02_逐件图集/Q01-N/glide.png",
+    "Q01-T": "02_逐件图集/Q01-T/glide.png",
+    "Q02-H": "02_逐件图集/Q02-H/glide.png",
+    "Q02-N": "02_逐件图集/Q02-N/glide.png",
+    "Q02-T": "02_逐件图集/Q02-T/glide.png",
+    "Q03-H": "02_逐件图集/Q03-H/glide.png",
+    "Q03-N": "02_逐件图集/Q03-N/glide.png",
+    "Q03-T": "02_逐件图集/Q03-T/glide.png",
+    "Q04-H": "02_逐件图集/Q04-H/glide.png",
+    "Q04-N": "02_逐件图集/Q04-N/glide.png",
+    "Q04-T": "02_逐件图集/Q04-T/glide.png",
+    "Q05-H": "02_逐件图集/Q05-H/glide.png",
+    "Q05-N": "02_逐件图集/Q05-N/glide.png",
+    "Q05-T": "02_逐件图集/Q05-T/glide.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/glide.png",
+    "Q02": "03_整套图集/Q02_森林叶语/glide.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/glide.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/glide.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/glide.png"
+  },
+  "plates": {
+    "body": "05_预览资源/glide_body.png",
+    "front": "05_预览资源/glide_fx.png",
+    "back": "05_预览资源/glide_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 480,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 640,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 0,
+      "y": 120,
+      "ms": 50
+    },
+    {
+      "x": 160,
+      "y": 120,
+      "ms": 50
+    },
+    {
+      "x": 320,
+      "y": 120,
+      "ms": 50
+    },
+    {
+      "x": 480,
+      "y": 120,
+      "ms": 50
+    },
+    {
+      "x": 640,
+      "y": 120,
+      "ms": 50
+    },
+    {
+      "x": 0,
+      "y": 240,
+      "ms": 50
+    },
+    {
+      "x": 160,
+      "y": 240,
+      "ms": 50
+    }
+  ]
+}

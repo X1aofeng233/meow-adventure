@@ -1,0 +1,114 @@
+{
+  "key": "superJ1",
+  "action": "j1",
+  "sup": true,
+  "id": "A018",
+  "name": "爪击",
+  "count": 6,
+  "ms": [
+    50,
+    50,
+    50,
+    60,
+    50,
+    60
+  ],
+  "loop": false,
+  "cols": 6,
+  "events": [
+    {
+      "atMs": 100,
+      "frame": 3,
+      "windowMs": 70,
+      "event": "爪击",
+      "normalAttackUnits": 1.4
+    }
+  ],
+  "title": "A018_超级_爪击",
+  "labels": [
+    "站定",
+    "蓄力",
+    "挥爪",
+    "前伸",
+    "收势",
+    "复位"
+  ],
+  "duration": 320,
+  "src": "01_Aseprite/A018_超级_爪击.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/superJ1.png",
+    "Q01-N": "02_逐件图集/Q01-N/superJ1.png",
+    "Q01-T": "02_逐件图集/Q01-T/superJ1.png",
+    "Q02-H": "02_逐件图集/Q02-H/superJ1.png",
+    "Q02-N": "02_逐件图集/Q02-N/superJ1.png",
+    "Q02-T": "02_逐件图集/Q02-T/superJ1.png",
+    "Q03-H": "02_逐件图集/Q03-H/superJ1.png",
+    "Q03-N": "02_逐件图集/Q03-N/superJ1.png",
+    "Q03-T": "02_逐件图集/Q03-T/superJ1.png",
+    "Q04-H": "02_逐件图集/Q04-H/superJ1.png",
+    "Q04-N": "02_逐件图集/Q04-N/superJ1.png",
+    "Q04-T": "02_逐件图集/Q04-T/superJ1.png",
+    "Q05-H": "02_逐件图集/Q05-H/superJ1.png",
+    "Q05-N": "02_逐件图集/Q05-N/superJ1.png",
+    "Q05-T": "02_逐件图集/Q05-T/superJ1.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/superJ1.png",
+    "Q02": "03_整套图集/Q02_森林叶语/superJ1.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/superJ1.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/superJ1.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/superJ1.png"
+  },
+  "plates": {
+    "body": "05_预览资源/superJ1_body.png",
+    "front": "05_预览资源/superJ1_fx.png",
+    "back": "05_预览资源/superJ1_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 480,
+      "y": 0,
+      "ms": 60
+    },
+    {
+      "x": 640,
+      "y": 0,
+      "ms": 50
+    },
+    {
+      "x": 800,
+      "y": 0,
+      "ms": 60
+    }
+  ]
+}

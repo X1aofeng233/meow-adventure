@@ -1,0 +1,112 @@
+{
+  "key": "portalRide",
+  "action": "portalRide",
+  "sup": false,
+  "id": "X048",
+  "name": "配对门穿行",
+  "count": 6,
+  "ms": [
+    25,
+    25,
+    25,
+    25,
+    25,
+    25
+  ],
+  "loop": false,
+  "cols": 3,
+  "events": [
+    {
+      "atMs": 0,
+      "frame": 1,
+      "event": "开始传送"
+    }
+  ],
+  "title": "X048_普通_配对门穿行",
+  "labels": [
+    "离场",
+    "离场",
+    "离场",
+    "到达",
+    "到达",
+    "到达"
+  ],
+  "duration": 150,
+  "src": "01_Aseprite/X048_普通_配对门穿行.aseprite",
+  "frameWidth": 160,
+  "frameHeight": 120,
+  "pivot": [
+    80,
+    112
+  ],
+  "coords": "top-left, pixels",
+  "parts": {
+    "Q01-H": "02_逐件图集/Q01-H/portalRide.png",
+    "Q01-N": "02_逐件图集/Q01-N/portalRide.png",
+    "Q01-T": "02_逐件图集/Q01-T/portalRide.png",
+    "Q02-H": "02_逐件图集/Q02-H/portalRide.png",
+    "Q02-N": "02_逐件图集/Q02-N/portalRide.png",
+    "Q02-T": "02_逐件图集/Q02-T/portalRide.png",
+    "Q03-H": "02_逐件图集/Q03-H/portalRide.png",
+    "Q03-N": "02_逐件图集/Q03-N/portalRide.png",
+    "Q03-T": "02_逐件图集/Q03-T/portalRide.png",
+    "Q04-H": "02_逐件图集/Q04-H/portalRide.png",
+    "Q04-N": "02_逐件图集/Q04-N/portalRide.png",
+    "Q04-T": "02_逐件图集/Q04-T/portalRide.png",
+    "Q05-H": "02_逐件图集/Q05-H/portalRide.png",
+    "Q05-N": "02_逐件图集/Q05-N/portalRide.png",
+    "Q05-T": "02_逐件图集/Q05-T/portalRide.png"
+  },
+  "outfits": {
+    "Q01": "03_整套图集/Q01_夜市围巾/portalRide.png",
+    "Q02": "03_整套图集/Q02_森林叶语/portalRide.png",
+    "Q03": "03_整套图集/Q03_工坊补丁/portalRide.png",
+    "Q04": "03_整套图集/Q04_霓虹夜行/portalRide.png",
+    "Q05": "03_整套图集/Q05_喵星旅行/portalRide.png"
+  },
+  "plates": {
+    "body": "05_预览资源/portalRide_body.png",
+    "front": "05_预览资源/portalRide_fx.png",
+    "back": "05_预览资源/portalRide_back.png"
+  },
+  "layerOrder": [
+    "back",
+    "body",
+    "T",
+    "N",
+    "H",
+    "front"
+  ],
+  "frames": [
+    {
+      "x": 0,
+      "y": 0,
+      "ms": 25
+    },
+    {
+      "x": 160,
+      "y": 0,
+      "ms": 25
+    },
+    {
+      "x": 320,
+      "y": 0,
+      "ms": 25
+    },
+    {
+      "x": 0,
+      "y": 120,
+      "ms": 25
+    },
+    {
+      "x": 160,
+      "y": 120,
+      "ms": 25
+    },
+    {
+      "x": 320,
+      "y": 120,
+      "ms": 25
+    }
+  ]
+}
