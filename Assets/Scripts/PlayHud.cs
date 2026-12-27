@@ -199,7 +199,7 @@ public sealed partial class Adventure {
         if(g.L==2&&p.vine?.id=="L2-main-v2-v42")
             return Tr("爬到藤顶，向右蹬离后再跳一次到黄台","Climb to the top. Leap right, then jump again.");
         if(g.L==2&&p.vine!=null)
-            return Tr("按住 W 爬升，空格加方向键蹬离","Hold W to climb. Jump left or right to leap off.");
+            return Tr("松手悬停，W 上爬，S 下滑，空格加方向键蹬离","Hang still. W climbs, S slides. Jump left or right to leap off.");
         if(p.floor!=null&&p.floor.noDrop)
             return Tr("青台可从下方跳上，按 S 不会下穿","Jump onto teal platforms. S will not drop you.");
         if(g.L==1&&p.x>61&&p.x<76.45f)return Tr("从左侧黄棚助跑二段跳，向右按 Shift 翻滚","Run off the left awning. Double jump, then Shift to roll.");
@@ -556,7 +556,7 @@ public sealed partial class Adventure {
                 bonus=Tr("靠近平台边缘，按 K 把敌人推下去","Press K to push enemies off ledges.");
                 break;
             case 2:
-                route=Tr("松开方向键按 W 抓藤，藤 2 左边取片","Release left/right, hold W. Go left at vine 2.");
+                route=Tr("碰到藤蔓自动抓住，按 W 爬升，藤 2 左边取片","Touch vines to grab. W climbs. Go left at vine 2.");
                 bonus=Tr("用伸缩刺终结盾兵","Use spikes to finish shield guards.");
                 break;
             case 3:

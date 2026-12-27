@@ -133,7 +133,7 @@ public sealed partial class Adventure:MonoBehaviour {
             if(Down(KeyCode.T))details=!details;
             held.dx=(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow)?1:0)-(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow)?1:0);
             held.up=Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow);
-            held.dy=held.up?1:Input.GetKey(KeyCode.DownArrow)?-1:0;
+            held.dy=held.up?1:(Input.GetKey(KeyCode.DownArrow)||g.L==2&&g.p.vine!=null&&Input.GetKey(KeyCode.S))?-1:0;
             held.drop|=Down(KeyCode.S);held.jump|=Down(KeyCode.Space);held.roll|=Down(KeyCode.LeftShift)||Down(KeyCode.RightShift);
             held.claw|=Input.GetKey(KeyCode.J);held.push|=Down(KeyCode.K);
             for(int i=1;i<=4;i++)if(Down(KeyCode.Alpha0+i))held.skill=i;

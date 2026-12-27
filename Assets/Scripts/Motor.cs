@@ -41,7 +41,15 @@ public class Motor {
         foreach(var t in tiles) if(x+r>t.x&&x-r<t.x2&&Abs(t.y-y)<gap&&(best==null||t.y>best.y)) best=t;
         return best;
     }
-    public void Step(List<Tile> tiles,Keys k,List<Node> vines=null,float forced=float.NaN,bool glide=false){
+    static bool VineApproachClear(List<Tile> tiles,float x,float y,float targetX,float targetY){
+        int steps=(int)Ceiling(Max(Abs(targetX-x),Abs(targetY-y))/.15f);
+        for(int i=1;i<=steps;i++){
+            float t=(float)i/steps;
+            if(!Clear(tiles,x+(targetX-x)*t,y+(targetY-y)*t))return false;
+        }
+        return true;
+    }
+    public void Step(List<Tile> tiles,Keys k,List<Node> vines=null,float forced=float.NaN,bool glide=false,bool autoGrabVines=false){
         Jumped=Landed=boosted=false;
         var old=floor;
         landing-=Dt; grabLock-=Dt; ignoreTime-=Dt;
@@ -50,15 +58,28 @@ public class Motor {
         buffer=k.jump?.12f:buffer-Dt;
         coyote=floor!=null?.10f:coyote-Dt;
         if(k.drop&&floor!=null&&floor.one&&!floor.noDrop){ignored=floor;ignoreTime=.18f;floor=null;vy=-2.5f;coyote=0;jumps=1;buffer=0;}
-        if(k.up&&vines!=null&&vine==null&&grabLock<=0&&float.IsNaN(forced)&&!glide){
-            foreach(var v in vines) if(Abs(v.x-x)<.58f&&y>=v.y-.65f&&y<=v.y+v.h+.1f&&Clear(tiles,v.x,y)){
-                vine=v; x=v.x; vx=vy=0;floor=null;
-                if(lastVine!=v){jumps=1;lastVine=v;}
-                break;
+        // Forest vines catch on contact, including while a direction is held.
+        // A jump or forced movement keeps control until the next valid contact.
+        if((autoGrabVines&&!k.jump||k.up)&&vines!=null&&vine==null&&grabLock<=0&&float.IsNaN(forced)&&!glide){
+            Node nearest=null;
+            float distance=autoGrabVines?.65f:.58f;
+            foreach(var v in vines){
+                float gap=Abs(v.x-x);
+                float low=autoGrabVines?v.y-Height:v.y-.65f;
+                float attachY=autoGrabVines?Max(y,v.y):y;
+                if(gap<distance&&y>=low&&y<=v.y+v.h+.1f&&Clear(tiles,v.x,attachY)&&(!autoGrabVines||VineApproachClear(tiles,x,y,v.x,attachY))){
+                    nearest=v;distance=gap;
+                }
+            }
+            if(nearest!=null){
+                vine=nearest;x=vine.x;
+                if(autoGrabVines)y=Max(y,vine.y);
+                vx=vy=0;floor=null;buffer=coyote=0;
+                if(lastVine!=vine){jumps=1;lastVine=vine;}
             }
         }
         if(vine!=null){
-            if(k.dx!=0||k.jump||glide||!float.IsNaN(forced)){
+            if((!autoGrabVines&&k.dx!=0)||k.jump||glide||!float.IsNaN(forced)){
                 vine=null;grabLock=.20f;buffer=0;
                 if(k.jump){vy=10;Jumped=true;}
             } else {
@@ -69,6 +90,7 @@ public class Motor {
                     limit=Min(limit,Max(vine.y,t.y-t.h-Height-1.62f));
                 float ny=Clamp(y+Dt*(k.up?3.5f:k.dy<0?-3:0),vine.y,Max(y,limit));
                 if(Clear(tiles,x,ny)) y=ny;
+                vx=vy=0;
                 return;
             }
         }

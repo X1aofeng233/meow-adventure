@@ -61,7 +61,7 @@ public sealed partial class Game {
         p.groundAccel=40*(1+.2f*r.Mod(2,0));p.airAccel=28*(1+.2f*r.Mod(2,1));
         p.landTime=.08f*(1-.25f*r.Mod(2,2));
         var lastVine=p.vine;var platform=p.ignored;float prevY=p.y;
-        p.Step(tiles,k,vines,forced,glide>0);
+        p.Step(tiles,k,vines,forced,glide>0,autoGrabVines:L==2);
         // Preserve the full airtime of the double jump between upper decks.
         float ceiling=glide>0?Max(6.35f,prevY-.04f):7.65f;
         if(L==4&&b!=null&&p.y>ceiling){
