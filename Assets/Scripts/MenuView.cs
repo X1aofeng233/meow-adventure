@@ -109,12 +109,12 @@ public sealed partial class Adventure {
     void Controls(){
         Frame(Tr("操作说明","Controls"),123,94,1034,506);
         Tool("back","mini_close",1072,124,KeyCode.Escape);
-        string[] keys={"A / D","Space","S","W / ↓","J / K","Shift","1 – 4","F","E / B / G","Tab / R","M / T","Esc"};
+        string[] keys={"A / D","Space","S","W / S / ↓","J / K","Shift","1 – 4","F","E / B / G","Tab / R","M / T","Esc"};
         string[] tips=english?new[]{
-            "Move left or right","Jump again near the apex","Drop through a gold platform","Climb or slide on vines","Hold to slash / push on ground","Dodge in the facing direction",
+            "Move left or right","Jump again near the apex","Drop through a gold platform","Forest auto-grab; W up, S down; Space leap","Hold to slash / push on ground","Dodge in the facing direction",
             "Dash, slam, glide, hiss","Transform at full energy","Interact / shop / boss gate","Pick a set / refresh stock","Route map / hints","Pause or go back"
         }:new[]{
-            "左右移动","跳跃，最高点附近再按一次","向下穿过一层黄色平台","爬藤或滑下，空格蹬离","按住连抓 / 在地面推击","向前闪避，空中可用一次",
+            "左右移动","跳跃，最高点附近再按一次","向下穿过一层黄色平台","森林碰藤自动抓住，W 上爬，S 下滑，空格蹬离","按住连抓 / 在地面推击","向前闪避，空中可用一次",
             "冲刺、撼地、滑翔、哈气","满能量变身，技能免费","交互 / 附近商店 / 首领门","商店定向选购 / 刷新","查看地图 / 路线提示","暂停或返回"
         };
         for(int i=0;i<keys.Length;i++){
