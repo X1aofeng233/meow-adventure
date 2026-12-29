@@ -14,6 +14,14 @@ public sealed partial class WorldView {
         ArtAt("pipe",x,y,h,w,0,1,tint);
         if(open)Strip("fx/pipe",x,y+h*.84f,1.21f,.78f,t);
     }
+    void PeaceBehindPlayer(){
+        if(!g.won || g.L>4)return;
+        foreach(var cue in g.cues){
+            if(cue.id!="peace" || cue.room!=g.room)continue;
+            float a=g.visualTime-cue.at;
+            if(a<1.54f)ArtAt("B0"+g.L+"peace",cue.x,cue.y,g.L==3?1.7f:1.48f,0,Min(.718f,a),cue.dir,A(Color.white,Clamp01((1.54f-a)*1.65f)),true);
+        }
+    }
     void Sparks(){
         foreach(var cue in g.cues){
             if(cue.room!=g.room||!Seen(cue.x,cue.y,3))continue;
@@ -54,7 +62,12 @@ public sealed partial class WorldView {
                 case "enter":case "exit":if(a<.45f)Strip("fx/pipe",x,y+.6f,1.65f,1.16f,a);break;
                 case "transform":if(!effects&&a<.52f)Strip("fx/nova",p.x,p.y+.44f,2.92f,2.1f,a);break;
                 case "peace":
-                    if(a<1.54f)ArtAt("B0"+g.L+"peace",x,y,g.L==3?1.7f:1.48f,0,Min(.718f,a),cue.dir,A(Color.white,Clamp01((1.54f-a)*1.65f)),true);
+                    if(g.L==5&&a<1.54f){
+                        // The last guardian may retreat right on the core's landing spot.
+                        bool atCore=Abs(x-g.RewardX)<1.28f;
+                        float opacity=atCore?1-SmoothStep(0,1,InverseLerp(.32f,.66f,a)):Clamp01((1.54f-a)*1.65f);
+                        ArtAt("B05peace",x,y,1.48f,0,Min(.718f,a),cue.dir,A(Color.white,opacity),true);
+                    }
                     break;
                 case "pit":
                     if(a<.5f)DrawDressed(g.r.power>0?"superPit":"pit",x,y,a,cue.dir,Color.white,false);

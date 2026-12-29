@@ -117,7 +117,7 @@ public sealed partial class Game {
         }
         map=atlas.maps[(L-1)*2+(boss?1:0)];b=boss?new Battle(L,map):null;
         if(b!=null){b.cue=Fx;b.sound=Sfx;b.encounterSeed=r.seed;b.helperDefeated=()=>Sfx("敌人败退");}
-        won=tried=false;trialTime=0;Layout();
+        won=tried=false;CoreTicks=0;trialTime=DropAge=0;Layout();
         shots.Clear();foes.Clear();devices.Clear();vines.Clear();drops.Clear();
         Array.Clear(crews,0,crews.Length);
         p=new Motor();transitionReset();
@@ -152,6 +152,11 @@ public sealed partial class Game {
         if(r.hp<=0){page=Page.Lost;retire?.Invoke();return;}
         if(pit){p.Place(ax,ay,Ground(tiles,ax,ay));Fx("return",ax,ay,p.face);}
     }
+    // Keep input timing on the fixed simulation clock, independent of the visual cue queue.
+    public const int CoreOpenTicks=40;
+    public int CoreTicks {get;private set;}
+    public bool CoreReady=>L==5&&won&&CoreTicks>=CoreOpenTicks;
+    public bool CanWakeCore=>CoreReady&&page==Page.Play&&ending<=0&&r.hp>0&&HasMap&&Near(RewardX,0);
     public bool tried;
     public float trialTime;
     Motor savedMotor;
@@ -184,6 +189,8 @@ public sealed partial class Game {
             return;
         }
         visualTime+=Dt;
+        if(L==5&&won&&CoreTicks<CoreOpenTicks){CoreTicks++;k.use=false;}
+        if(won)AdvanceShard();
         while(cues.Count>0&&visualTime-cues[0].at>2.4f)cues.RemoveAt(0);
         float oldWindow=b==null?0:b.window;
         int energyBefore=r.energy;
@@ -258,8 +265,9 @@ public sealed partial class Game {
                 if(b.won){
                     Fx("peace",b.x,b.y,p.x<b.x?-1:1);won=true;Layout();act="";glide=0;
                     if(L<=2)r.coins+=L==1?20:24;
-                    Tell(L==1?"鱼干币 +20 · 拾取信物":L==2?"鱼干币 +24 · 右岸领取信物":L==3?"右侧高台领取羽毛和碎片":L==4?"中央高台领取信物和碎片":"拾起信物，回到中央交涉",3);
-                    Sfx("九命碎片");Sfx("首领败退");
+                    if(L<=4)ReleaseShard();
+                    else {toast=0;Sfx("九命碎片");}
+                    Sfx("首领败退");
                 }
             }else Reward(k.use);
             return;
@@ -281,35 +289,30 @@ public sealed partial class Game {
     public float RewardX=>L==2?5.5f:L==3?(Prize("出口")?.x??24.6f):0;
     public float HealX=>Prize("回复大束")?.x??RewardX-2;
     public float HealY=>Prize("回复大束")?.y??0;
-    Node Relic=>Prize(L==3?"夜枭羽毛":L==4?"圆头猫信物":"同频信物");
+    Node Relic=>L==5?null:Prize(L==3?"夜枭羽毛":L==4?"圆头猫信物":"同频信物");
     public float TokenX=>Relic?.x??RewardX+2;
     public float TokenY=>Relic?.y??0;
-    public float ShardX=>Prize("九命碎片")?.x??TokenX;
-    public float ShardY=>Prize("九命碎片")?.y??TokenY;
-    public bool NeedShard=>(L==3||L==4)&&(r.mask&(1<<(2*L-1)))==0;
     public float ExitX=>wormhole?(Prize("虫洞")?.x??9.15f):RewardX;
     public bool Near(float x,float y,float range=1.25f)=>Abs(x-p.x)<=range&&Abs(y-p.y)<1.05f;
     public void Reward(bool key){
-        if(r.hp<=0)return;
+        if(r.hp<=0||!won||page!=Page.Play||trialTime>0||!ShowingRewards)return;
+        CheckShard();
         float x=RewardX;
         if(!healed&&Near(HealX,HealY,.82f)){r.hp=9;healed=true;Fx("heal",HealX,HealY+.45f);Sfx("回复");Tell("猫薄荷 · 生命回满");}
-        if(NeedShard&&Near(ShardX,ShardY,.78f)){
-            r.mask|=1<<(2*L-1);Fx("shard",ShardX,ShardY);Sfx("九命碎片");Tell("已拾取守护者碎片");
+        if(L==5){
+            if(key&&CanWakeCore){ending=2;Sfx("同频呼噜");}
+            return;
         }
         if(!token&&Near(TokenX,TokenY,.82f)){
             token=true;Fx("token",TokenX,TokenY);Sfx("信物授予");
-            if(L<5){
-                if(L<=2)r.mask|=1<<(2*L-1);
-                r.unlocked=L;
-                if(r.power<=0)r.energy=Max(r.energy,new[]{20,30,25,35}[L-1]);
-                Tell("获得信物  ·  已解锁按键 "+L);
-            }else Tell("获得同频信物，回中央按 E 唤醒核心");
+            r.unlocked=L;
+            if(r.power<=0)r.energy=Max(r.energy,new[]{20,30,25,35}[L-1]);
+            Tell("获得信物  ·  已解锁按键 "+L);
             return;
         }
         if(!key||!token||NeedShard)return;
         if(wormhole&&Near(ExitX,0)){TakeGate();return;}
         if(!Near(x,0)||wormhole)return;
-        if(L==5){if(HasMap){ending=2;Sfx("同频呼噜");}return;}
         if(r.Count==L*2){
             if(L==4)page=Page.Branch;
             else TakeGate();
@@ -323,9 +326,9 @@ public sealed partial class Game {
         Record();r.coins+=2*(Stars-1);r.level++;Load(false);save?.Invoke();
     }
     public void Finish(bool share){
-        if(r.hp<=0||!token||!won||r.Count!=8)return;
-        if(share&&L==5&&page==Page.Play){r.mask|=256;page=Page.Share;achievement?.Invoke("共享");}
-        else if(!share&&L==4&&page==Page.Confirm){r.mask=0;page=Page.Gift;achievement?.Invoke("交托");}
+        if(r.hp<=0||!won||r.Count!=8)return;
+        if(share&&CoreReady&&HasMap&&page==Page.Play){r.mask|=256;page=Page.Share;achievement?.Invoke("共享");}
+        else if(!share&&L==4&&token&&page==Page.Confirm){r.mask=0;page=Page.Gift;achievement?.Invoke("交托");}
         else return;
         Record();retire?.Invoke();
     }

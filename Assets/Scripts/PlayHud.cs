@@ -14,16 +14,29 @@ public sealed partial class Adventure {
 
     string Goal(){
         if(g.won){
+            if(g.L==5){
+                if(!g.CoreReady)return Tr("九命核心正在降落","The core is descending");
+                return g.CanWakeCore?Tr("按 E 唤醒九命核心","Press E to wake the core"):
+                    Tr("靠近中央的九命核心","Approach the core in the center");
+            }
             if(g.trialTime>0)return Tr("试招中 · 结束后恢复状态","Practice · Your stats will be restored");
+            if(g.NeedShard){
+                if(g.DropAge<Game.Touchdown)return Tr("守护者已败退","Guardian defeated");
+                if(g.L==2 && g.p.y<g.ShardY-1.05f)
+                    return g.ShardX<0?Tr("二段跳到左侧树枝拾取九命碎片","Double jump to the shard on the left branch.")
+                        :Tr("二段跳到右侧树枝拾取九命碎片","Double jump to the shard on the right branch.");
+                return Tr("靠近拾取九命碎片","Move close to collect the shard");
+            }
+            if(g.Since("guardianPickup")<1.32f)
+                return Tr("已获得九命碎片","Guardian shard collected");
             if(g.L==2){
                 if(!g.token)return Tr("到右岸领取信物，门左侧有猫薄荷","Cross right for the token and catnip.");
                 return Tr(g.tried?"到右岸门前按 E 继续":"按 2 试招，右岸门前按 E 继续",
                     g.tried?"E at the right gate to continue":"2  Try skill     E  Exit on the right");
             }
-            if(g.L==3&&(g.NeedShard||!g.token))return Tr("二段跳上右台拿羽毛和碎片，左台可回血","Get the feather and shard on the right. Heal on the left.");
-            if(g.L==4&&(g.NeedShard||!g.token))return Tr("到中央高台拾取信物和碎片","Get both rewards on the high middle platform.");
+            if(g.L==3&&!g.token)return Tr("二段跳上右台拿羽毛，左台可回血","Take the feather on the right. Heal on the left.");
+            if(g.L==4&&!g.token)return Tr("到中央高台拾取信物","Get the token on the high middle platform.");
             if(!g.token)return Tr("右侧拾取信物，左侧回满生命","Take the token on the right. Heal on the left.");
-            if(g.L==5)return Tr("回到核心旁，按 E 同频呼噜","Press E at the core to share");
             if(g.wormhole)return Tr("到右侧虫洞按 E","Press E at the wormhole on the right");
             if(g.L==3&&g.tried)return Tr("到右侧出口按 E","Press E at the right gate");
             if(g.L==3)return Tr($"按 {g.L} 试招，去右侧出口按 E",$"{g.L}  Try skill     E  Exit on the right");
@@ -202,11 +215,9 @@ public sealed partial class Adventure {
             return s.Replace("地形击败","Trap KO").Replace("击败","KO").Replace("鱼干","coins").Replace("能量","energy");
         if(s.StartsWith("还差 "))return RemainingHint();
         if(s.StartsWith("获得信物"))return "Token acquired    Skill "+g.L+" unlocked";
+        if(s=="鱼干币 +20" || s=="鱼干币 +24")return "+"+s.Substring(5)+" coins";
         if(s.StartsWith("鱼干币 +20"))return "+20 coins. Pick up the token.";
         if(s.StartsWith("鱼干币 +24"))return "+24 coins. Find the token on the right bank.";
-        if(s=="右侧高台领取羽毛和碎片")return "Find the feather and shard on the right platform.";
-        if(s=="中央高台领取信物和碎片")return "Find both rewards on the central platform.";
-        if(s=="拾起信物，回到中央交涉")return "Get the token, then return to the center.";
         if(s=="已拾取守护者碎片")return "Guardian shard collected";
         if(s=="精英已削弱，继续攻击！")return "Elite weakened. Keep attacking!";
         if(g.L==5&&g.b!=null){
@@ -333,7 +344,6 @@ public sealed partial class Adventure {
             "出口被挡，已退回入口"=>"Exit blocked · Returned to entrance",
             "守护者倒下了，拾起右侧信物"=>"Guardian down · Take the token on the right",
             "猫薄荷 · 生命回满"=>"Catnip · HP restored",
-            "获得同频信物，回中央按 E 唤醒核心"=>"Token collected · Press E at the core",
             _=>key
         };
         return split<0||key=="地图碎片"?message:message+s.Substring(split);

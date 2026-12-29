@@ -70,8 +70,8 @@ public sealed partial class Adventure {
                 "Wait out the lasers and jump clear of pulse rings!","Drop Bucket 3 on the elite on the right island."),
             new Lesson("进了星舰，先打碎中央水晶。","从亮起的星门进舱，逐个击碎供能水晶！",
                 "On the starship, break the central crystal first.","Enter the lit gates to destroy the power crystals in each cabin!"),
-            new Lesson("拿到同频信物，就回中央按 [E] 唤醒九命核心。","相信自己的爪子，喵！",
-                "Take the token back to the center. Press [E] to wake the core.","Believe in your paws, meow!")
+            new Lesson("击败外星小猫后，等核心落下，靠近按 [E] 唤醒它。","相信自己的爪子，喵！",
+                "Once the core lands, stand beside it and press [E] to wake it.","Believe in your paws, meow!")
         }
     };
 

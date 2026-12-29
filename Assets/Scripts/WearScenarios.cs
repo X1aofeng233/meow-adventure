@@ -159,7 +159,7 @@ public sealed partial class Adventure {
             yield return prefix + "roll";
             WearStart(5, power);
             g.Load(true);
-            g.won = g.token = true;
+            g.won = true;
             g.ending = 1.15f;
             yield return power ? "scene-super-purr" : "scene-normal-purr";
         }

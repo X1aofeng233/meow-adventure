@@ -23,6 +23,7 @@ public sealed partial class Adventure {
         HeroVitals();
         EncounterHud();
         PlayProgress();
+        CollectToHud();
         PlayTools();
         layer.OffsetY=hudInset;
         PlayEquipment();
@@ -67,11 +68,20 @@ public sealed partial class Adventure {
         Picture("fish",x+16,y+7,24,24,a);
         HudLabel(g.r.coins.ToString(),x+47,y+5,55,27,18,HudGold,0,a);
         Picture("shard",x+110,y+7,24,24,a);
-        HudLabel(g.r.Count+"/9",x+139,y+5,47,27,18,HudMint,0,a);
+        float arrival=CounterAge;
+        float pulse=arrival>=0&&arrival<.4f?Sin(PI*arrival/.4f):0;
+        HudLabel(VisibleShards+"/9",x+139,y+5-2*pulse,47,27,18+RoundToInt(4*pulse),HudMint,0,a);
         HudArt("clock",x+210,y+10,18,18,a);
         HudLabel(Clock(g.time),x+229,y+6,57,26,16,HudWhite,1,a);
-        HudArt(g.HasMap?"tick":"gem",x+16,y+40,16,16,a);
-        HudLabel(g.HasMap?Tr("碎片齐全","Shards"):Tr("寻找碎片","Find shard"),x+36,y+36,english?78:68,24,14,g.HasMap?HudMint:HudGold,0,a);
+        if(g.L==5&&g.b!=null){
+            bool locked=!g.won||g.Since("peace")<WorldView.CoreReleaseDelay;
+            HudArt(locked?"lock":"tick",x+16,y+40,16,16,a);
+            HudLabel(locked?Tr("核心封锁","Locked"):Tr("封锁解除","Released"),x+36,y+36,english?78:68,24,14,locked?HudGold:HudMint,0,a);
+        }else{
+            HudArt(g.HasMap?"tick":"gem",x+16,y+40,16,16,a);
+            bool pending=g.HasMap && g.L<=4 && (!g.won||g.NeedShard||arrival<0);
+            HudLabel(pending?Tr("地图碎片","Map shard"):g.HasMap?Tr("碎片齐全","Shards"):Tr("寻找碎片","Find shard"),x+36,y+36,pending?65:english?78:68,24,14,g.HasMap?HudMint:HudGold,0,a);
+        }
         HudLabel(Tr("击败","KOs"),x+108,y+36,35,24,14,HudWhite,1,a);
         HudLabel(g.Credited+"/"+g.Need,x+148,y+36,55,24,16,g.HuntComplete?HudMint:HudGold,0,a);
         HudLabel(Tr("地形杀","Traps"),x+208,y+36,49,24,14,HudWhite,1,a);

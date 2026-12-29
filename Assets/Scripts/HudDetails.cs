@@ -76,7 +76,7 @@ public sealed partial class Adventure {
         string area=Tr(g.map.name,g.b==null?HudAreas[g.L]:HudGuardians[g.L]);
         FloatingLabel("0"+g.L+"  "+area,x+14,103,w-28,25,16,Gold);
         InfoValue(x+14,132,w-28,Tr("鱼干币","Fish coins"),g.r.coins.ToString());
-        InfoValue(x+14,157,w-28,Tr("九命碎片","Shards"),g.r.Count+" / 9");
+        InfoValue(x+14,157,w-28,Tr("九命碎片","Shards"),VisibleShards+" / 9");
         for(int i=0;i<5;i++)
             InfoValue(x+14,194+i*25,w-28,(english?HudTypesEn:HudTypes)[i],(g.Quota(i)-g.Remaining(i))+" / "+g.Quota(i));
         InfoValue(x+14,333,w-28,Tr("地形星目标","Trap star"),g.terrain+" / "+TerrainGoal);

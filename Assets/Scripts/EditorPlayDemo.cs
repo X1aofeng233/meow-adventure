@@ -8,7 +8,7 @@ namespace Paws {
 public sealed partial class Adventure {
     void LateUpdate(){
         if(preview!=0||!sandbox||mode!="game"||g.L!=1||!Input.GetKeyDown(KeyCode.F8))return;
-        var file=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Evidence/SceneUpdate_20261226/FinalTest/R10-input-share.txt"));
+        var file=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Tests/R10-input-share.txt"));
         if(!File.Exists(file)){Alert(Tr("缺少第 10 轮的按键记录","Run 10 input log missing."));return;}
         var cmds=File.ReadAllLines(file);
         if(cmds.Length<2||!cmds[0].StartsWith("SEED ")||!int.TryParse(cmds[0].Substring(5),out int seed))return;
@@ -34,6 +34,8 @@ public sealed partial class Adventure {
                     else clock+=dt;
                     while(clock>=Motor.Dt&&step<cmds.Length&&g.L<=2){
                         clock-=Motor.Dt;
+                        // The input trace skips gate animation frames.
+                        if(g.Crossing){g.Tick(default);continue;}
                         var cmd=cmds[step++];
                         if(cmd=="CLOSE"&&g.page==Page.Store){
                             CloseStore();wait=.2f;

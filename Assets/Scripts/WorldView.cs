@@ -564,19 +564,16 @@ namespace Paws
             if(g.won){
                 if(g.L==2)ForestArt(b);
                 if(g.L==4)NeonRewards();
+                if(!g.ShowingRewards)return;
                 float rx=g.RewardX;
                 if(g.trialTime>0)ArtAt(g.L==4?"E17":"E01",rx+1.7f,0,.9f,0,t,-1,A(Ice,.5f),true);
                 if(!g.healed){
                     Pickup("mintBig",g.HealX,g.HealY,Mint,.74f);
                     Tag(g.HealX,g.HealY+1.24f,"回复",Mint);
                 }
-                if(!g.token){
+                if(g.L<5&&!g.token){
                     Pickup("token"+g.L,g.TokenX,g.TokenY,Gold,.84f);
                     Tag(g.TokenX,g.TokenY+1.32f,g.L==3?"夜枭羽毛":"信物",Gold);
-                }
-                if(g.NeedShard){
-                    Pickup("shard",g.ShardX,g.ShardY,Ice,.78f);
-                    Tag(g.ShardX,g.ShardY+1.33f,"九命碎片",Ice);
                 }
                 if(g.L==5){
                     StarCore(b,true);
@@ -629,10 +626,12 @@ namespace Paws
             if(!stage)foreach(var a in g.tiles)Platform(a);
             if(neon)for(int i=0;i<2;i++)NeonBoard(g.b,i);
             if(g.b==null)Exploration();else Arena();
+            PeaceBehindPlayer();
             if(g.Crossing&&gateFront)DrawGateHero();else Player();
             if(gateFront)Paint(gateFront,gateX,gateY,GateSize,GateSize,effects?Color.white:A(Color.white,.55f));
             if(neon&&!g.won)NeonForeground(g.b);
             Sparks();
+            DrawDrop();
             DrawWarningTargets();
             DrawDiscoveries();
             for(int i=used;i<previous;i++)pool[i].enabled=false;

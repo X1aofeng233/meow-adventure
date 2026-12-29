@@ -121,7 +121,9 @@ public sealed partial class Adventure {
         Save();
         CheckEntry();
         g.Load(true);
-        g.won=g.token=true;
+        g.token=level==4;
+        g.b.won=true;
+        g.Tick(default);
         g.r.mask=255;
         g.r.unlocked=4;
         g.p.Place(g.RewardX,0,Motor.Ground(g.tiles,g.RewardX,0));
@@ -138,7 +140,14 @@ public sealed partial class Adventure {
             ComicButtonCheck(KeyCode.E,1);
             CheckComic(g.page==Page.Gift&&g.r.Count==0,"Entrusted eight");
         }else{
-            CheckComic(g.ending>0&&g.page==Page.Play,"Core timer started");
+            CheckComic(!g.CoreReady&&!g.token&&g.ending==0,"No early wake or token");
+            for(int i=0;i<Game.CoreOpenTicks-1;i++)g.Tick(default);
+            g.Reward(true);
+            CheckComic(!g.CoreReady&&!g.token&&g.ending==0,"Still descending");
+            g.Tick(default);
+            CheckComic(g.CanWakeCore&&!g.token&&g.ending==0,"Ready at center");
+            g.Tick(new Keys{use=true});
+            CheckComic(g.ending>0&&g.page==Page.Play&&!g.token,"Direct core awakening");
             for(int i=0;i<90;i++)g.Tick(default);
             CheckComic(!ComicActive&&g.ending>0&&g.r.Count==8,"Core timer pending");
             for(int i=0;i<20&&g.page==Page.Play;i++)g.Tick(default);

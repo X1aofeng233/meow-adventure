@@ -3,13 +3,29 @@ using static UnityEngine.Mathf;
 
 namespace Paws {
 public sealed partial class WorldView {
+    internal const float CoreReleaseDelay=.20f;
     void StarCore(Battle b,bool released){
-        float u=released?SmoothStep(0,1,Clamp01(g.Since("peace")/.58f)):0;
+        // Both halves are fixed to the bridge. The core alone hovers and descends.
+        const float px=12.4f/720f;
+        float age=g.CoreTicks*Motor.Dt;
+        float u=SmoothStep(0,1,Clamp01((age-CoreReleaseDelay)/.58f));
+        bool showLock=!released||!g.CoreReady;
+        float clock=released?age:t;
+        float lockY=b.CoreY+.55f;
+        if(showLock)Strip(released?"coreBackOpen":"coreBack",b.CoreX,lockY,224*px,160*px,clock);
         float x=Lerp(b.CoreX,g.RewardX,u);
-        float y=Lerp(b.CoreY,.16f,u)+.065f*Sin(3.6f*t);
-        Halo(x,y+.53f,3.3f,A(Ice,.53f));
+        float y=Lerp(b.CoreY,.16f,u);
+        // Keep the reward visible above a cat standing directly under it.
+        // Its interaction point remains fixed at the centre of the deck.
+        if(released){
+            float near=1-SmoothStep(0,1,InverseLerp(.32f,1.06f,Abs(p.x-x)));
+            y=Max(y,.16f+.70f*near);
+        }
+        y+=Lerp(2*px,.065f,u)*Sin(3.6f*t);
+        Halo(x,y+.53f,3.3f,A(Ice,Lerp(.24f,.53f,u)));
         ArtAt("matching",x,y,Lerp(1.10f,.94f,u));
-        if(released)Tag(x,y+1.49f,g.token?"E  唤醒核心":"九命核心",Ice);
+        if(showLock)Strip(released?"coreFrontOpen":"coreFront",b.CoreX,lockY,224*px,160*px,clock);
+        if(released&&u>.5f)Tag(x,y+1.49f,g.CanWakeCore?"E  唤醒核心":"九命核心",Ice);
     }
     void BossActor(Battle b){
         if(g.L==4){NeonCast(b);return;}
