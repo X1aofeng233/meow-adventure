@@ -43,11 +43,12 @@ public static class SceneActors {
             case "能量补给":Art("gem",.35f,y:.16f);return;
             case "炸弹":Art("bomb",.85f);return;
             case "伏击点":
-                Art("bush",.77f);
+                Battle.WuBushSize(map.tiles,n.x,n.y,out float bushW,out float bushH);
+                Art("bush",bushH,bushW);
                 return;
             case "管":case "管道":if(l==5){Art("pipe",.74f,.74f,tint:Mint);return;}Art("pipe",l==3?1.13f:1,l==3?1:.95f,tint:l==3?C(0xB5BCCD):Mint);return;
             case "回复大束":Art("mintBig",.74f,y:.16f);return;
-            case "夜枭羽毛":case "圆头猫信物":case "同频信物":Art("token"+l,.84f,y:.16f);return;
+            case "夜枭羽毛":case "圆头猫信物":Art("token"+l,.84f,y:.16f);return;
             case "虫洞":Art("wormhole",2.09f);return;
             case "中央水晶":case "供能水晶":
                 Art("starCrystal",.98f,y:.14f);

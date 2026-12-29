@@ -25,6 +25,7 @@ public sealed partial class WorldView {
         Halo(m,d+5.4f,11,A(c,.095f));
     }
     void NovaArena(Battle b){
+        BeginNovaFx(b);
         if(b.room==0){
             for(int i=0;i<4;i++){
                 float x=b.GateX(i),y=b.GateY(i);
@@ -54,7 +55,15 @@ public sealed partial class WorldView {
             Tag(b.PipeX(true)+1.04f,b.PipeY(true)+.92f,"E  管道",Mint);
             Tag(b.PipeX(false),b.PipeY(false)+1.11f,"E  返回",Mint);
         }
-        foreach(var a in b.Fields)if(a.key!="orb")DrawField(a);
+        foreach(var a in b.Fields)if(a.key!="orb")DrawNovaTell(b,a);
+        // The second eight lanes have no Field until the first orb appears.
+        // They sit between the first wave's rays, 19 simulation ticks later.
+        if(b.Pattern==0&&b.Beat>=19&&b.Beat<Battle.FireAt+19){
+            for(int j=-7;j<=7;j+=2){
+                float angle=(j+.52f)*.175f;
+                WarnNovaLane(b,Sin(angle),-Cos(angle),true);
+            }
+        }
         foreach(var f in g.foes){piece=f.data.id;Enemy(f);}
         piece=null;
         DrawShots();
@@ -78,68 +87,49 @@ public sealed partial class WorldView {
         piece=stage&&b.room==0?stage.Id("boss"):null;
         ArtAt("B05ufo",b.x,b.y-.1f+.052f*Sin(t*3),1.38f,0,t,p.x<b.x?-1:1,null,true);
         piece=null;
-        if(b.Beat<Battle.FireAt){
+        if(b.Beat>=0&&b.Beat<Battle.FireAt&&(!effects||!Vfx(520,b.Beat*.02f,b.x,b.y))){
             float size=.125f+.18f*b.Beat/Battle.FireAt;
             Halo(b.x,b.y,1.57f,charge);RectAt(b.x,b.y,size,size,charge,45);RectAt(b.x,b.y,size*.51f,size*.51f,Cream,45);
         }
-        foreach(var a in b.Fields)if(a.key=="orb")DrawField(a);
+        foreach(var a in b.Fields)if(a.key=="orb"&&(!effects||!NovaFieldFx(b,a)))DrawNovaOrb(a);
     }
-    void DrawField(Battle.Field a){
-        float x=a.x,y=a.y,w=a.w,h=a.h,k=a.progress;
-        bool hit=a.live;
-        switch(a.key){
-        case "ray":
-            Line(x,y,x+w*(.7f+k*1.18f),y+h*(.7f+k*1.18f),.029f,A(Gold,.33f+.54f*k),true);
-            break;
-        case "orb":
-            Halo(x,y,.93f,A(Fire,.9f));
-            Line(x,y,x-.41f*Sin(h),y+.41f*Cos(h),.083f,A(Gold,.60f));
-            RectAt(x,y,w*1.89f,w*1.89f,C(0x77193B),45);
-            RectAt(x,y,w*1.52f,w*1.52f,C(0xFF572B),45);
-            RectAt(x,y,w,w,C(0xFFF399),45);
-            RectAt(x,y,w*.61f,w*.61f,Color.white);
-            break;
-        case "grid":
-            bool vert=h>w;
-            Color neon=C(0xFF4580);
-            RectAt(x,y,w,h,A(neon,hit?.95f:.10f+.14f*k));
-            if(hit){
-                RectAt(x,y,vert?w*3:w,vert?h:h*3,A(neon,.19f));
-                RectAt(x,y,vert?.056f:w,vert?h:.056f,C(0xFFF1E1));
-            }else{
-                Line(x-(vert?0:w/2),y-(vert?h/2:0),x+(vert?0:w/2),y+(vert?h/2:0),.041f,C(0xFF8EBE,.40f+.55f*k),true);
-            }
-            for(int i=-1;i<=1;i+=2)RectAt(x+(vert?0:i*(w/2-.12f)),y+(vert?i*(h/2-.12f):0),.19f,.19f,hit?Cream:neon,45);
-            break;
-        case "blast":
-            var orange=hit?C(0xFF5835):C(0xFFA44B);
-            Halo(x,y,3*w,A(orange,hit?.96f:.36f));
-            for(int i=0;i<40;i++){
-                float a1=i*PI/20,a2=(i+1)*PI/20;
-                float dx=Cos(a1),dy=Sin(a1),ex=Cos(a2),ey=Sin(a2);
-                Line(x+dx*w,y+dy*w,x+ex*w,y+ey*w,.06f,i<k*40?orange:A(orange,.36f));
-                if(i%2==0&&!hit){
-                    float q=w*(1-k);
-                    Line(x+dx*q,y+dy*q,x+ex*q,y+ey*q,.043f,Cream);
-                }
-                if(hit)Line(x+dx*.17f,y+dy*.17f,x+dx*w,y+dy*w,.125f,A(Fire,.45f));
-            }
-            RectAt(x,y,.34f,.045f,Cream);RectAt(x,y,.045f,.34f,Cream);
-            if(hit)Strip("fx/nova",x,y,w*2.3f,w*2.3f,Repeat(t,.37f));
-            break;
-        case "trip":
+    void DrawNovaOrb(Battle.Field a){
+        float x=a.x,y=a.y,w=a.w;
+        Halo(x,y,.93f,A(Fire,.9f));
+        Line(x,y,x-.41f*Sin(a.h),y+.41f*Cos(a.h),.083f,A(Gold,.60f));
+        RectAt(x,y,w*1.89f,w*1.89f,C(0x77193B),45);
+        RectAt(x,y,w*1.52f,w*1.52f,C(0xFF572B),45);
+        RectAt(x,y,w,w,C(0xFFF399),45);
+        RectAt(x,y,w*.61f,w*.61f,Color.white);
+    }
+    void DrawNovaTell(Battle b,Battle.Field a){
+        float x=a.x,y=a.y,w=a.w,h=a.h;
+        if(a.key=="ray"){
+            WarnNovaLane(b,w,h,false);
+            return;
+        }
+        if(a.key=="trip"){
+            // Timed lasers use a local frame offset. During their safe phase
+            // leave only the two hardware tips and a faint standby filament.
+            bool idle=a.visualFrame<0||a.visualFrame>=71;
             for(int i=-1;i<=1;i+=2){
                 float ex=x+i*w*.5f;
                 RectAt(ex,y,.18f,.61f,Ink);RectAt(ex,y,.12f,.53f,C(0x69829D));
-                RectAt(ex-i*.058f,y,.065f,.38f,hit?Fire:k>0?Gold:Mint);
+                RectAt(ex-i*.058f,y,.065f,.38f,idle?Mint:a.live?Fire:Gold);
             }
-            if(hit){
-                RectAt(x,y,w,h,Fire);RectAt(x,y,w,h*.57f,C(0xFFB672));RectAt(x,y,w,.108f,Cream);
-            }else if(k>0){
-                RectAt(x,y,w,h,A(Fire,k*.34f));Line(x-w*.5f,y,x+w*.5f,y,.065f,Gold,true);
-            }else Line(x-w*.5f,y,x+w*.5f,y,.034f,A(Mint,.31f),true);
-            break;
+            if(idle){Line(x-w*.5f,y,x+w*.5f,y,.034f,A(Mint,.31f),true);return;}
         }
+        // Keep the authored filaments behind the readable charge boundary.
+        // Live effects retain their original impact, intersection and fade cels.
+        if(effects&&!a.live){
+            bool vert=h>w;
+            if(a.key=="blast")Vfx(528,a.visualFrame*Motor.Dt,x,y,1,w/Battle.BlastRadius,w/Battle.BlastRadius,0,.48f);
+            else if(a.key=="trip")Vfx(526,a.visualFrame*Motor.Dt,x,y,1,w/3.96f,1,0,.48f);
+            else if(a.key=="grid")Vfx(vert?525:524,b.Beat*Motor.Dt,x,y,1,vert?h/7.8f:w/18,1,vert?90:0,.48f);
+        }
+        if(a.key=="blast")WarnCircle(x,y,w,a.progress,a.progress>=.72f,a.live);
+        else WarnBeam(x,y,w,h,a.progress,a.live);
+        if(a.live&&effects)NovaFieldFx(b,a);
     }
 }
 }

@@ -69,6 +69,15 @@ namespace Paws
                     s.frames[n] = f;
                 }
                 sheets.Add(c[0], s);
+                if(c[0]=="dash"||c[0]=="j1"||c[0]=="j2"||c[0]=="j3"){
+                    var clean=new Sheet {path="CombatInk/"+c[0],width=s.width,height=s.height,rest=s.rest,
+                        duration=s.duration,frames=new Frame[s.frames.Length]};
+                    for(int j=0;j<s.frames.Length;j++){
+                        var f=s.frames[j];
+                        clean.frames[j]=new Frame{x=f.x,y=f.y,ink=f.ink,rest=f.rest,until=f.until};
+                    }
+                    sheets.Add("clean/"+c[0],clean);
+                }
             }
             void Alias(string name, string original) => sheets[name] = sheets[original];
             Alias("superAttack", "superJ1");

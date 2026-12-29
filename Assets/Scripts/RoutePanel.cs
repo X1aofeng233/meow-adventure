@@ -13,7 +13,7 @@ public sealed partial class Adventure {
         }
         OriginalRoutePanel();
     }
-    void OnDestroy(){routeSheet?.Release();}
+    void OnDestroy(){routeSheet?.Release();ReleasePlayHud();}
 
     // Gameplay is paused in route mode. Only rebuild geometry when opening or moving the lens.
     sealed class RouteSheet {

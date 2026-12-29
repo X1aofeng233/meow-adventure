@@ -8,6 +8,7 @@ public sealed partial class Adventure {
         public Rect rect;
         public KeyCode key;
         public int index;
+        public bool disc;
     }
     readonly List<HitArea> hits=new List<HitArea>(24);
     string hoverId,pressedId,cursorId;
@@ -17,6 +18,11 @@ public sealed partial class Adventure {
 
     void Hit(string id,float x,float y,float w,float h,KeyCode key,int index=-1){
         hits.Add(new HitArea{id=id,rect=new Rect(x,y+layer.OffsetY,w,h),key=key,index=index});
+    }
+
+    void HitDisc(string id,float x,float y,float radius,KeyCode key){
+        var rect=new Rect(x-radius,y+layer.OffsetY-radius,radius*2,radius*2);
+        hits.Add(new HitArea{id=id,rect=rect,key=key,index=-1,disc=true});
     }
 
     string State(string id,bool selected=false,bool disabled=false){
@@ -43,7 +49,10 @@ public sealed partial class Adventure {
         pointerKey=KeyCode.None;
         HitArea target=default;
         for(int i=hits.Count-1;i>=0;i--){
-            if(hits[i].rect.Contains(point)){target=hits[i];break;}
+            var area=hits[i];
+            if(!area.rect.Contains(point))continue;
+            if(area.disc&&(point-area.rect.center).sqrMagnitude>area.rect.width*area.rect.width*.25f)continue;
+            target=area;break;
         }
         if(point!=lastPoint||down||up)hoverId=target.id;
         else if(hoverId!=target.id||Input.anyKeyDown)hoverId=null;
@@ -51,6 +60,7 @@ public sealed partial class Adventure {
         if(down)pressedId=target.id;
         bool activate=up&&pressedId!=null&&target.id==pressedId;
         if(up||!held)pressedId=null;
+        if(mode=="game"&&g.page==Page.Play)HudPointer(target.id,down,activate);
         if(!activate)return;
         if(target.index>=0)selection=target.index;
         if(target.id=="titleSound")ToggleSound();

@@ -100,7 +100,9 @@ public sealed partial class WorldView {
         if(b.WuBreak>0){
             float u=1-Clamp01(b.WuBreak/.5f),fade=1-u*u;
             if(u<.32f)Paint(wuShell,x,y,1+u,1+u,A(Color.white,1-u/.32f));
-            for(int i=0;i<14;i++){
+            // The high-effects pass anchors the shell fragments at the
+            // interception point while the vulnerable actor falls away.
+            if(!effects)for(int i=0;i<14;i++){
                 float a=(i+.5f)*PI/7,r=1.32f+u*(1.22f+.31f*(i%3));
                 float px=x+r*Cos(a),py=y+.77f*r*Sin(a)+u*(1.57f-2.03f*u);
                 if(py<b.y+.03f)continue;
@@ -147,29 +149,26 @@ public sealed partial class WorldView {
             float x=m.x,y=m.y+.355f;
             // Walk from the oldest sample to the actual centre. The wake follows
             // turns and vertical launches even when the player changes direction.
-            Color violet=C(0x9C59FF),pink=C(0xFF93EB);
             for(int i=b.WuTrailCount-1;i>=0;i--){
                 float ax=b.WuTrailX(i),ay=b.WuTrailY(i);
                 float bx=i==0?x:b.WuTrailX(i-1),by=i==0?y:b.WuTrailY(i-1);
                 float dx=bx-ax,dy=by-ay,len=Sqrt(dx*dx+dy*dy);
                 if(len<.001f)continue;
-                float power=1-i/8f,angle=Atan2(dy,dx)*Rad2Deg;
-                float cx=(ax+bx)*.5f,cy=(ay+by)*.5f;
-                Color tint=Color.Lerp(violet,pink,power);
-                Halo(cx,cy,1.52f*power,A(tint,.64f));
-                RectAt(cx,cy,len+.042f,.48f*power,A(violet,.23f+.51f*power),angle);
-                RectAt(cx,cy,len+.025f,.28f*power,A(tint,.44f+.56f*power),angle);
-                RectAt(cx,cy,len+.015f,.125f*power,A(WuFrost,.34f+.66f*power),angle);
-                float spread=(i%2==0?1:-1)*(.24f+.20f*Sin(22*t+i*1.7f));
-                float px=cx-dy/len*spread,py=cy+dx/len*spread;
-                RectAt(px,py,.092f*power+.035f,.092f*power+.035f,i%3==0?WuFrost:pink,45);
+                float power=1-(i+1)/10f;
+                Line(ax,ay,bx,by,.23f*power,C(0x278BCC,power*.71f));
+                Line(ax,ay,bx,by,.079f*power,A(Mint,power));
+                if(effects){
+                    float spread=.19f*Sin(i+1+50*t);
+                    float px=ax-dy/len*spread,py=ay+dx/len*spread;
+                    Line(px,py,px-.36f*dx/len,py-.36f*dy/len,.047f,C(0x62F4F3,power));
+                }
             }
-            Halo(x,y,1.9f,pink);
-            ArtAt("armed",x,m.y,m.h);
             float vx=b.WuTrailCount>0?x-b.WuTrailX(0):tx-x;
             float vy=b.WuTrailCount>0?y-b.WuTrailY(0):ty-y;
+            if(effects)Vfx(336,0,x,y,angle:Atan2(vy,vx)*Rad2Deg-180);
+            ArtAt("armed",x,m.y,m.h);
             float speed=Sqrt(vx*vx+vy*vy);
-            if(speed>.001f){
+            if(!effects&&speed>.001f){
                 vx/=speed;vy/=speed;
                 foreach(int s in signsLR){
                     float qx=x-.32f*vx,qy=y-.32f*vy;

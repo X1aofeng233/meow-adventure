@@ -83,6 +83,9 @@ namespace Paws
         }
         void OnDestroy()
         {
+            ReleaseGate();
+            ReleaseCombatInk();
+            ReleaseWarnings();
             if(white)Destroy(white);
             if(glow)Destroy(glow);
             if(halo)Destroy(halo);
@@ -123,10 +126,22 @@ namespace Paws
                 RectAt(x+dx*u,y+dy*u,len/n*(dashed?.62f:1),width,color,angle);
             }
         }
+        // Powered sheets share their base motion, reference box and exposures.
+        // Keep the new aura, but omit the old streaks baked into both sheets.
+        string CombatPose(string key){
+            if(!effects)return key;
+            switch(key){
+                case "dash":case "superDash":return "clean/dash";
+                case "j1":case "superJ1":return "clean/j1";
+                case "j2":case "superJ2":return "clean/j2";
+                case "j3":case "superJ3":return "clean/j3";
+                default:return key;
+            }
+        }
         // x is the centre of the ink rectangle. y is its lower edge.
         void ArtAt(string key,float x,float y,float h,float w=0,float clock=0,int face=1,Color? tint=null,bool actor=false)
         {
-            var s=Art.Get(key,clock);
+            var s=Art.Get(CombatPose(key),clock);
             if(!s)return;
             Rect b=actor?Art.Reference(s):Art.Bounds(s);
             float sy=h/b.height,sx=w>0?w/b.width:sy;
@@ -325,6 +340,8 @@ namespace Paws
         }
         void Gate(float x,float y,bool ready)
         {
+            if(DrawGate(x,y,ready))return;
+            // Retain the old marker if a resource is missing from a custom build.
             var col=ready?Mint:Fire;
             Halo(x,y+.75f,2.8f,A(col,.44f));
             ArtAt("fx/gate",x,y-.07f,1.91f,1.85f,ready?Min(.766f,g.Since("gate")):0,1,ready?Color.white:C(0xAFAEC0));
@@ -396,7 +413,8 @@ namespace Paws
                     }
                     break;
                 case "door":
-                    Gate(x,y,g.Ready);tagY=y+2;
+                    Gate(x,y,g.Ready);tagY=y+2.65f;
+                    if(g.Crossing)return;
                     col=g.Ready?Mint:Gold;
                     label=g.Ready?"G  首领门":!g.HasMap?"缺少碎片":"还差 "+g.RemainingTotal+" 只";
                     break;
@@ -494,6 +512,7 @@ namespace Paws
         }
         void Mark(Battle.Mark m)
         {
+            if(g.L<=3 ? WarnEarlyBoss(m) : WarnLateBoss(m))return;
             float x=m.x,y=m.y,w=m.w,h=m.h;
             bool ready=m.phase==3;
             Color col=ready?Mint:m.phase==1?Gold:m.phase==2?Fire:C(0xB5BCCD);
@@ -506,9 +525,18 @@ namespace Paws
                     string actor="E"+((g.L-1)*5+(g.L==1?2:1)).ToString("00");
                     bool firing=g.L==1&&m.phase==1;
                     ArtAt(actor+(firing?"attack":ready?"walk":""),x,y,h,0,firing?g.b.AimClock:t,p.x<x?-1:1,ready?Mint:Color.white,true);
+                    if(g.L==1){
+                        // An energy pickup can occupy the same column as this archer.
+                        bool supply=false;
+                        foreach(var item in g.b.marks)
+                            if(item.kind=="energy"&&Abs(item.x-x)<.5f&&Abs(item.y-y-h)<.6f){supply=true;break;}
+                        if(firing)FoeOverlay("foe/lock",x+(supply?Sign(x)*.58f:0),y+h+.39f,
+                            .57f,Clamp01(g.b.AimClock/.7f)*.448f);
+                        Discovery(x,y+h+.70f,g.b.GuardAlertAge(m.guardIndex));
+                    }
                     break;
                 case "energy":Pickup("gem",x,y,Gold,.35f);break;
-                case "shot":Halo(x,y,.87f,Fire);ArtAt("E02shot",x,y,h,w,t,g.b.ShotFacing);break;
+                case "shot":if(!MarketDart(g.b,m)){Halo(x,y,.87f,Fire);ArtAt("E02shot",x,y,h,w,t,g.b.ShotFacing);}break;
                 case "pipe":Pipe(x,y,w,h,ready,col);break;
                 case "bell":BellSwitch(x,y,!ready);h=1.08f;break;
                 case "chime":Chime(x,y,ready?0:Max(0,1-g.Since("pull")));break;
@@ -536,28 +564,26 @@ namespace Paws
             if(g.won){
                 if(g.L==2)ForestArt(b);
                 if(g.L==4)NeonRewards();
+                if(!g.ShowingRewards)return;
                 float rx=g.RewardX;
                 if(g.trialTime>0)ArtAt(g.L==4?"E17":"E01",rx+1.7f,0,.9f,0,t,-1,A(Ice,.5f),true);
                 if(!g.healed){
                     Pickup("mintBig",g.HealX,g.HealY,Mint,.74f);
                     Tag(g.HealX,g.HealY+1.24f,"回复",Mint);
                 }
-                if(!g.token){
+                if(g.L<5&&!g.token){
                     Pickup("token"+g.L,g.TokenX,g.TokenY,Gold,.84f);
                     Tag(g.TokenX,g.TokenY+1.32f,g.L==3?"夜枭羽毛":"信物",Gold);
-                }
-                if(g.NeedShard){
-                    Pickup("shard",g.ShardX,g.ShardY,Ice,.78f);
-                    Tag(g.ShardX,g.ShardY+1.33f,"九命碎片",Ice);
                 }
                 if(g.L==5){
                     StarCore(b,true);
                 }else if(g.wormhole){
-                    ArtAt("wormhole",g.ExitX,0,2.09f,0,t);
-                    Tag(g.ExitX,2.4f,"E  进入虫洞",Ice);
+                    Gate(g.ExitX,0,true);
+                    if(!g.Crossing)Tag(g.ExitX,2.65f,"E  进入虫洞",Ice);
                 }else{
                     bool open=g.token&&!g.NeedShard;
-                    Gate(rx,0,open);Tag(rx,2.08f,open?(g.L==4?"E  对话":"E  继续"):"出口",Cream);
+                    Gate(rx,0,open);
+                    if(!g.Crossing)Tag(rx,g.L==4?2.55f:2.65f,open?(g.L==4?"E  对话":"E  继续"):"出口",Cream);
                 }
                 return;
             }
@@ -565,19 +591,25 @@ namespace Paws
             BossActor(b);
             if(g.L==4)return;
             foreach(var m in b.marks)Mark(m);
+            if(g.L==5&&b.landed&&effects)NovaResidueFx(b);
             if(g.L==2&&b.visible&&b.second)WuArmor(b);
         }
         public void Labels(HudLayer layer)
         {
+            foreach(var icon in discoveries)layer.ReserveAlert(Cam.WorldToViewportPoint(icon.center));
             foreach(var a in signs)layer.Label(Cam.WorldToViewportPoint(new Vector3(a.x,a.y,0)),a.text,a.color);
         }
         public void Draw(Game game,bool snap,bool effects,bool title=false)
         {
             if(game==null)return;
+            gateFront=null;
+            if(game!=g||game.sceneTime<lastTime)gateOpenedAt=-1;
             snap|=game!=g||version!=game.version||game.sceneTime<lastTime;
             g=game;p=g.p;version=g.version;t=lastTime=g.sceneTime;
             this.effects=effects;accent=Themes[g.L];
-            used=0;signs.Clear();
+            SelectInkRoute();
+            used=0;signs.Clear();discoveries.Clear();
+            ResetWarnings();
             Follow(snap);
             // All arenas use the authored stage. Dynamic attacks and plate warnings render above it.
             bool neon=!title&&g.L==4&&g.b!=null;
@@ -594,9 +626,14 @@ namespace Paws
             if(!stage)foreach(var a in g.tiles)Platform(a);
             if(neon)for(int i=0;i<2;i++)NeonBoard(g.b,i);
             if(g.b==null)Exploration();else Arena();
-            Player();
+            PeaceBehindPlayer();
+            if(g.Crossing&&gateFront)DrawGateHero();else Player();
+            if(gateFront)Paint(gateFront,gateX,gateY,GateSize,GateSize,effects?Color.white:A(Color.white,.55f));
             if(neon&&!g.won)NeonForeground(g.b);
             Sparks();
+            DrawDrop();
+            DrawWarningTargets();
+            DrawDiscoveries();
             for(int i=used;i<previous;i++)pool[i].enabled=false;
             previous=used;
         }

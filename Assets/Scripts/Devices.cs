@@ -54,7 +54,7 @@ public sealed partial class Game {
                 break;
             case "door":
                 if(!Ready)Tell(!HasMap?(L==5?"缺少八片，请恢复上一入口":"先找齐地图碎片，再回到这里"):"还差 "+RemainingTotal+" 只正式敌人",3);
-                else {Sfx("传送门");Load(true);}break;
+                else {Sfx("传送门");TakeGate();}break;
             case "shop":store=stores[a.id];page=Page.Store;break;
             case "pipe":case "portal":
                 if(!Powered(d)){

@@ -70,8 +70,8 @@ public sealed partial class Adventure {
                 "Wait out the lasers and jump clear of pulse rings!","Drop Bucket 3 on the elite on the right island."),
             new Lesson("进了星舰，先打碎中央水晶。","从亮起的星门进舱，逐个击碎供能水晶！",
                 "On the starship, break the central crystal first.","Enter the lit gates to destroy the power crystals in each cabin!"),
-            new Lesson("拿到同频信物，就回中央按 [E] 唤醒九命核心。","相信自己的爪子，喵！",
-                "Take the token back to the center. Press [E] to wake the core.","Believe in your paws, meow!")
+            new Lesson("击败外星小猫后，等核心落下，靠近按 [E] 唤醒它。","相信自己的爪子，喵！",
+                "Once the core lands, stand beside it and press [E] to wake it.","Believe in your paws, meow!")
         }
     };
 
@@ -83,6 +83,14 @@ public sealed partial class Adventure {
             else g.page=Page.Play;
         }else return;
         Play("选中");
+    }
+
+    void GuideRow(string line,float y){
+        var glyph=PawprintType.Find("guide",line);
+        if(glyph){
+            float width=Mathf.Min(879,glyph.bounds.size.x);
+            PawprintType.Draw(layer,glyph,286+width*.5f,y+18,879,36);
+        }else Text(line,286,y,879,36,24,Paper);
     }
 
     void GuidePanel(){
@@ -99,8 +107,8 @@ public sealed partial class Adventure {
         Text(Tr("哈基米德","Hajimide"),292,460,202,53,23,Paper,-1,true);
         Text("0"+g.L+"    "+Tr(g.map.name,HudAreas[g.L]),540,503,520,34,18,Gold,0,true);
         Text((g.guideLine+1)+" / "+pages.Length,1052,503,116,34,18,Aqua,1,true);
-        Text(Tr(line.cn,line.en),286,539,879,36,24,Paper);
-        Text(Tr(line.cn2,line.en2),286,575,879,36,24,Paper);
+        GuideRow(Tr(line.cn,line.en),539);
+        GuideRow(Tr(line.cn2,line.en2),575);
         Rule(286,615,880);
         GuideButton("guideMap","M",Tr("地图","Map"),286,124,KeyCode.M);
         GuideButton("guideExit","Esc",Tr("退出","Exit"),426,145,KeyCode.Escape);

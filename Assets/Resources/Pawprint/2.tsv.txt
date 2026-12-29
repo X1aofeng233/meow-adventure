@@ -1,0 +1,394 @@
+guide	2	2	302	30	Hey, Hajimi! I'm Hajimide!
+guide	306	2	461	30	Press it again in midair to double jump!
+guide	2	34	501	30	Ring a bell to lure enemies under a bucket.
+guide	2	66	532	30	Press [E] at the handle to drop it. Stand clear!
+guide	2	98	522	30	Move with [A] and [D]. Press [Space] to jump.
+guide	2	130	550	30	Hold [J] to slash. [K] pushes and [Shift] dodges.
+guide	554	130	383	30	Try pushing enemies off ledges!
+guide	2	162	458	30	Spend Fish Coins on supplies and gear!
+guide	462	162	559	30	Press [M] to check the map. The little cat is you!
+guide	2	194	573	30	Press [M] again to close it. Need a hint? Press [T].
+guide	2	226	594	30	Head right over the wall to find the rooftop shard.
+guide	2	258	602	30	Meet each enemy quota to challenge the Guardian!
+guide	606	258	267	30	Welcome back, Hajimi!
+guide	2	290	460	30	Use [1] to [4] for skills you've unlocked.
+guide	2	322	589	30	Try Dash with [1]. You can dash once in midair too!
+guide	2	354	548	30	Skills cost energy and need time to cool down.
+guide	552	354	380	30	Slash enemies to regain energy!
+guide	2	386	480	30	Skills cost no energy while transformed.
+guide	2	418	778	30	Release [A] and [D], then hold [W] to climb vines. Watch for spikes!
+guide	2	450	472	30	Then head right to the top of the tower.
+guide	476	450	497	30	to stun enemies in front of you with Slam.
+guide	2	482	635	30	Press [E] to ring a bell and lure enemies onto a switch.
+guide	2	514	560	30	When it lights up, press [E] at the pipe to travel.
+guide	2	546	521	30	Steam burns paws and presses squash tails.
+guide	525	546	448	30	Lure enemies into them and get clear!
+guide	2	578	507	30	Ring Bell 1 for Pipe A, then Bell 4 for Pipe B.
+guide	2	610	546	30	Go through Pipe B and head left for the shard!
+guide	2	642	599	30	Hajimi, you can fly now! Press [3] in midair to glide.
+guide	603	642	388	30	Press it again to fold your wings.
+guide	2	674	564	30	Watch the electric platforms and moving gears.
+guide	2	706	664	30	Press [S] to drop through the right end of the skybridge.
+guide	2	738	649	30	Grab the shard below the Twin Towers and take Pipe C.
+guide	2	770	741	30	Want the last shard? Keep all eight and choose “Find the core”.
+guide	2	802	728	30	Press [E] at the wormhole on the right for the Lost Cat Planet!
+guide	2	834	462	30	Last stop, Hajimi! If you're surrounded,
+guide	466	834	531	30	press [4] to use Hiss and push enemies away.
+guide	2	866	662	30	Press [E] to travel between matching numbered portals.
+guide	2	898	433	30	At the first wall, climb up to Portal 3.
+guide	437	898	579	30	Wait out the lasers and jump clear of pulse rings!
+guide	2	930	535	30	Drop Bucket 3 on the elite on the right island.
+guide	2	962	552	30	On the starship, break the central crystal first.
+guide	2	994	735	30	Enter the lit gates to destroy the power crystals in each cabin!
+guide	2	1026	336	30	Believe in your paws, meow!
+guide	340	1026	394	29	再到拉环旁按 [E] 放桶，自己站远点！
+guide	2	1058	410	29	按 [A]、[D] 左右移动，按 [空格] 跳跃。
+guide	414	1058	321	29	走近按 [E] 交谈、逛店或开门。
+guide	2	1089	376	29	按 [M] 打开地图，小猫标记就是你。
+guide	380	1089	445	29	再按 [M] 收起地图，迷路了按 [T] 看提示。
+guide	2	1120	416	29	按数字键 [1] 到 [4] 使用已解锁的技能。
+guide	420	1120	418	29	先试试 [1] 探爪冲刺，空中也能冲一次！
+guide	2	1151	321	29	能量满了按 [F] 变身超级猫咪！
+guide	325	1151	524	29	Press [F] at full energy to become Super Cat!
+guide	2	1182	461	29	站在箱子左边按 [K]，把箱子推下去砸敌人。
+guide	465	1182	473	29	抓藤时松开左右键，按住 [W] 爬。小心尖刺！
+guide	2	1213	316	29	欢迎来到工坊！站稳了按 [2]，
+guide	320	1213	321	29	按 [E] 拉铃，引敌人踩稳踏钮。
+guide	2	1244	418	29	等踏钮亮了，就能在管口按 [E] 穿过去。
+guide	422	1244	346	29	空中按 [3] 滑翔，再按一次收翅。
+guide	2	1275	298	29	到双塔连廊右端按 [S] 下穿。
+guide	302	1275	435	29	再到右边的虫洞按 [E]，咱们去失落喵星！
+guide	2	1306	412	29	被围住就按 [4]，用圆头哈气震开敌人。
+guide	416	1306	466	29	按 [E] 穿过传送门，相同编号的门彼此相通。
+guide	2	1337	490	29	拿到同频信物，就回中央按 [E] 唤醒九命核心。
+guide	494	1337	252	28	哈基米，我是哈基米德！
+guide	2	1368	325	28	想找回九命碎片，就跟我来吧！
+guide	329	1368	325	28	在空中再按一次，就能二段跳！
+guide	656	1368	325	28	拉响铃铛，把敌人引到吊桶下。
+guide	2	1398	358	28	[J] 连抓，[K] 推敌，[Shift] 闪避。
+guide	362	1398	350	28	别忘了用鱼干币购买补给和装备！
+guide	2	1428	520	28	Press [E] nearby to talk, shop or open doors.
+guide	524	1428	349	28	先往右翻过白墙，去屋顶找碎片。
+guide	2	1458	398	28	打够各类敌人，就能进门挑战守护者！
+guide	402	1458	203	28	又见面啦，哈基米！
+guide	607	1458	350	28	守护者的信物能让你学会新技能。
+guide	2	1488	350	28	技能会消耗能量，用完要等冷却。
+guide	354	1488	324	28	变身期间，使用技能不耗能量。
+guide	2	1518	610	28	Push crates from the left with [K] to crush enemies.
+guide	614	1518	252	28	数到第二根藤，往左看！
+guide	2	1548	325	28	拿到碎片，再往右边的塔顶走。
+guide	329	1548	326	28	使出撼地掌，震晕前面的敌人。
+guide	2	1578	574	28	Welcome to the cannery! Press [2] on the ground
+guide	578	1578	252	28	蒸汽烫爪，压板夹尾巴。
+guide	2	1608	301	28	把敌人引过去，自己先躲开！
+guide	305	1608	379	28	先拉一号铃接通 A 管，再找四号铃。
+guide	686	1608	330	28	穿过 B 管，往左就能找到碎片！
+guide	2	1638	227	28	哈基米，你也能飞啦！
+guide	231	1638	616	28	Cross when the sparks stop and the gears roll away!
+guide	2	1668	353	28	拿到塔底的碎片后，从 C 管离开。
+guide	357	1668	517	28	还想找最后一枚碎片？选「带着八片去找核心」。
+guide	2	1698	228	28	最后一站了，哈基米！
+guide	232	1698	374	28	遇到第一堵高墙，就往上找三号门。
+guide	2	1728	422	28	等激光熄了再跑，脉冲圈一亮就跳出去！
+guide	426	1728	301	28	进了星舰，先打碎中央水晶。
+guide	2	1758	422	28	从亮起的星门进舱，逐个击碎供能水晶！
+guide	426	1758	228	28	相信自己的爪子，喵！
+guide	656	1758	229	27	试试把敌人推下平台！
+guide	2	1788	397	27	能量不够？用爪子攻击敌人就能恢复！
+guide	401	1788	374	27	留神脚下的电板和来回滚动的齿轮。
+guide	2	1817	325	27	等电光熄了、齿轮滑开再过去！
+guide	329	1817	375	27	别忘了用三号吊桶砸右岛的精英猫。
+guide	2	1846	722	26	Take the token back to the center. Press [E] to wake the core.
+guide	2	1874	475	25	Follow me to find the Nine Lives Shards!
+guide	479	1874	412	25	Guardian tokens unlock new skills.
+guide	2	1901	498	25	Look left at the second vine for the shard!
+prompt	502	1901	71	22	Ring bell
+prompt	575	1901	70	22	Use pipe
+prompt	647	1901	114	21	Hajimide · Tutorial
+prompt	763	1901	43	21	Shop
+prompt	808	1901	99	21	Drop bucket
+prompt	909	1901	113	21	Power the pad
+toast	2	1928	296	21	Bucket falling! Leave the marked area
+toast	300	1928	243	21	Trap KO    +3 coins    +24 energy
+toast	545	1928	112	21	−1 HP  ·  Spikes
+toast	659	1928	197	21	Super Cat · Skills are free
+battle	2	1951	290	21	Move clear  ·  Another pounce coming
+battle	294	1951	226	21	普通攻击无效，按 K 推哑弹破盾
+battle	522	1951	353	21	Blocked! Press K by a dud to break the shield.
+battle	2	1974	220	21	Laser grid  ·  Find a gap  0.6 s
+guide	224	1974	138	21	Not enough coins
+guide	364	1974	190	21	首领门已开启，抵达后按 G
+guide	556	1974	206	21	等敌人聚到桶下，再拉环放桶
+guide	2	1997	321	21	Drop the bucket when enemies group up.
+guide	325	1997	226	21	在空中滑翔 3 秒，再按一次收起
+guide	553	1997	325	21	Glide for 3s in the air. Press again to stop.
+guide	2	2020	232	21	At full charge, press F for 15s.
+toast	236	2020	257	21	This bucket has already dropped
+toast	495	2020	301	21	Bell rung · Targets wait 5s after arrival
+prompt	798	2020	113	20	哈基米德 · 教学
+prompt	913	2020	68	20	补给商店
+prompt	2	2043	67	20	比较装备
+prompt	71	2043	108	20	Compare gear
+prompt	181	2043	50	20	首领门
+prompt	233	2043	80	20	Boss gate
+prompt	315	2043	73	20	传送  TP3
+prompt	390	2043	35	20	拉铃
+label	427	2043	78	20	放桶 1  0/1
+label	507	2043	84	20	Drop 1  0/1
+prompt	593	2043	67	20	拨杆放桶
+prompt	662	2043	67	20	拉环放桶
+prompt	731	2043	84	20	先点亮踏钮
+prompt	817	2043	66	20	先取碎片
+prompt	885	2043	34	20	穿管
+label	921	2043	48	20	拉铃 4
+label	2	2065	75	20	吊桶1  1/1
+label	79	2065	79	20	B 管 · 断电
+label	160	2065	79	20	Pipe B · Off
+label	241	2065	64	20	缺少碎片
+label	307	2065	100	20	Shard missing
+toast	409	2065	92	20	地图碎片  +1
+toast	503	2065	107	20	Map shard  +1
+toast	612	2065	128	20	落桶！离开标记区
+toast	742	2065	222	20	地形击败    +3 鱼干    +24 能量
+toast	2	2087	92	20	−1  伸缩尖刺
+toast	96	2087	80	20	技能冷却中
+toast	178	2087	144	20	超级猫咪 · 技能免费
+battle	324	2087	152	20	离开落点  ·  还有一扑
+battle	478	2087	191	20	假动作！等实心准星再开阀
+battle	671	2087	153	20	方向锁定  ·  离开扇形
+battle	826	2087	148	20	破盾  ·  J 连抓  1.2 s
+battle	2	2109	199	20	格栅激光  ·  移入空格  0.6 s
+prompt	203	2109	67	20	定向选购
+key	272	2109	29	20	Tab
+prompt	303	2109	50	20	刷新 4
+prompt	355	2109	34	20	购买
+prompt	391	2109	33	20	Buy
+guide	426	2109	66	20	余额不足
+guide	494	2109	145	20	头饰  ·  霓虹  ·  稀有
+guide	641	2109	170	20	闪避冷却 −12%   × 1.25
+guide	2	2131	225	20	Dodge cooldown −12%   × 1.25
+guide	229	2131	142	20	地图碎片  →   8.4 U
+guide	373	2131	132	20	还需击败 3 只敌人
+guide	507	2131	239	20	Gate open · Press G at the gate
+guide	748	2131	159	20	满能量按 F 变身 15 秒
+prompt	909	2131	50	20	下一句
+prompt	961	2131	34	20	交谈
+label	2	2153	63	20	九命碎片
+label	67	2153	84	20	先通过 B 管
+label	153	2153	108	20	Use pipe B first
+label	263	2153	52	20	K  推箱
+label	317	2153	49	20	毛线球
+label	368	2153	33	20	精英
+label	403	2153	64	20	哈基米德
+label	469	2153	64	20	Hajimide
+label	535	2153	48	20	首领门
+label	585	2153	77	20	Boss gate
+label	664	2153	64	20	药篓花猫
+label	730	2153	80	20	铃兰药师猫
+label	812	2153	80	20	青瓶医护猫
+label	894	2153	49	20	调剂师
+label	2	2175	80	20	月露药师猫
+label	84	2175	89	20	Apothecary
+label	175	2175	80	20	金线裁缝猫
+label	257	2175	80	20	苔卷皮匠猫
+label	339	2175	80	20	铜镜机修猫
+label	421	2175	79	20	晶羽装具猫
+label	502	2175	82	20	↗ 绕过精英
+label	586	2175	105	20	↗ Bypass elite
+label	693	2175	114	20	起跳后按 3 滑翔
+label	809	2175	147	20	Jump, then 3 to glide
+label	958	2175	33	20	下穿
+label	2	2197	40	20	Drop
+label	44	2197	32	20	水晶
+label	78	2197	55	20	Crystal
+prompt	135	2197	73	20	传送  TP1
+label	210	2197	44	20	拉铃 1
+label	256	2197	43	20	已放 1
+label	301	2197	44	20	放桶 1
+label	347	2197	52	20	Drop 1
+label	401	2197	42	20	踏钮1
+label	445	2197	77	20	吊桶1  0/1
+label	524	2197	76	20	放桶 1  1/1
+label	602	2197	82	20	Drop 1  1/1
+label	686	2197	76	20	吊桶1  2/1
+label	764	2197	77	20	放桶 1  2/1
+label	843	2197	83	20	Drop 1  2/1
+label	928	2197	76	20	吊桶1  3/1
+label	2	2219	77	20	放桶 1  3/1
+label	81	2219	83	20	Drop 1  3/1
+prompt	166	2219	73	20	传送  TP2
+label	241	2219	46	20	拉铃 2
+label	289	2219	45	20	已放 2
+label	336	2219	46	20	放桶 2
+label	384	2219	54	20	Drop 2
+label	440	2219	42	20	踏钮2
+label	484	2219	79	20	吊桶2  0/1
+label	565	2219	80	20	放桶 2  0/1
+label	647	2219	86	20	Drop 2  0/1
+label	735	2219	77	20	吊桶2  1/1
+label	814	2219	78	20	放桶 2  1/1
+label	894	2219	84	20	Drop 2  1/1
+label	2	2241	78	20	吊桶2  2/1
+label	82	2241	79	20	放桶 2  2/1
+label	163	2241	85	20	Drop 2  2/1
+label	250	2241	78	20	吊桶2  3/1
+label	330	2241	79	20	放桶 2  3/1
+label	411	2241	85	20	Drop 2  3/1
+label	498	2241	46	20	拉铃 3
+label	546	2241	45	20	已放 3
+label	593	2241	46	20	放桶 3
+label	641	2241	54	20	Drop 3
+label	697	2241	43	20	踏钮3
+label	742	2241	79	20	吊桶3  0/1
+label	823	2241	80	20	放桶 3  0/1
+label	905	2241	86	20	Drop 3  0/1
+label	2	2263	77	20	吊桶3  1/1
+label	81	2263	78	20	放桶 3  1/1
+label	161	2263	84	20	Drop 3  1/1
+label	247	2263	78	20	吊桶3  2/1
+label	327	2263	79	20	放桶 3  2/1
+label	408	2263	85	20	Drop 3  2/1
+label	495	2263	78	20	吊桶3  3/1
+label	575	2263	79	20	放桶 3  3/1
+label	656	2263	85	20	Drop 3  3/1
+prompt	743	2263	73	20	传送  TP4
+label	818	2263	47	20	已放 4
+label	867	2263	48	20	放桶 4
+label	917	2263	56	20	Drop 4
+label	975	2263	44	20	踏钮4
+label	2	2285	81	20	吊桶4  0/1
+label	85	2285	82	20	放桶 4  0/1
+label	169	2285	88	20	Drop 4  0/1
+label	259	2285	79	20	吊桶4  1/1
+label	340	2285	80	20	放桶 4  1/1
+label	422	2285	86	20	Drop 4  1/1
+label	510	2285	80	20	吊桶4  2/1
+label	592	2285	81	20	放桶 4  2/1
+label	675	2285	87	20	Drop 4  2/1
+label	764	2285	80	20	吊桶4  3/1
+label	846	2285	81	20	放桶 4  3/1
+label	929	2285	87	20	Drop 4  3/1
+prompt	2	2307	73	20	传送  TP5
+label	77	2307	46	20	拉铃 5
+label	125	2307	45	20	已放 5
+label	172	2307	46	20	放桶 5
+label	220	2307	54	20	Drop 5
+label	276	2307	42	20	踏钮5
+label	320	2307	79	20	吊桶5  0/1
+label	401	2307	80	20	放桶 5  0/1
+label	483	2307	86	20	Drop 5  0/1
+label	571	2307	77	20	吊桶5  1/1
+label	650	2307	78	20	放桶 5  1/1
+label	730	2307	84	20	Drop 5  1/1
+label	816	2307	78	20	吊桶5  2/1
+label	896	2307	79	20	放桶 5  2/1
+label	2	2329	85	20	Drop 5  2/1
+label	89	2329	78	20	吊桶5  3/1
+label	169	2329	79	20	放桶 5  3/1
+label	250	2329	85	20	Drop 5  3/1
+prompt	337	2329	73	20	传送  TP6
+prompt	412	2329	73	20	传送  TP7
+prompt	487	2329	73	20	传送  TP8
+prompt	562	2329	73	20	传送  TP9
+toast	637	2329	159	20	附近没有可引来的敌人
+toast	798	2329	97	20	这只桶已落下
+toast	897	2329	71	20	同桶双杀！
+toast	2	2351	210	20	铃响了 · 目标抵达后停留 5 秒
+toast	214	2351	71	20	离开落区！
+toast	287	2351	164	20	Leave the drop zone!
+toast	453	2351	49	20	冷却中
+key	504	2351	14	19	B
+key	520	2351	16	19	G
+label	538	2351	90	19	Bucket 1  1/1
+label	630	2351	57	19	W  抓藤
+label	689	2351	82	19	↗ 回到主路
+prompt	773	2351	77	19	Pick a set
+key	852	2351	14	19	R
+label	868	2351	48	19	已接通
+label	918	2351	18	19	盾
+label	938	2351	33	19	返回
+label	2	2373	92	19	Bucket 1  0/1
+label	96	2373	91	19	Bucket 1  2/1
+label	189	2373	91	19	Bucket 1  3/1
+label	282	2373	94	19	Bucket 2  0/1
+label	378	2373	92	19	Bucket 2  1/1
+label	472	2373	93	19	Bucket 2  2/1
+label	567	2373	93	19	Bucket 2  3/1
+label	662	2373	94	19	Bucket 3  0/1
+label	758	2373	92	19	Bucket 3  1/1
+label	852	2373	93	19	Bucket 3  2/1
+label	2	2394	93	19	Bucket 3  3/1
+label	97	2394	96	19	Bucket 4  0/1
+label	195	2394	94	19	Bucket 4  1/1
+label	291	2394	95	19	Bucket 4  2/1
+label	388	2394	95	19	Bucket 4  3/1
+label	485	2394	94	19	Bucket 5  0/1
+label	581	2394	92	19	Bucket 5  1/1
+label	675	2394	93	19	Bucket 5  2/1
+label	770	2394	93	19	Bucket 5  3/1
+key	865	2394	13	18	E
+prompt	880	2394	88	18	Portal  TP3
+prompt	2	2415	108	18	Shard needed
+label	112	2415	47	18	Bell 4
+label	161	2415	67	18	W  Climb
+label	230	2415	103	18	↗ Main route
+toast	335	2415	105	18	On cooldown
+battle	442	2415	227	18	Feint! Wait for a solid reticle.
+battle	671	2415	192	18	Locked  ·  Leave the cone
+battle	2	2435	222	18	Shield down  ·  J to claw  1.2 s
+prompt	226	2435	81	18	Restock 4
+guide	309	2435	220	18	Head  ·  Neon Prowler  ·  Rare
+guide	531	2435	116	18	Shard  →   8.4 U
+guide	649	2435	181	18	Defeat 3 more enemies
+prompt	832	2435	38	18	Talk
+label	872	2435	68	18	Powered
+label	942	2435	47	18	Shard
+label	2	2455	88	18	K  Push box
+label	92	2455	70	18	Yarn ball
+label	164	2455	37	18	Elite
+label	203	2455	49	18	Guard
+label	254	2455	72	18	Outfitter
+prompt	328	2455	85	18	Portal  TP1
+label	415	2455	43	18	Bell 1
+label	460	2455	52	18	Used 1
+label	514	2455	40	18	Pad 1
+prompt	556	2455	88	18	Portal  TP2
+label	646	2455	45	18	Bell 2
+label	693	2455	54	18	Used 2
+label	749	2455	42	18	Pad 2
+label	793	2455	45	18	Bell 3
+label	840	2455	54	18	Used 3
+label	896	2455	43	18	Pad 3
+prompt	2	2475	89	18	Portal  TP4
+label	93	2475	56	18	Used 4
+label	151	2475	44	18	Pad 4
+prompt	197	2475	88	18	Portal  TP5
+label	287	2475	45	18	Bell 5
+label	334	2475	54	18	Used 5
+label	390	2475	43	18	Pad 5
+prompt	435	2475	88	18	Portal  TP6
+prompt	525	2475	87	18	Portal  TP7
+prompt	614	2475	88	18	Portal  TP8
+prompt	704	2475	88	18	Portal  TP9
+toast	794	2475	215	18	No enemies within earshot.
+toast	2	2495	145	18	Double bucket KO!
+prompt	149	2495	40	17	Next
+label	191	2495	54	17	Return
+label	247	2495	28	17	TP1
+label	277	2495	19	17	01
+label	298	2495	30	17	TP2
+label	330	2495	22	17	02
+label	354	2495	31	17	TP3
+label	387	2495	22	17	03
+label	411	2495	32	17	TP4
+label	445	2495	23	17	04
+label	470	2495	31	17	TP5
+label	503	2495	22	17	05
+label	527	2495	31	17	TP6
+label	560	2495	22	17	06
+label	584	2495	30	17	TP7
+label	616	2495	21	17	07
+label	639	2495	32	17	TP8
+label	673	2495	22	17	08
+label	697	2495	31	17	TP9
+label	730	2495	22	17	09

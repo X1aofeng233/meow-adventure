@@ -174,13 +174,14 @@ namespace Paws
                 scale.x *= body.sprite.bounds.size.x / 1.60f;
                 scale.y *= body.sprite.bounds.size.y / 1.20f;
             }
-            else if (o.frame.body != null) body.sprite = o.frame.body.Image;
+            bool cleaned=CombatPose(clip)!=clip;
+            if (!custom && !cleaned && o.frame.body != null) body.sprite = o.frame.body.Image;
             float mirror = body.flipX ? -1 : 1;
             // Tail, neck, head, then original foreground (wing, slash, portal etc.).
             // Rotation, squash and fading of each accessory are already in the cels.
             for (int i = 2; i >= -1; i--)
             {
-                var cell = i < 0 ? (custom ? null : o.frame.front) : o.Part(i);
+                var cell = i < 0 ? (custom||cleaned ? null : o.frame.front) : o.Part(i);
                 if (cell == null) continue;
                 var pos = tr.position + tr.rotation * new Vector3(cell.offset.x * scale.x * mirror, cell.offset.y * scale.y, 0);
                 Paint(cell.Image, pos.x, pos.y, scale.x, scale.y, body.color, body.flipX, tr.eulerAngles.z);

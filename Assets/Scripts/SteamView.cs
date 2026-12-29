@@ -4,31 +4,43 @@ namespace Paws {
 public sealed partial class WorldView {
     void FeatherRing(Battle b){
         if(b.FanCount==0)return;
-        var flightFeather=Art.Get("meowlQuill",(b.SteamFrame-Battle.FanLaunch)*.02f);
+        var flightFeather=effects?null:Art.Get("meowlQuill",(b.SteamFrame-Battle.FanLaunch)*.02f);
         var lilac=C(0xD19AFF);var pale=C(0xF8E8FF);
         bool tell=b.FanWarning;
         float u=Clamp01((b.SteamFrame-Battle.FanTell)/(float)(Battle.FanLaunch-Battle.FanTell));
         float r=b.FanRadius;
         float scale=Clamp(.2f+.37f*r,.42f,1);
         float fx=b.FanX,fy=b.FanY;
-        if(tell||r<3.6f)Halo(fx,fy,tell?3.4f+u:4.6f,A(lilac,tell?.35f+.55f*u:Clamp01(1.5f-r*.4f)));
+        if(effects){
+            if(tell)Vfx(b.second?341:340,(b.SteamFrame-Battle.FanTell)*.02f,b.x,b.y+.84f);
+            else Vfx(342,(b.SteamFrame-Battle.FanLaunch)*.02f,fx,fy);
+        }
         for(int i=0;i<b.FanCount;i++){
             var q=b.FanRay(i);
             float a=Atan2(q.dy,q.dx)*Rad2Deg;
             if(i==b.FanContact)continue;
+            if(tell){
+                // The phase-two ring has 30 rays and a different opening.
+                // FanRay supplies both the actual angle and the room cutoff.
+                WarnRay(fx,fy,fx+q.dx*q.edge,fy+q.dy*q.edge,u,b.SteamFrame>=Battle.FanLaunch-8,-1,"feather");
+                continue;
+            }
             // Mark the crossings at the height of the cat's centre. The sockets
             // stay teal so their interaction state is never mistaken for danger.
-            if(q.dy<-.01f){
+            if(b.FanContact<0&&q.dy<-.01f){
                 float distance=(fy-Motor.Height*.5f)/-q.dy;
                 float at=fx+q.dx*distance;
                 if(at>.05f&&at<25.95f&&r<distance){
                     Strip("meowlMark",at,.175f,.77f,.45f,t);
                 }
             }
-            if(tell){
-                float d=2.02f-.61f*u;
-                RectAt(fx+d*q.dx,fy+d*q.dy,.34f-u*.17f,.05f,A(lilac,.4f+.58f*u),a);
-                if((i&1)==0)RectAt(fx+(d+.3f)*q.dx,fy+(d+.3f)*q.dy,.085f,.085f,pale,45);
+            if(effects){
+                // An intercepted feather vanishes independently of its neighbours.
+                // The same radius and ray endpoint are used by CheckFan.
+                if(r<=q.edge)
+                    Vfx(343,(b.SteamFrame-Battle.FanLaunch)*.02f,fx+r*q.dx,fy+r*q.dy,angle:a);
+                else
+                    Vfx(344,Floor((r-q.edge)/b.InkFanStep)*.02f,fx+q.edge*q.dx,fy+q.edge*q.dy,angle:a);
                 continue;
             }
             if(r>q.edge){
@@ -57,18 +69,10 @@ public sealed partial class WorldView {
         if(b.Feather){
             float x=b.FeatherX;
             bool hot=b.FeatherLive;
-            RectAt(x,5,1.6f,10,A(Fire,hot?.47f:.16f));
-            for(int s=-1;s<=1;s+=2)Line(x+s*.8f,0,x+s*.8f,10,.052f,Fire,!hot);
-            RectAt(x,.055f,1.6f,.11f,Fire);
             float v=Clamp01((b.SteamFrame-20)/45f);
-            RectAt(x,9.15f,1.6f*v,.09f,Gold);
-            for(int i=0;i<5;i++){
-                float y=Repeat(i*.213f+t*(hot?2.2f:.35f),1)*9;
-                float m=x+.28f*Sin(i*11);
-                Line(m-.17f,9-y,m,8.8f-y,.073f,hot?Cream:Fire);
-                Line(m+.17f,9-y,m,8.8f-y,.073f,hot?Cream:Fire);
-            }
-            if(hot){
+            if(b.WarnFeatherOpen)WarnBox("drop",x,0,1.6f,11.25f,v,b.SteamFrame>=55,hot);
+            if(effects&&!hot)Vfx(345,b.FeatherClock,x,5.625f);
+            if(hot&&!effects){
                 float clock=(b.SteamFrame-65)*.02f;
                 for(int i=0;i<3;i++){
                     float fall=Repeat(.04f+clock*3.33f+i/3f,1);
@@ -76,21 +80,24 @@ public sealed partial class WorldView {
                 }
             }
         }
+        if(effects&&b.step=="SteamPrep"&&b.SteamFrame>=65&&b.SteamFrame<89&&(b.second||b.SteamRound>1))
+            Vfx(346,(b.SteamFrame-65)*.02f,b.FeatherX,5.625f);
         FeatherRing(b);
         if(b.Tracking||b.Locked){
-            float x=b.TargetX,y=1.37f;
+            float x=b.TargetX,y=1.67f;
             bool ready=b.SweetSpot&&b.Available(b.NearestVent(x));
             var color=b.Feint?Gold:b.Tracking?Ice:ready?Mint:Fire;
-            if(b.Locked){
-                RectAt(x,.61f,2.4f,1.2f,A(Fire,b.SteamFrame>=50?.5f:.155f));
-                RectAt(x,.05f,2.4f,.1f,Fire);
-                for(int i=-1;i<=1;i+=2)RectAt(x+1.19f*i,.62f,.05f,1.2f,Fire);
-                if(b.SteamFrame>=50)Halo(x,.25f,3.2f,A(Fire,.85f));
+            // SteamFeint leaves a false reticle only. A successful jet exits
+            // SteamLock at frame 40, ten ticks before the landing can hurt.
+            if(!b.Feint&&b.WarnDiveOpen){
+                float q=Clamp01(((b.Locked?b.WarnAimLength:0)+b.SteamFrame)/(float)(b.WarnAimLength+50));
+                WarnBox("area",x,0,2.4f,1.2f,q,b.Locked,b.Locked&&b.SteamFrame>=50,b.Facing);
             }
             if(!b.Diving){
                 if(b.Locked)Halo(x,y,2,A(color,.68f));
                 float frame=b.Locked?(ready?.49f:1.01f):(b.Feint?.25f:.01f)+.12f*((b.SteamFrame/6)%2);
-                Strip("meowlAim",x,y,1.34f,1.34f,frame);
+                if(effects&&b.Feint)Vfx(357,b.SteamFrame*.02f,x,y);
+                else Strip("meowlAim",x,y,1.34f,1.34f,frame);
                 if(b.Locked){
                     if(ready){
                         float v=Clamp01(1-b.SteamFrame/26f);
@@ -99,7 +106,7 @@ public sealed partial class WorldView {
                 }
             }
         }
-        if(b.step=="SteamFall"){
+        if(!effects&&b.step=="SteamFall"){
             float frac=b.SteamFrame/20f;
             for(int i=0;i<9;i++){
                 float a=2*PI*i/9;
@@ -126,11 +133,12 @@ public sealed partial class WorldView {
         string suffix=active?b.Jet?"喷气":"蓄压":hot?"过热":ok?"按 E":here?"就位":"";
         if(b.window>0&&Abs(x-b.x)<.5f){Tag(x,-.70f,"J   "+b.window.ToString("0.0")+" s",Gold);return;}
         Tag(x,-.77f,((char)('A'+i)).ToString()+(suffix.Length>0?"   "+suffix:""),light);
+        if(active&&b.WarnJetOpen)
+            WarnBox("steam",x,0,1.40002f,2,Clamp01(b.Age/(float)Battle.Pressure),b.Age>=10,b.Jet);
         if(active&&b.Jet){
-            Halo(x,.94f,3,A(Ice,.55f));
-            RectAt(x,1,1.4f,2,A(Ice,.24f));
-            Strip("meowlJet",x,1.055f,1.53f,2.13f,(b.Age-Battle.Pressure)*.02f);
+            if(!effects)Strip("meowlJet",x,1.055f,1.53f,2.13f,(b.Age-Battle.Pressure)*.02f);
         }else if(active){
+            if(effects)Vfx(353,b.Age*.02f,x,0);
             RectAt(x,.19f,1.4f,.1f,Ink);
             RectAt(x,.19f,1.4f*b.Age/15,.09f,Gold);
         }else if(hot){

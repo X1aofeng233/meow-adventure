@@ -26,6 +26,8 @@ public sealed partial class Adventure {
     void InitReplay(){
         var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,"-pawsReplay");
         if(i<0||i+1>=args.Length)return;
+        if(Array.IndexOf(args,"-replayZh")>=0)english=false;
+        if(Array.IndexOf(args,"-replayEn")>=0)english=true;
         var input=args[i+1];branch=input.Contains("gift")?"gift":"share";
         var baseFolder=Path.GetDirectoryName(input);
         if(Path.GetFileName(baseFolder)=="Traces")baseFolder=Path.GetDirectoryName(baseFolder);
@@ -70,9 +72,22 @@ public sealed partial class Adventure {
             else if(cmd=="CONTINUE"){MenuKey(KeyCode.E);}
             else {
                 int k=int.Parse(cmd);
+                int oldMask=g.r.mask;
+                bool wasReward=g.b!=null && g.L<=4 && g.won;
                 g.Tick(new Keys{dx=(k&3)-1,dy=((k>>2)&3)-1,skill=(k>>4)&7,jump=(k&128)!=0,drop=(k&256)!=0,up=(k&512)!=0,
                     claw=(k&1024)!=0,push=(k&2048)!=0,roll=(k&4096)!=0,super=(k&8192)!=0,use=(k&16384)!=0,shop=(k&32768)!=0,gate=(k&65536)!=0});
+                if(g.L==5&&g.won&&g.token)throw new InvalidOperationException("Unexpected fifth token");
+                if(g.b!=null && g.L<=4 && g.won){
+                    bool pickup=g.Since("guardianPickup")==0;
+                    int bit=1<<(2*g.L-1);
+                    if(pickup){
+                        if(!wasReward || (oldMask&bit)!=0 || g.r.mask!=(oldMask|bit) || g.DropAge<Game.ReadyAt ||
+                            !g.Near(g.ShardX,g.ShardY,.78f))throw new InvalidOperationException("Invalid guardian pickup");
+                        Debug.Log($"GUARDIAN L{g.L} mask={oldMask}->{g.r.mask} held={g.r.Count} tokenFirst={g.token} age={g.DropAge:F2}");
+                    }else if(oldMask!=g.r.mask)throw new InvalidOperationException("Unrelated guardian credit");
+                }
             }
+            if(ComicActive)return; // Comic playback owns input until this shot finishes.
             if(fast&&g.page!=Page.Lost)continue;
             string key="0"+g.L+"-";
             if(g.page==Page.Lost){StartCoroutine(Snap(key+"failed",true));return;}
@@ -105,7 +120,20 @@ public sealed partial class Adventure {
                 else if(g.p.vine!=null||g.L==3&&g.p.x>22&&g.p.x<24||g.L==4&&g.pair||g.L==5&&g.p.x>30&&g.p.y>4)key+="3-device";
                 else if(g.L<5&&g.HasMap||g.L==5&&g.Ready)key+="4-fragment";
                 else continue;
-            }else if(g.won&&g.L<5&&g.sceneTime>3&&!captured.Contains(key+"prizes"))key+="prizes";
+            }else if(g.won&&g.L==5&&g.page==Page.Play){
+                int ms=Mathf.RoundToInt(g.CoreTicks*Motor.Dt*1000);
+                if(ms<120)key+="core-00-win";
+                else if(ms<320)key+="core-01-unlock";
+                else if(ms<540)key+="core-02-open";
+                else if(!g.CoreReady)key+="core-03-drop";
+                else if(!captured.Contains(key+"core-04-down"))key+="core-04-down";
+                else if(g.ending>0)key+="core-06-awake";
+                else if(g.CanWakeCore)key+="core-05-ready";
+                else continue;
+            }else if(g.NeedShard&&g.DropAge>=.87f&&!captured.Contains(key+"drop"))key+="drop";
+            else if(g.NeedShard&&g.DropAge>=1.60f&&!captured.Contains(key+"prizes"))key+="prizes";
+            else if(g.won&&g.L<5&&g.Since("guardianPickup")>=.16f&&g.Since("guardianPickup")<.28f&&!captured.Contains(key+"pickup"))key+="pickup";
+            else if(g.won&&g.L<5&&g.Since("guardianPickup")>=.60f&&g.Since("guardianPickup")<.74f&&!captured.Contains(key+"credit"))key+="credit";
             else if(!g.won&&g.L==3&&g.b.FanLive&&g.b.SteamFrame==56&&!captured.Contains(key+"fan"))key+="fan";
             else if(!g.won&&g.L==3&&g.b.FanLive&&g.b.FeatherLive&&g.b.SteamFrame==69&&!captured.Contains(key+"crossfire"))key+="crossfire";
             else if(!g.won&&g.L==3&&g.b.Feint&&!captured.Contains(key+"feint"))key+="feint";

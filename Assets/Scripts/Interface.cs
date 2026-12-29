@@ -72,6 +72,7 @@ public sealed partial class Adventure {
         if(layer==null)layer=new HudLayer(world.Cam){LabelText=WorldLabel};
         layer.Begin(world.Cam);
         hits.Clear();
+        if(ComicActive){DrawComic();layer.End();return;}
         if(mode=="route")RoutePanel();
         else if(mode!="game")Menu();
         else if(g.page==Page.Guide)GuidePanel();
@@ -83,8 +84,11 @@ public sealed partial class Adventure {
         else Overlay();
         if(noticeTime>0){
             float y=mode=="game"&&g.page==Page.Play?510:mode=="menu"?635:653;
-            Ui("slot_gold",390,y,500,48);
-            Text(notice,406,y,468,48,19,Gold,-1,true);
+            if(mode=="game"&&g.page==Page.Play)FloatingLabel(notice,406,y,468,48,19,Gold,-1);
+            else {
+                Ui("slot_gold",390,y,500,48);
+                Text(notice,406,y,468,48,19,Gold,-1,true);
+            }
         }
         layer.End();
     }

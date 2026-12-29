@@ -4,6 +4,20 @@ using static System.Math;
 using static Paws.Motor;
 namespace Paws {
 public sealed partial class Game {
+    // Store only rendering information, after the existing removal decision.
+    // One cue per removed shot, including when several end in the same tick.
+    internal static int MobWeapon(string art) {
+        if(art==null||art.Length!=7||art[0]!='E'||art[1]<'0'||art[1]>'2'||art[2]<'0'||art[2]>'9')return 0;
+        int n=(art[1]-'0')*10+art[2]-'0';
+        return n<=25?n:0;
+    }
+    void ShotEnded(Shot s,bool obstacle) {
+        int n=MobWeapon(s.art);
+        if(n==0){Fx("foe/vanish",s.x,s.y);return;}
+        int face=s.dx<0?-1:1;
+        float radians=(float)Atan2(face*s.dy,face*s.dx);
+        Fx(s.life<=0?"mob/fade":obstacle?"mob/wall":"mob/contact",s.x,s.y,face*n,radians);
+    }
     void FoeSound(string cue,float x,float y){
         // Detection and attacks already require line of sight. Keep distant
         // impacts and shield resets outside the player's audible range.
@@ -22,9 +36,10 @@ public sealed partial class Game {
             var s=shots[i];s.x+=s.dx*Dt;s.y+=s.dy*Dt;s.life-=Dt;s.age+=Dt;
             bool remove=s.life<=0||!Clear(tiles,s.x,s.y,.07f,.08f);
             foreach(var d in devices)if(d.key=="shop"&&Abs(d.y-s.y)<1.1f&&Abs(s.x-d.x)<1.85f)remove=true;
+            bool obstacle=remove;
             if(!remove&&Abs(s.x-p.x)<.37f&&Abs(s.y-p.y-.27f)<.35f){Hurt("飞弹");remove=true;}
             if(remove){
-                Fx("foe/vanish",s.x,s.y);
+                ShotEnded(s,obstacle);
                 FoeSound("弹体消散",s.x,s.y);
                 shots.RemoveAt(i);
             }
@@ -68,7 +83,10 @@ public sealed partial class Game {
                 f.wind-=Dt;
                 if(f.wind>f.LockTime){
                     f.face=dist>=0?1:-1;f.aim=(float)Atan2(dy-.1f,dist);
-                }else if(tracking)FoeSound("锁定方向",f.x,f.y);
+                }else if(tracking){
+                    f.lockX=p.x;f.lockY=p.y+.3f;
+                    FoeSound("锁定方向",f.x,f.y);
+                }
                 if(f.wind<=0){
                     f.releasedAt=sceneTime;
                     if(type==3){f.charge=.4f;FoeSound("推动",f.x,f.y);continue;}

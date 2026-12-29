@@ -12,6 +12,9 @@ public sealed partial class Game {
     bool powered;
     public int AttackDirection=>dir;
     public float AttackLeadCorrection=>(.08f+.02f*combo-start)*Min(1,actTime/Max(start,.001f));
+    partial void SampleMotion(float oldX,float oldY,bool grounded);
+    partial void Swung(int arc);
+    partial void ContactInk(float x,float y,int face);
     readonly HashSet<Foe> struck=new HashSet<Foe>();
     bool bossHit,wuConnected;
     float wuPushBuffer;
@@ -60,7 +63,8 @@ public sealed partial class Game {
         p.speed=Min(7.8f,5*(r.power>0?1.15f:1)*(boost>0&&r.Suit==2?1.12f:1));
         p.groundAccel=40*(1+.2f*r.Mod(2,0));p.airAccel=28*(1+.2f*r.Mod(2,1));
         p.landTime=.08f*(1-.25f*r.Mod(2,2));
-        var lastVine=p.vine;var platform=p.ignored;float prevY=p.y;
+        var lastVine=p.vine;var platform=p.ignored;float prevY=p.y,prevX=p.x;
+        bool grounded=p.floor!=null;
         p.Step(tiles,k,vines,forced,glide>0,autoGrabVines:L==2);
         // Preserve the full airtime of the double jump between upper decks.
         float ceiling=glide>0?Max(6.35f,prevY-.04f):7.65f;
@@ -71,14 +75,15 @@ public sealed partial class Game {
         if(p.ignored!=null&&platform!=p.ignored)Fx("drop",p.x,p.y,p.face);
         if(lastVine!=null&&p.Jumped)Fx("leap",p.x,p.y,p.face);
         if(p.Jumped)Fx(p.jumps==2?"double":"jump",p.x,p.y,p.face);
-        if(p.Landed)Fx("land",p.x,p.y,p.face);
+        if(p.Landed)Fx("land",p.x,p.y,p.face,2);
         if(p.Jumped)Sfx(p.jumps==2?"二段跳":"轻步跳起");
         if(p.Landed){if(p.boosted&&r.Suit==2)boost=1.5f;Sfx("落地");glide=0;}
-        if(act=="")return;
+        if(act==""){SampleMotion(prevX,prevY,grounded);return;}
         actTime+=Dt;remaining-=Dt;
+        SampleMotion(prevX,prevY,grounded);
         if(act.StartsWith("j")){
             int index=actTime+.0001f<start?0:combo!=3?1:actTime+.0001f<start+.08f?1:actTime+.0001f<start+.16f||r.Suit!=1?2:3;
-            if(index>claws){if(index==3){Sfx("夜市追抓");Fx("follow",p.x,p.y,dir);}claws=index;struck.Clear();bossHit=wuConnected;}
+            if(index>claws){if(index==3){Sfx("夜市追抓");Fx("follow",p.x,p.y,dir);}else Swung(combo==3?index+1:combo-1);claws=index;struck.Clear();bossHit=wuConnected;}
             if(index>0&&actTime<start+.08f*(index-1)+(index==3?.05f:.07f))Hit(1.6f*(1+.12f*r.Mod(1,0)),combo==3&&index<3?.5f:1,index==2?.4f:.1f,true);
         }else if(act=="kick"&&actTime>=.119f&&claws++==0){
             Hit(1.5f,0,2.5f*(1+.2f*r.Mod(3,0)),false);
@@ -136,7 +141,8 @@ public sealed partial class Game {
             }
             if(bossHit){
                 bool direct=b.hp<hp;
-                Fx(direct?"bossHit":"hit",direct?b.x:p.x+dir*Min(1,reach),direct?b.y+.74f:p.y+.43f,dir);
+                if(direct)Fx("bossHit",b.x,b.y+.74f,dir);
+                else if(L!=4)Fx("hit",b.contactX,b.contactY,dir);
                 Sfx(!claw||combo==3?"重击":combo==1?"轻击_01":"轻击_02");
             }
             return;
@@ -152,6 +158,7 @@ public sealed partial class Game {
                 shove=1.5f;
             }else if(damage>0){
                 f.hp-=damage*amp;f.flash=.12f;f.hurtAt=sceneTime;
+                ContactInk(f.x,f.y,dx<0?-1:1);
                 Sfx(!claw||combo==3?"重击":combo==1?"轻击_01":"轻击_02");
                 if(claw&&f.data.official&&f.hit++<3&&!powered)r.Gain(1);
                 if(f.hp<=0){Defeat(f,"claw",powered);continue;}
@@ -164,9 +171,10 @@ public sealed partial class Game {
     }
     public void Defeat(Foe f,string source,bool super=false){
         if(f.tagged||r.hp<=0)return;
-        f.tagged=true;f.defeatedAt=sceneTime;f.hp=0;Sfx(source!="claw"&&!f.Elite?"地形击败":"敌人败退");
-        if(!f.data.official){if(f.data.tutorial&&f.data.x>20&&source=="claw")f.respawn=1;return;}
+        f.tagged=true;f.defeatedAt=sceneTime;f.hp=0;
         bool environment=source!="claw"&&!f.Elite;
+        Sfx(f.Elite?"精英败退":environment?"地形击败":"敌人败退");
+        if(!f.data.official){if(f.data.tutorial&&f.data.x>20&&source=="claw")f.respawn=1;return;}
         defeatedByType[f.data.type]++;
         kills++;if(environment)terrain++;
         pushed|=source=="pit"&&f.pushed;spiked|=source=="spikes"&&f.data.type==3;

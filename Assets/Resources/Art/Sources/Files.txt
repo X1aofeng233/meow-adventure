@@ -405,7 +405,7 @@ Sound/信物授予.wav	MeowAdventure/Unity/Assets/MeowPresentation/Resources/Meo
 Sound/共享.wav	MeowAdventure/Unity/Assets/MeowPresentation/Resources/Meow/Sound/共享.wav
 Sound/出口解锁.wav	MeowAdventure/Unity/Assets/MeowPresentation/Resources/Meow/Sound/出口解锁.wav
 Sound/压板落下.wav	MeowAdventure/Unity/Assets/MeowPresentation/Resources/Meow/Sound/压板落下.wav
-Sound/发现目标.wav	MeowAdventure/Unity/Assets/MeowPresentation/Resources/Meow/Sound/发现目标.wav
+Sound/发现目标.wav	第二轮优化/警戒反馈预览/制作/音效/alert.wav (build-alert.cjs)
 Sound/受击.wav	MeowAdventure/Unity/Assets/MeowPresentation/Resources/Meow/Sound/受击.wav
 Sound/吊桶松绳.wav	MeowAdventure/Unity/Assets/MeowPresentation/Resources/Meow/Sound/吊桶松绳.wav
 Sound/吊桶落下.wav	MeowAdventure/Unity/Assets/MeowPresentation/Resources/Meow/Sound/吊桶落下.wav
@@ -626,7 +626,7 @@ FoeEffects/E22retreat.png	CatAdventure-素材/完整素材/01_角色与交互/02
 FoeEffects/E23retreat.png	CatAdventure-素材/完整素材/01_角色与交互/02_敌人/星晶科幻/E23_星环触须猫/补完动作/败退消散/图集.png
 FoeEffects/E24retreat.png	CatAdventure-素材/完整素材/01_角色与交互/02_敌人/星晶科幻/E24_陨壳盾猫/补完动作/败退消散/图集.png
 FoeEffects/E25retreat.png	CatAdventure-素材/完整素材/01_角色与交互/02_敌人/星晶科幻/E25_星核巨尾猫/补完动作/败退消散/图集.png
-FoeEffects/spot.png	CatAdventure-素材/完整素材/01_角色与交互/02_敌人/状态反馈/发现目标/图集.png
+FoeEffects/spot.png	第二轮优化/警戒反馈预览/制作/警戒感叹号.aseprite (alert.png, alert.json)
 FoeEffects/hit.png	CatAdventure-素材/完整素材/01_角色与交互/02_敌人/状态反馈/受击火花/图集.png
 FoeEffects/bucket.png	CatAdventure-素材/完整素材/01_角色与交互/02_敌人/状态反馈/吊桶标记/图集.png
 FoeEffects/lure.png	CatAdventure-素材/完整素材/01_角色与交互/02_敌人/状态反馈/响铃引诱/图集.png
