@@ -82,6 +82,7 @@ namespace Paws
         void ClearNeon()
         {
             hp17[0] = hp17[1] = 0;
+            guardAge[0] = guardAge[1] = -1;
             wind17[0] = wind17[1] = -1;
             Waves.Clear();
             marks.Clear();
@@ -104,7 +105,7 @@ namespace Paws
                 if (hp17[i] <= 0 || !Within(ux, uy, face, reach, a.x, a.y)) continue;
                 hp17[i] = Math.Max(0, hp17[i] - damage);
                 connected = true;
-                if (hp17[i] == 0) wind17[i] = -1;
+                if (hp17[i] == 0) { wind17[i] = -1; guardAge[i] = -1; helperDefeated?.Invoke(); }
                 cue?.Invoke(hp17[i] == 0 ? "neonOut" : "neonHit", a.x, a.y + .5f, ux < a.x ? 1 : -1, 1);
             }
             if (!connected) return false;
@@ -140,6 +141,7 @@ namespace Paws
         {
             x = home.x; y = home.y;
             hp17[0] = hp17[1] = 4;
+            guardAge[0] = guardAge[1] = -1;
             volleyFrame = 0;
             Set(State.Guards);
             GuardVolley();
@@ -152,6 +154,7 @@ namespace Paws
             {
                 int tick = volleyFrame - 50 * i;
                 if (hp17[i] <= 0 || tick < 0 || tick > 35) continue;
+                if (tick == 0) AcquireGuardTarget(i);
                 var a = Guard(i);
                 if (tick < 22) aim17[i] = (float)Math.Atan2(py - a.y - .10f, px - a.x);
                 wind17[i] = tick < 35 ? tick : -1;

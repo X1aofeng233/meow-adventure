@@ -20,9 +20,15 @@ public sealed partial class WorldView {
             float x=cue.x,y=cue.y,a=g.visualTime-cue.at,w=cue.size;
             switch(cue.id){
                 case "foe/vanish":if(a<.24f)Strip(cue.id,x,y,.84f,.84f,a);break;
-                case "hit":case "bossHit":if(a<.32f)Strip("fx/hit",x,y,1.32f,1.32f,a);break;
+                case "hit":case "bossHit":case "clawContact":case "neonHit":case "neonOut":
+                    if(a<.32f){
+                        int burst=cue.id=="clawContact"?(int)w:cue.id=="bossHit"?38:35;
+                        if(effects)Vfx(burst,MobClock(a),x,y,cue.dir);
+                        else if(cue.id!="neonHit"&&cue.id!="neonOut")Strip("fx/hit",x,y,1.32f,1.32f,a);
+                    }
+                    break;
                 case "half":if(a<.45f)Strip("fx/half",x,y,1.18f,1.18f,a);break;
-                case "hurt":if(a<.24f)Strip("fx/hit",x,y+.4f,1.36f,1.36f,a);break;
+                case "hurt":if(effects&&a<.32f)Vfx(38,MobClock(a),x,y+.38f,-cue.dir);else if(a<.24f)Strip("fx/hit",x,y+.4f,1.36f,1.36f,a);break;
                 case "energy":if(a<.45f)Strip("fx/nova",x,y+.45f,1.92f,1.37f,a);break;
                 case "heal":if(a<.923f)Strip("fx/heal",x,y+.32f,1.65f,1.65f,a);break;
                 case "equip":if(a<.38f)Strip("fx/deal",x,y+.65f,.9f,.9f,a);break;
@@ -40,13 +46,13 @@ public sealed partial class WorldView {
                     if(a<.3f)Strip("fx/dust",x,y+.29f,Max(2,w*1.48f),1.08f,a);
                     if(cue.id=="bucket"&&a<.32f)Strip("fx/bucket",x,y+.58f,w*1.24f,1.91f,.67f+a);
                     break;
-                case "land":if(effects&&a<.3f)Strip("fx/dust",x,y+.2f,1.72f,.84f,a,cue.dir);break;
-                case "double":if(a<.32f)Strip("fx/ring",x,y,1.92f,.89f,a);break;
+                case "land":if(effects&&w!=2&&a<.3f)Strip("fx/dust",x,y+.2f,1.72f,.84f,a,cue.dir);break;
+                case "double":if(!effects&&a<.32f)Strip("fx/ring",x,y,1.92f,.89f,a);break;
                 case "depart":case "arrive":
                     if(a<.664f)Strip("fx/cross",x,y+.7f,1.52f,1.96f,a);
                     if(a<.15f)Strip("fx/warp",x,y+.47f,1.68f,1.22f,a);break;
                 case "enter":case "exit":if(a<.45f)Strip("fx/pipe",x,y+.6f,1.65f,1.16f,a);break;
-                case "transform":if(a<.52f)Strip("fx/nova",p.x,p.y+.44f,2.92f,2.1f,a);break;
+                case "transform":if(!effects&&a<.52f)Strip("fx/nova",p.x,p.y+.44f,2.92f,2.1f,a);break;
                 case "peace":
                     if(a<1.54f)ArtAt("B0"+g.L+"peace",x,y,g.L==3?1.7f:1.48f,0,Min(.718f,a),cue.dir,A(Color.white,Clamp01((1.54f-a)*1.65f)),true);
                     break;
@@ -57,7 +63,7 @@ public sealed partial class WorldView {
                 case "breath":
                     if(a<.31f)Strip("fx/"+cue.id,x,y+.3f,w*1.09f,1.68f,
                         .82f+a,cue.dir,A(Color.white,1-a/.31f));break;
-                case "starline":
+                case "starline":if(g.L==5&&effects)break;
                     if(a<.3f)Strip("fx/starline",x,y+.33f,w,1.52f,.9f+a,1,A(Color.white,1-a/.3f));break;
             }
         }
@@ -111,21 +117,23 @@ public sealed partial class WorldView {
         Color cat=g.hitFlash>0?C(0xFF9680):Color.white;
         if(g.invul>0&&g.hitFlash<=0){
             if(((int)(now*13)&1)==1)cat.a=.76f;
-            Strip("fx/guard",x,y+.4f,1.26f,1.26f,1-g.invul,1,A(Color.white,.64f));
+            if(!effects||(k!="roll"&&k!="dash"))Strip("fx/guard",x,y+.4f,1.26f,1.26f,1-g.invul,1,A(Color.white,.64f));
         }
         if(k=="tunnel")cat.a=.35f;
         if(p.floor!=null)Paint(glow,x,y,.96f,.14f,A(Ink,.85f));
-        Halo(x,y+.34f,power?2.4f:1.46f,power?C(0xFFBE3F,.72f):C(0xFFEDAC,.26f));
-        if(power)Strip("fx/feet",x,y+.17f,1.47f,1.03f,now);
+        if(!power)Halo(x,y+.34f,1.46f,C(0xFFEDAC,.26f));
+        if(power&&!effects)Strip("fx/feet",x,y+.17f,1.47f,1.03f,now);
         if(effects&&g.boost>0&&g.r.Suit==2&&k=="run")Strip("fx/leaf",x-.54f*dir,y+.28f,.48f,.48f,.75f+Repeat(now,1));
-        if(k=="roll"||k=="dash"){
+        if(!effects&&(k=="roll"||k=="dash")){
             if(clock<.24f)Strip("fx/"+k,x-dir*.56f,y+.32f,1.78f,.93f,clock,dir);
             if(k=="roll"&&g.r.set[2]==4)Halo(x,y+.4f,2,Themes[4]);
         }
-        if(k=="hiss")Strip("fx/hiss",x,y+.41f,8.05f,8.05f,clock,dir);
-        if(k=="slam"&&clock>=.25f)Strip("fx/shock",x+dir*2,y+.85f,4.05f,1.88f,clock-.25f,dir);
+        if(!effects&&k=="hiss")Strip("fx/hiss",x,y+.41f,8.05f,8.05f,clock,dir);
+        if(!effects&&k=="slam"&&clock>=.25f)Strip("fx/shock",x+dir*2,y+.85f,4.05f,1.88f,clock-.25f,dir);
+        if(effects)PlayerInk(0,k,dir);
         DrawDressed(clip,x,y,clock,dir,cat);
-        if(k=="j1"||k=="j2"||k=="j3"||k=="kick"||k=="follow"){
+        if(effects)PlayerInk(1,k,dir);
+        if((!effects&&(k=="j1"||k=="j2"||k=="j3"))||k=="kick"||k=="follow"){
             float age=clock-(k=="j1"?.1f:k=="j3"?.14f:k=="follow"?0:.12f);
             float width=k=="kick"?1.65f:1.66f*(1+.12f*g.r.Mod(1,0));
             if(age>=0&&age<Art.Duration("fx/"+k))

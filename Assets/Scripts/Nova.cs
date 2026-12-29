@@ -39,6 +39,7 @@ public sealed partial class Battle {
         public string key;
         public float x,y,w,h,progress;
         public bool live;
+        public int visualFrame; // Same step as the hit test, independent for each emitter.
     }
     public readonly List<Field> Fields=new List<Field>(40);
     bool counted,sendBack;
@@ -117,8 +118,8 @@ public sealed partial class Battle {
         else Bursts();
         foreach(var laser in lasers)if(laser.room==room)Trip(laser);
     }
-    void Add(string key,float fx,float fy,float w,float h,bool live,float progress,string source){
-        Fields.Add(new Field{key=key,x=fx,y=fy,w=w,h=h,live=live,progress=Clamp(progress,0,1)});
+    void Add(string key,float fx,float fy,float w,float h,bool live,float progress,string source,int visualFrame=0){
+        Fields.Add(new Field{key=key,x=fx,y=fy,w=w,h=h,live=live,visualFrame=visualFrame,progress=Clamp(progress,0,1)});
         if(!live||hurt||warp)return;
         if(key=="orb"||key=="blast"){
             float dx=Max(0,Abs(fx-px)-Motor.Radius),dy=Max(0,Abs(fy-py-Motor.Height/2)-Motor.Height/2);
@@ -141,7 +142,7 @@ public sealed partial class Battle {
                 float d=age*.151f;
                 float bx=x+dx*d,by=y+dy*d;
                 if(Abs(bx-Center)>9||by<Deck-.13f)continue;
-                Add("orb",bx,by,.132f,a,true,age/60f,AttackName);
+                Add("orb",bx,by,.132f,a,true,age/60f,AttackName,age);
             }
         }
     }
@@ -162,12 +163,12 @@ public sealed partial class Battle {
             if(i>0&&Abs(fx-aimX)<2.1f&&Abs(fy-aimY)<2.1f)fy=Deck+(fy-Deck>3?1:5.8f);
             int age=Beat-i*7;
             if(age<0||age>=FireAt+14)continue;
-            Add("blast",fx,fy,BlastRadius,0,age>=FireAt,age/(float)FireAt,AttackName);
+            Add("blast",fx,fy,BlastRadius,0,age>=FireAt,age/(float)FireAt,AttackName,age);
         }
     }
     void Trip(Node laser){
         int frame=(VolleyFrame+(int)Round(laser.offset/Motor.Dt))%155;
-        Add("trip",laser.x,laser.y+.30f,laser.w,laser.h,frame>=100&&frame<132,(frame-61)/39f,"定时激光");
+        Add("trip",laser.x,laser.y+.30f,laser.w,laser.h,frame>=100&&frame<132,(frame-61)/39f,"定时激光",frame-61);
     }
 }
 public sealed partial class Game {

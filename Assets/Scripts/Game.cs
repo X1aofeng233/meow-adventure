@@ -29,6 +29,22 @@ public sealed partial class Game {
     public float time,sceneTime,invul,stun,rollCD,pushCD,glide,boost,hitFlash,ax,ay,left,right,bottom,top,toast,warp,ending;
     public string message="",lastCause="";
     public Device transit;
+    // Live play gives an accepted passage its own short animation. Replays
+    // and headless runs retain their original simulation step boundaries.
+    internal bool ShowGateTravel { get; set; }
+    internal bool Crossing { get; private set; }
+    internal const float GateDuration=.72f;
+    internal float GateElapsed { get; private set; }
+    void TakeGate(){
+        GateElapsed=0;
+        if(ShowGateTravel)Crossing=true;
+        else Arrive();
+    }
+    void Arrive(){
+        Crossing=false;
+        if(b==null)Load(true);
+        else page=Page.Result;
+    }
     // Visual events are never read by collision, save, reward or RNG code.
     public struct Cue {
         public string id;
@@ -90,6 +106,7 @@ public sealed partial class Game {
         version++;
     }
     public void Load(bool boss){
+        Crossing=false;GateElapsed=0;
         page=Page.Play;visualTime=0;vineMotion=0;cues.Clear();
         if(!boss){
             time=kills=terrain=hurts=gearDrops=0;
@@ -99,7 +116,7 @@ public sealed partial class Game {
             stores.Clear();
         }
         map=atlas.maps[(L-1)*2+(boss?1:0)];b=boss?new Battle(L,map):null;
-        if(b!=null){b.cue=Fx;b.encounterSeed=r.seed;}
+        if(b!=null){b.cue=Fx;b.sound=Sfx;b.encounterSeed=r.seed;b.helperDefeated=()=>Sfx("敌人败退");}
         won=tried=false;trialTime=0;Layout();
         shots.Clear();foes.Clear();devices.Clear();vines.Clear();drops.Clear();
         Array.Clear(crews,0,crews.Length);
@@ -159,6 +176,13 @@ public sealed partial class Game {
     }
     public void Tick(Keys k){
         if(page!=Page.Play||r.hp<=0)return;
+        // Keep the old room for the entry frames. Do not advance the run
+        // clock, enemies, cooldowns or the next encounter during the cut.
+        if(Crossing){
+            GateElapsed+=Dt;
+            if(GateElapsed>=GateDuration-.0001f)Arrive();
+            return;
+        }
         visualTime+=Dt;
         while(cues.Count>0&&visualTime-cues[0].at>2.4f)cues.RemoveAt(0);
         float oldWindow=b==null?0:b.window;
@@ -235,13 +259,13 @@ public sealed partial class Game {
                     Fx("peace",b.x,b.y,p.x<b.x?-1:1);won=true;Layout();act="";glide=0;
                     if(L<=2)r.coins+=L==1?20:24;
                     Tell(L==1?"鱼干币 +20 · 拾取信物":L==2?"鱼干币 +24 · 右岸领取信物":L==3?"右侧高台领取羽毛和碎片":L==4?"中央高台领取信物和碎片":"拾起信物，回到中央交涉",3);
-                    Sfx("九命碎片");
+                    Sfx("九命碎片");Sfx("首领败退");
                 }
             }else Reward(k.use);
             return;
         }
         if(transit==null&&(k.use||k.shop||k.gate)&&glide<=0){
-            Use(k.shop,k.gate);if(page!=Page.Play||b!=null)return;
+            Use(k.shop,k.gate);if(page!=Page.Play||b!=null||Crossing)return;
         }
         Enemies();if(r.hp<=0)return;
         Devices();
@@ -283,10 +307,13 @@ public sealed partial class Game {
             return;
         }
         if(!key||!token||NeedShard)return;
-        if(wormhole&&Near(ExitX,0)){page=Page.Result;return;}
+        if(wormhole&&Near(ExitX,0)){TakeGate();return;}
         if(!Near(x,0)||wormhole)return;
         if(L==5){if(HasMap){ending=2;Sfx("同频呼噜");}return;}
-        if(r.Count==L*2)page=L==4?Page.Branch:Page.Result;
+        if(r.Count==L*2){
+            if(L==4)page=Page.Branch;
+            else TakeGate();
+        }
     }
     void Record(){
         r.stars[L-1]=Stars;if(hurts==0)achievement?.Invoke("毫发无伤");

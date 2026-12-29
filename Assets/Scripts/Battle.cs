@@ -12,6 +12,7 @@ namespace Paws
             public string kind, text;
             public float x, y, w, h;
             public int phase; // idle, warning, damaging, interactable
+            public int guardIndex; // For the two independently targeting market archers.
         }
 
         public readonly List<Mark> marks = new List<Mark>(20);
@@ -39,6 +40,19 @@ namespace Paws
         public float FeatherClock=>Feather?(SteamFrame-20)*.02f:2f;
         public string Opening {get;private set;}
         public Action<string,float,float,int,float> cue;
+        // Helpers can also disappear on phase changes. Only lethal hits count.
+        public Action helperDefeated;
+        public Action<string> sound;
+        // Unlike roaming foes, these archers keep their target between volleys.
+        // The two slots are local to a single market or neon encounter.
+        readonly float[] guardAge = { -1, -1 };
+        public float GuardAlertAge(int i) => guardAge[i];
+        void AcquireGuardTarget(int i)
+        {
+            if (guardAge[i] >= 0) return;
+            guardAge[i] = 0;
+            sound?.Invoke("发现目标");
+        }
         enum State
         {
             Intro, Shift, Open, Rest,
@@ -249,11 +263,17 @@ namespace Paws
         }
         public void Tick(float dt, float px, float py, bool interact)
         {
+            for (int i = 0; i < guardAge.Length; ++i)
+                if (guardAge[i] >= 0) guardAge[i] += dt;
             StepEncounter(dt,px,py,interact);
             // Update the projectile once, after the target's motion on this tick.
             // This also covers the early returns in Shift, Rest and Open.
             if (WuPush) FlyWuDud();
+            RecordBossInk();
         }
+        // Presentation samples the completed tick, including late interruptions.
+        // The partial call is omitted in standalone, simulation-only builds.
+        partial void RecordBossInk();
         void StepEncounter(float dt, float px, float py, bool interact)
         {
             hurt = warp = false;
@@ -309,6 +329,8 @@ namespace Paws
             return (face == 0 || face * d >= -radius) && Math.Abs(d) <= reach + radius
                 && Math.Abs(py - my) <= (face == 0 ? Math.Max(1.15f, reach) : 1.15f);
         }
+        // Actual secondary target of a successful attack (presentation only).
+        public float contactX,contactY;
         public bool Strike(float px, float py, int face, float reach, float damage, bool claw = true)
         {
             if (won || transit || level == 2 && state == State.Shift) return false;
@@ -343,11 +365,16 @@ namespace Paws
             }
             if(level==5&&!landed)return HitNova(px,py,face,reach);
             if(level==1&&rightHP>0&&Within(px,py,face,reach,rangerRight.x,rangerRight.y)){
-                rightHP-=damage;return true;
+                contactX=rangerRight.x;contactY=rangerRight.y+.42f;
+                rightHP-=damage;
+                if(rightHP<=0){guardAge[1]=-1;helperDefeated?.Invoke();}
+                return true;
             }
             if (level == 1 && rangerHP > 0 && Within(px, py, face, reach, ranger.x, ranger.y))
             {
+                contactX=ranger.x;contactY=ranger.y+.42f;
                 rangerHP -= damage;
+                if(rangerHP<=0){guardAge[0]=-1;helperDefeated?.Invoke();}
                 return true;
             }
             return false;
@@ -361,6 +388,12 @@ namespace Paws
         int packs;
         bool rightTurn;
         System.Random supplies;
+        void MarketGuard(int i, Anchor at, bool aiming)
+        {
+            if (aiming) AcquireGuardTarget(i);
+            marks.Add(new Mark { kind = "enemy", x = at.x, y = at.y, w = .9f, h = .9f,
+                phase = aiming ? 1 : 0, guardIndex = i, text = "" });
+        }
         void MarketItems()
         {
             supply -= dt;
@@ -388,8 +421,8 @@ namespace Paws
             {
                 shotDelay -= dt;
                 bool right=rangerHP<=0 || rightHP>0&&rightTurn, aiming=shotDelay<=.70f;
-                if(rangerHP>0)M("enemy",ranger.x,ranger.y,.9f,.9f,aiming&&!right?1:0,aiming&&!right?"!":"");
-                if(rightHP>0)M("enemy",rangerRight.x,rangerRight.y,.9f,.9f,aiming&&right?1:0,aiming&&right?"!":"");
+                if(rangerHP>0)MarketGuard(0,ranger,aiming&&!right);
+                if(rightHP>0)MarketGuard(1,rangerRight,aiming&&right);
                 if (shotDelay <= 0)
                 {
                     var source=right?rangerRight:ranger;rightTurn=!right; sx=source.x;sy=source.y+.4f;
@@ -568,12 +601,30 @@ namespace Paws
             else Set(State.WaveTell, .94f);
         }
 
+        // Visual size only. Ground bushes use the same span as the middle ledges.
+        public static void WuBushSize(IList<Tile> tiles, float x, float y, out float width, out float height)
+        {
+            float span = 4f;
+            for (int i = 0; i < tiles.Count; i++)
+            {
+                var tile = tiles[i];
+                if (tile.one && x >= tile.x && x <= tile.x2 && Math.Abs(tile.y - y) < .01f)
+                {
+                    span = tile.x2 - tile.x;
+                    break;
+                }
+            }
+            width = span * (2f / 3f);
+            height = width * (46f / 104f);
+        }
+
         void ForestProps()
         {
             for (int i = 0; i < bushes.Length; i++)
             {
                 var a = bushes[i];
-                M("bush", a.x, a.y, 1.0723f, .68f, state==State.AmbushTell && i==ambush ? 1 : 0);
+                WuBushSize(forestTiles, a.x, a.y, out float bushW, out float bushH);
+                M("bush", a.x, a.y, bushW, bushH, state==State.AmbushTell && i==ambush ? 1 : 0);
             }
             if (blast > 0)
             {
@@ -619,10 +670,12 @@ namespace Paws
             {
                 var a = bushes[carrier];
                 if (!Within(px,py,face,reach,a.x,a.y)) return false;
+                contactX=a.x;contactY=a.y+.47f;
                 carrierHp -= damage;
                 if (carrierHp <= 0)
                 {
                     carrier = -1;
+                    helperDefeated?.Invoke();
                     dud = new Motor { speed=6.6f, airAccel=0 };
                     dud.Place(a.x, a.y, Motor.Ground(forestTiles, a.x, a.y));
                     launchDelay = .26f; wuKicked = false; WuTrailCount = 0;
@@ -632,6 +685,7 @@ namespace Paws
             bool kick = !claw && damage == 0;
             if (dud == null || wuKicked || launchDelay > .00001f || face == 0 || !(claw || kick) ||
                 !Within(px,py,face,reach,dud.x,dud.y)) return false;
+            contactX=dud.x;contactY=dud.y+.31f;
             dud.floor = null;
             if (kick)
             {

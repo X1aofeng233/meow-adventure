@@ -57,7 +57,9 @@ public sealed partial class Adventure {
             Ui("slot_blue",313,26,198,42);
             Text(help,322,26,180,42,17,Paper,-1,true);
         }
-        Ui(english?"title_en":"title_zh",30,english?92:86,384,160);
+        float titleY=english?92:86;
+        if(!PawprintType.Draw(layer,PawprintType.Title(english),222,titleY+80,384,160))
+            Ui(english?"title_en":"title_zh",30,titleY,384,160);
         for(int i=0;i<5;i++){
             string id="front"+i;
             bool inactive=i==1&&resume==null;

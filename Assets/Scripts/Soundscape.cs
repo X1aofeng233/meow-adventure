@@ -13,10 +13,15 @@ public sealed partial class Adventure {
 #endif
     void Play(string key){
         switch(key){
+            case "敌人败退":RequestMeow(DefeatKind.Normal);break;
+            case "精英败退":RequestMeow(DefeatKind.Elite);break;
+            case "首领败退":RequestMeow(DefeatKind.Boss);break;
+            case "地形击败":Emit(key,.42f);RequestMeow(DefeatKind.Normal);break;
             case "选中":Emit(key,.33f,ui:true);break;
             case "购买成功":case "不可购买":Emit(key,.40f,ui:true);break;
             case "对话":Emit(key,.55f,ui:true);break;
-            case "发现目标":case "通用预警":case "锁定方向":case "弹体消散":
+            case "发现目标":Emit(key,.85f);break;
+            case "通用预警":case "锁定方向":case "弹体消散":
             case "轻击_01":case "轻击_02":case "鱼干币":Emit(key,.29f);break;
             case "铃铛引诱":case "能量满格":case "共享":case "坠崖":Emit(key,.55f);break;
             default:Emit(key,.42f);break;
@@ -31,9 +36,11 @@ public sealed partial class Adventure {
 #endif
         if(replaying||mute||(!ui&&worldPaused))return;
         float now=Time.unscaledTime;
-        float gap=key=="通用预警"||key=="发现目标"?.21f:
+        // Each enemy gates its own discovery. Don't mute or restart another enemy's cue.
+        bool discovery=key=="发现目标";
+        float gap=key=="通用预警"?.21f:
             key=="鱼干币"||key=="弹体消散"||key=="锁定方向"?.12f:.055f;
-        if(lastSound.TryGetValue(key,out float last)&&now-last<gap)return;
+        if(!discovery&&lastSound.TryGetValue(key,out float last)&&now-last<gap)return;
         var clip=Art.Sound(key);
         if(!clip)return;
         var bank=ui?uiVoices:sceneVoices;
@@ -44,7 +51,10 @@ public sealed partial class Adventure {
                 bank[i]=gameObject.AddComponent<AudioSource>();bank[i].playOnAwake=false;
             }
             var v=bank[i];
-            if(v.clip==clip){voice=v;break;}
+            if(v.clip==clip){
+                if(!discovery||!v.isPlaying){voice=v;break;}
+                volume*=.55f; // Leave headroom for simultaneous locks.
+            }
             if(!v.isPlaying||!voice||(voice.isPlaying&&v.volume<voice.volume))voice=v;
         }
         if(voice.isPlaying&&voice.clip!=clip&&voice.volume>volume)return;
@@ -95,11 +105,12 @@ public sealed partial class Adventure {
         if(silent!=audioMuted){
             audioMuted=silent;
             if(silent){
+                StopMeows();
                 StopVoices(sceneVoices);StopVoices(uiVoices);lastSound.Clear();
             }else Play("选中");
         }
         if(mode=="menu"){
-            if(!audioMenu)StopVoices(sceneVoices);
+            if(!audioMenu){StopVoices(sceneVoices);StopMeows();}
             SyncMusic(silent);
             audioMenu=true;worldPaused=false;return;
         }
@@ -107,6 +118,7 @@ public sealed partial class Adventure {
         bool paused=demoPaused||mode=="pause"||mode=="route"||mode=="giveup"||
             mode=="controls"&&previous=="pause"||mode=="game"&&(g.page==Page.Store||g.page==Page.Guide);
         SyncMusic(silent||paused);
+        if(!silent)SyncMeows(paused);
         if(paused!=worldPaused){
             worldPaused=paused;
             foreach(var v in sceneVoices)if(v){
@@ -134,6 +146,8 @@ public sealed partial class Adventure {
         return mask;
     }
     void ResetSound(){
+        PrepareMeows();
+        StopMeows();
         wuShieldSound=false;
         if(soundMap!=null&&soundMap!=g.map){
             // The gate plays its entry sound immediately before Game.Load.
@@ -230,8 +244,8 @@ public sealed partial class Adventure {
     enum MarkSound {
         Lock=1,Shot=2,Warn=4,Feather=8,Bell=16,BusyBell=32,Pad=64,Bucket=128,Fall=256,
         Impact=512,BeamWarn=1024,Beam=2048,Bridge=4096,Star1=8192,Star2=16384,
-        Wave=32768,Breath=65536,Crush=131072,FlyBy=262144,Enemy=524288,
-        Fuse=1048576,Blast=2097152,Dud=4194304
+        Wave=32768,Breath=65536,Crush=131072,FlyBy=262144,
+        Fuse=1048576,Blast=2097152
     }
     string battleStep;
     MarkSound marksHeard;
@@ -261,7 +275,6 @@ public sealed partial class Adventure {
         for(int i=0;i<2;i++){
             var wind=b.GuardWind(i);
             float pan=Mathf.Clamp(b.NeonShooterX(i)*(.32f/3f),-1,1);
-            if(wind==0)Emit("发现目标",.27f,pan);
             if(wind==22)Emit("锁定方向",.32f,pan);
         }
         foreach(var shot in b.Waves)if(shot.age==0)Emit("敌方远射",.39f,shot.x*.10f);
@@ -324,9 +337,7 @@ public sealed partial class Adventure {
                 case "shot":now|=MarkSound.Shot;break;
                 case "lit":now|=MarkSound.Fuse;break;
                 case "burst":now|=MarkSound.Blast;break;
-                case "dud":now|=MarkSound.Dud;break;
                 case "enemy":
-                    now|=MarkSound.Enemy;
                     if(m.phase==1)now|=MarkSound.Warn;
                     break;
                 case "bell":now|=m.phase==3?MarkSound.Bell:MarkSound.BusyBell;break;
@@ -361,11 +372,9 @@ public sealed partial class Adventure {
         if((rising&MarkSound.Warn)!=0)Play("通用预警");
         if((rising&MarkSound.Fuse)!=0)Play("通用预警");
         if((rising&MarkSound.Blast)!=0)Play("震地气浪");
-        if((rising&MarkSound.Dud)!=0)Play("敌人败退");
         if((rising&MarkSound.Lock)!=0)Play("锁定方向");
         if((rising&(MarkSound.Shot|MarkSound.Feather))!=0)Play("敌方远射");
         if((falling&MarkSound.Shot)!=0)Play("弹体消散");
-        if((falling&MarkSound.Enemy)!=0&&(b.level==1||step=="WorkerGone"))Play("敌人败退");
         if((falling&MarkSound.Bell)!=0&&(now&MarkSound.BusyBell)!=0&&(now&MarkSound.Bucket)==0)Play("铃铛引诱");
         if((rising&MarkSound.Pad)!=0)Play("踏钮触发");
         if((rising&MarkSound.Fall)!=0)Play("吊桶松绳");

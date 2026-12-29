@@ -85,6 +85,14 @@ public sealed partial class Adventure {
         Play("选中");
     }
 
+    void GuideRow(string line,float y){
+        var glyph=PawprintType.Find("guide",line);
+        if(glyph){
+            float width=Mathf.Min(879,glyph.bounds.size.x);
+            PawprintType.Draw(layer,glyph,286+width*.5f,y+18,879,36);
+        }else Text(line,286,y,879,36,24,Paper);
+    }
+
     void GuidePanel(){
         var pages=Lessons[g.L-1];
         var line=pages[g.guideLine];
@@ -99,8 +107,8 @@ public sealed partial class Adventure {
         Text(Tr("哈基米德","Hajimide"),292,460,202,53,23,Paper,-1,true);
         Text("0"+g.L+"    "+Tr(g.map.name,HudAreas[g.L]),540,503,520,34,18,Gold,0,true);
         Text((g.guideLine+1)+" / "+pages.Length,1052,503,116,34,18,Aqua,1,true);
-        Text(Tr(line.cn,line.en),286,539,879,36,24,Paper);
-        Text(Tr(line.cn2,line.en2),286,575,879,36,24,Paper);
+        GuideRow(Tr(line.cn,line.en),539);
+        GuideRow(Tr(line.cn2,line.en2),575);
         Rule(286,615,880);
         GuideButton("guideMap","M",Tr("地图","Map"),286,124,KeyCode.M);
         GuideButton("guideExit","Esc",Tr("退出","Exit"),426,145,KeyCode.Escape);

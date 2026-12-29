@@ -12,156 +12,6 @@ public sealed partial class Adventure {
     static readonly string[] HudSkills = { "冲刺", "撼地", "滑翔", "哈气" };
     static readonly string[] HudSkillsEn = { "Dash", "Slam", "Glide", "Hiss" };
 
-    void Hud(){
-        if(g.ending>0){
-            Text(Tr("同频呼噜","Purring in harmony"),280,545,720,66,40,Gold,-1,true);
-            return;
-        }
-        float inset=Round((layer.Height-720)/2);
-        layer.OffsetY=-inset;
-        // On this fixed rooftop view a double jump can reach the HUD.
-        // Hide only the one panel that would cover the player.
-        bool rooftop=g.L==4&&g.b!=null;
-        bool high=rooftop&&g.p.y>6.32f;
-        if(!high||g.p.x> -3.8f)HeroVitals();
-        if(!high||Abs(g.p.x)>4.65f)Objective();
-        Tool("pause","mini_pause",1209,11,KeyCode.Escape);
-        Ui("slot_blue",1211,59,48,23);
-        Text("Esc",1209,59,52,22,14,Grey,-1,true);
-        if(g.b==null){
-            Ui(g.Ready?"slot_jade":"slot_blue",910,12,286,66);
-            LootRow(910,16);
-            Ui(g.HasMap?"mini_tick":"mini_gem",923,46,22,22);
-            Text(g.HasMap?Tr("碎片齐全","Shard ready"):Tr("寻找碎片","Find shard"),
-                951,42,104,29,16,g.HasMap?Aqua:Paper,0,true);
-            Text(Tr("击败  ","KO  ")+g.Credited+" / "+g.Need,1057,42,120,29,17,g.HuntComplete?Aqua:Gold,1,true);
-            if(details||g.sceneTime<5&&g.L>1)Hints();
-            layer.OffsetY=inset;
-            HudAction("map","badge_book",Tr("M  地图","M  Map"),20,150,KeyCode.M);
-            HudAction("tips","mini_eye",Tr("T  提示","T  Tips"),176,150,KeyCode.T,details);
-            Interaction();
-        }else{
-            if(!high||g.p.x<3.8f)BossVitals();
-            layer.OffsetY=inset;
-            Ui("slot_blue",976,650,286,48);
-            if(g.L==5&&!g.b.landed)CrystalStatus();else LootRow(976,659);
-        }
-        for(int i=0;i<4;i++)SkillSlot(i);
-        bool workshop=g.L==3&&g.b!=null;
-        string toast=g.toast>0?g.message:workshop&&!g.won?g.b.Feedback:"";
-        if(!string.IsNullOrEmpty(toast)){
-            float y=g.L==5&&g.b!=null?588:workshop||rooftop?583:575;
-            Ui("slot_blue",374,y,532,44);
-            Text(PlayText(toast),390,y,500,44,18,Gold,-1,true);
-        }
-        if(workshop&&!g.won){
-            Ui("slot_blue",18,650,333,48);
-            Text(Tr("E  开阀     J  连抓     Shift  闪避","E  Vent     J  Claw     Shift  Dodge"),29,651,311,44,17,Gold,-1,true);
-        }
-        if(rooftop){
-            Ui("slot_blue",17,638,350,66);
-            string top=g.won?Tr("空格  二段跳     S  下穿     E  互动","Space  Jump twice     S  Drop     E  Use"):
-                Tr("A / D  移动    空格  跳跃    J  连抓","A / D  Move    Space  Jump    J  Claw");
-            string bottom=g.won?(g.token&&!g.tried&&!g.wormhole?Tr("按 4 免费试用圆头哈气","4  Try Hiss for free"):
-                Tr("Shift  闪避      Esc  暂停","Shift  Dodge      Esc  Pause")):
-                Tr("Shift  闪避     S  下穿     Esc  暂停","Shift  Dodge    S  Drop    Esc  Pause");
-            Text(top,26,645,332,25,17,Gold,-1,true);
-            Text(bottom,25,670,334,24,16,Grey,-1);
-        }
-        layer.OffsetY=0;
-
-    }
-
-    void HudMeter(string fill,float x,float y,float width,float fraction){
-        Ui("bar_track",x,y,width,16);
-        if(fraction>0)Ui(fill,x,y,width*Clamp01(fraction),16);
-    }
-
-    void HeroVitals(){
-        var r=g.r;
-        bool powered=r.power>0, charged=r.energy>=100;
-        Ui("slot_blue",51,12,312,66);
-        Ui("portrait",15,7,76,76);
-        Ui("hajimi",24,16,58,55);
-        for(int i=0;i<9;i++)Ui(i<r.hp?"life":"life_empty",99+i*28,19,24,23);
-
-        float charge=powered?r.power/(r.Suit==5?20:15):r.energy/100f;
-        HudMeter(powered||charged?"bar_flame":"bar_water",99,50,148,charge);
-        if(!powered)for(int j=1;j<5;j++)RectFill(99+Round(j*29.6f),53,2,10,Ink,.42f);
-        string energy=powered?r.power.ToString("0.0")+"s":charged?"MAX":r.energy+"%";
-        Text(energy,250,43,54,30,16,powered||charged?Gold:Aqua,-1,true);
-        if(charged&&!powered)Hit("power",309,42,39,33,KeyCode.F);
-        HudKey("F",309,42,39,33,State("power",charged||powered));
-    }
-
-    void LootRow(float x,float y){
-        Picture("fish",x+14,y+2,26,25);
-        Text(g.r.coins.ToString(),x+47,y,51,29,18,Gold,0,true);
-        Picture("shard",x+102,y+2,24,25);
-        Text(g.r.Count+" / 9",x+132,y,59,29,17,Aqua,0,true);
-        Text(Clock(g.time),x+193,y,74,29,16,Grey,1,true);
-    }
-
-    void BossVitals(){
-        var b=g.b;
-        if(g.L==5&&!b.landed){Durability(b);return;}
-        bool weak=b.window>0&&(g.L!=2||!b.won);
-        bool armored=g.L==2&&b.WuShield;
-        Ui(weak?"slot_jade":"slot_blue",910,12,286,66);
-        string name=Tr(g.map.name.Replace("首领房","").Trim(),HudGuardians[g.L]);
-        if(armored)name+=Tr("   霸体","   Shield");
-        Text(name,927,18,156,28,19,armored?Aqua:Paper,0,true);
-        Text(CeilToInt(Max(0,b.hp))+" / "+b.maxHp,1084,18,94,28,18,weak?Aqua:Gold,1,true);
-        HudMeter(weak||armored?"bar_weak":"bar_boss",926,49,254,b.hp/b.maxHp);
-        if(g.L==2){
-            for(int i=1;i<16;i++){
-                float w=i==8?3:1;
-                RectFill(926+Round(i*254f/16)-w*.5f,50,w,14,Ink,.86f);
-            }
-        }
-    }
-
-    void Objective(){
-        var b=g.b;
-        bool weak=b!=null&&b.window>0&&(g.L!=2||!b.won);
-        string title="0"+g.L+"    "+Tr(g.map.name,HudAreas[g.L]);
-        if(b!=null){
-            title="0"+g.L+"    "+Tr("阶段 ","Phase ")+(b.second?2:1);
-            if(g.L==4){
-                title=b.second?Tr("阶段 2    感应电板","Phase 2    Electric plates"):
-                    Tr("阶段 1    双射手","Phase 1    Twin shooters");
-                if(b.NeonState=="Breath"){
-                    if(!b.second)title=Tr("阶段 1    贴地哈气","Phase 1    Ground hiss");
-                    else title=b.NeonFanLive?Tr("扇形哈气","Cone hiss"):b.FanLocked?
-                        Tr("扇形哈气    锁定","Cone hiss    Locked"):Tr("扇形哈气    追踪","Cone hiss    Tracking");
-                }
-                if(b.NeonState=="Aim"||b.NeonState=="Leap")
-                    title=!b.second?Tr("阶段 1    跳压","Phase 1    Jump slam"):b.NeonLocked?
-                        Tr("阶段 2    跳压锁定","Phase 2    Slam locked"):Tr("阶段 2    跳压瞄准","Phase 2    Aiming slam");
-                if(b.NeonState=="Shift")title=Tr("阶段 2    护盾生成","Phase 2    Shield forming");
-            }
-            if(g.L==5&&!b.landed){
-                title=b.room>0?WorldLabel(b.CabinName)+Tr("    /    本次命中  ","    /    Hits  ")+b.Visit+" / 3":
-                    Tr("主舱    /    已击碎  ","Bridge    /    Broken  ")+b.locks+" / 4";
-            }else if(g.L==5)title=Tr("05    落地决战","05    Ground duel");
-            if(g.L==2){
-                title=b.second?Tr("阶段 2    霸体护罩","Phase 2    Shield up"):
-                    Tr("阶段 1    见招拆招","Phase 1    Dodge and counter");
-                if(b.WuPush)title=Tr("追踪哑弹    已锁定","Homing bomb    Locked on");
-                else if(b.WuShield&&b.WuBlock>0)title=Tr("护罩格挡    伤害无效","Blocked    No damage");
-                if(weak){
-                    float seconds=CeilToInt(b.window*10-.001f)*.1f;
-                    title=(b.second?Tr("破盾反击    ","Shield down    Counter    "):Tr("反击    ","Counter    "))+
-                        seconds.ToString("0.0")+Tr(" 秒"," s");
-                }
-            }else if(weak)title=Tr("反击   ","Counter   ")+b.window.ToString("0.0")+" s";
-            if(g.won)title=Tr("守护者试炼完成","Guardian cleared");
-        }
-        Ui(weak?"slot_jade":"slot_blue",399,12,482,66);
-        Text(title,414,16,452,26,18,weak?Aqua:Gold,-1,true);
-        Text(Goal(),414,42,452,29,18,Paper,-1,true);
-    }
-
     string Goal(){
         if(g.won){
             if(g.trialTime>0)return Tr("试招中 · 结束后恢复状态","Practice · Your stats will be restored");
@@ -207,7 +57,7 @@ public sealed partial class Adventure {
         if(g.L==3&&g.BPipeCrossed&&p.y<5&&p.x>53&&p.x<67&&g.HasMap)return Tr("沿井底往右，按 E 乘 B 管返回","Go right. Press E at pipe B to return.");
         if(g.L==4&&p.x>162.7f&&p.floor!=null&&!g.Ready)return Tr("商店下方是深坑，向左跳可返回","Pit below. Jump left to go back.");
         if(g.L==5&&p.x>164.65f&&!g.Ready)return Tr("在墙边向左二段跳，回去补足击杀","Double jump left beside the wall to return.");
-        if(g.Ready)return Tr("首领门已开启，抵达后按 E","Gate open · Press E at the gate");
+        if(g.Ready)return Tr("首领门已开启，抵达后按 G","Gate open · Press G at the gate");
         if(g.L==1&&p.x<28){
             if(p.x<6)return Tr("空格跳跃，最高点再跳一次","Press Space to jump, then again at the apex");
             if(p.x<13)return Tr("从黄台向右二段跳，翻过白墙","Double jump right from the awning over the wall.");
@@ -235,76 +85,17 @@ public sealed partial class Adventure {
         return Tr("地图碎片  ","Shard  ")+arrow+"   "+Abs(vertical?dy:dx).ToString("0.0")+" U";
     }
 
-    void HudKey(string text,float x,float y,float w,float h,string state){
-        Ui("key_"+state,x,y,w,h);
-        Text(text,x,y+(state=="down"?0:-2),w,h,17,state=="idle"?Paper:Ink,-1,true);
-    }
-
-    void SkillSlot(int i){
-        var r=g.r;
-        int x=395+i*126, n=i+1, cost=r.Cost(i);
-        bool open=r.unlocked>=n, trial=g.won&&g.token&&!g.tried&&!g.wormhole&&g.L==n;
-        bool gliding=i==2&&g.glide>0;
-        bool ready=open&&(trial||gliding||r.cd[i]<=0&&r.energy>=cost);
-        string id="skill"+n, state=State(id,ready,!open);
-        if(open)Hit(id,x-6,629,121,76,KeyCode.Alpha1+i);
-        float y=637+(state=="down"?3:0);
-        Ui("card_"+state,x,637,115,68);
-        Ui("skill_"+n,x+11,y+13,36,36,!open?.22f:ready?1:.55f);
-        if(open&&!trial&&!gliding&&r.cd[i]>0)
-            Picture("fx/cool",x+10,y+12,38,38,.82f,1.599f*Clamp01(1-r.cd[i]/r.Cool(i)));
-        if(!open)Ui("mini_lock",x+12,y+13,34,34);
-        HudKey(n.ToString(),x-6,y-8,30,29,ready?"focus":"idle");
-        Text((english?HudSkillsEn:HudSkills)[i],x+50,y+8,56,23,16,open?Paper:Grey,-1,true);
-        string line=!open?Tr("锁定","Locked"):trial?Tr("试招","Try"):gliding?Tr("收起","Stop"):
-            r.cd[i]>0?r.cd[i].ToString("0.0")+"s":r.energy<cost?Tr("差 ","−")+(cost-r.energy):
-            cost==0?Tr("免费","Free"):Tr("耗 ","EP ")+cost;
-        Text(line,x+49,y+31,58,24,15,!open?Grey:ready?Gold:r.cd[i]>0?Aqua:Red,-1,true);
-    }
-
-    void HudAction(string id,string icon,string text,int x,int width,KeyCode key,bool active=false){
-        Hit(id,x,647,width,55,key);
-        string state=State(id,active);
-        int y=647+(state=="down"?3:0);
-        Ui("action_"+state,x,647,width,55);
-        Ui(icon,x+14,y+9,32,32);
-        Text(text,x+49,y,width-61,49,18,state=="idle"?Paper:Ink,-1,true);
-    }
-
-    void Interaction(){
-        var d=g.Closest();
-        foreach(var item in g.drops){
-            if(!item.taken&&item.shop!=null&&g.Near(item.x,item.y,1)&&(d==null||Abs(item.x-g.p.x)<Abs(d.x-g.p.x))){
-                HudAction("equip","badge_gear",Tr("E  比较装备","E  Compare gear"),1026,236,KeyCode.E);
-                return;
-            }
-        }
-        if(d!=null&&g.transit==null){
-            string label;
-            switch(d.key){
-                case "shop": HudAction("shop","badge_shop",Tr("B  补给商店","B  Shop"),1026,236,KeyCode.B);return;
-                case "door": HudAction("gate","badge_paw",Tr("G  挑战首领","G  Boss gate"),1026,236,KeyCode.G);return;
-                case "bell": label=Tr("拉铃","Ring bell");break;
-                case "rope": label=Tr(g.L==5?"拨杆放桶":"拉环放桶","Drop bucket");break;
-                case "portal": label=Tr("穿过传送门","Use portal");break;
-                case "pipe":
-                    label=g.Powered(d)?Tr("穿管","Use pipe"):d.a.requires=="shard"?
-                        Tr("先取碎片","Shard needed"):Tr("先点亮踏钮","Power the pad");
-                    break;
-                case "guide": label=Tr("教学","Tutorial");break;
-                default: label=Tr("交谈","Talk");break;
-            }
-            HudAction("use","mini_arrow","E  "+label,1026,236,KeyCode.E);
-        }else{
-            Ui("slot_blue",1046,650,216,48);
-            Ui("mini_flag",1060,659,28,28);
-            Text(Tr("地形击败","Trap KOs"),1095,650,106,48,17,Paper,0,true);
-            Text(g.terrain.ToString(),1200,650,42,48,19,Gold,1,true);
-        }
-    }
-
     // Translate at draw time. Level objects and mechanism names keep their original IDs.
     string WorldLabel(string s){
+        // The click target already shows E. Keep the separate bucket count.
+        if(s.StartsWith("E  放桶 "))s=s.Substring(3);
+        // The focused action already has one clickable prompt by the player.
+        if(g.b==null&&g.transit==null&&(s.StartsWith("E  ")||s.StartsWith("B  ")||s.StartsWith("G  ")&&g.Closest()?.key=="door"))return null;
+        if(!details){
+            if(g.b==null&&(s=="毛线球"||s=="九命碎片"||s=="精英"||s.StartsWith("TP")))return null;
+            if(g.b!=null&&g.b.window>0&&s.StartsWith("J  ")&&s.EndsWith(" s"))return null;
+            if(g.b!=null&&g.L==4&&(s.StartsWith("蓄电 ")||s.StartsWith("放电 ")))return null;
+        }
         if(!english)return s;
         if(g.L==4&&g.b!=null){
             if(s=="感应就绪")return "Ready";
@@ -548,7 +339,7 @@ public sealed partial class Adventure {
         return split<0||key=="地图碎片"?message:message+s.Substring(split);
     }
 
-    void Hints(){
+    void Hints(float x,float y,float w){
         string route,bonus;
         switch(g.L){
             case 1:
@@ -572,9 +363,8 @@ public sealed partial class Adventure {
                 bonus=Tr("引敌人进入脉冲区或压板下方","Lure enemies into pulses or under presses.");
                 break;
         }
-        Ui("slot_blue",18,92,392,74,.94f);
-        Text(route,33,101,362,26,16,Paper,0,true);
-        Text(bonus,33,129,362,26,16,Aqua);
+        FloatingLabel(route,x,y,w,25,15,Paper);
+        FloatingLabel(bonus,x,y+25,w,25,15,Aqua);
     }
 }
 }

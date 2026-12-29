@@ -1,0 +1,34 @@
+FivePaws / Art/Sound/Defeats / 48 kHz 单声道 WAV
+
+## 真实猫叫的来源与授权
+
+以下五份采用的录音在来源页均标为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。BigSoundBank 另有[授权说明](https://bigsoundbank.com/licenses.html)。Freesound 选用公开 HQ MP3，BigSoundBank 选用无损 WAV。无视频抽音或人声模仿。
+
+- **N1–N4**　[Small mewing of a cat](https://bigsoundbank.com/small-mewing-of-a-cat-s0098.html) · Joseph SARDIN · [原始取用文件](https://bigsoundbank.com/UPLOAD/bwf-en/0098.wav) · CC0 1.0
+  - 文件 0098.wav，SHA-256 `fc11d98d9db932de7645f021f88e69cde382ebc274c6b622b387dfb344c7cabb`
+- **E1、E3**　[meow 2.wav](https://freesound.org/people/patchytherat/sounds/534268/) · patchytherat · [原始取用文件](https://cdn.freesound.org/previews/534/534268_5911297-hq.mp3) · CC0 1.0
+  - 文件 534268.mp3，SHA-256 `ef18d649d4b0791bbfe30a83af374c5df773d14392cf0be256978259f7f50c44`
+- **E2、E4**　[Cat Meow Meowing](https://freesound.org/people/deleted_user_7146007/sounds/383427/) · deleted_user_7146007 · [原始取用文件](https://cdn.freesound.org/previews/383/383427_7146007-hq.mp3) · CC0 1.0
+  - 文件 383427.mp3，SHA-256 `456d56703f0629d3492926b530ebd5323043f92a7efd92c31470364f89983937`
+- **B1–B3 起音**　[Meow Cat #6](https://bigsoundbank.com/meow-cat-6-s1894.html) · Joseph SARDIN · [原始取用文件](https://bigsoundbank.com/UPLOAD/bwf-en/1894.wav) · CC0 1.0
+  - 文件 1894.wav，SHA-256 `35afbc1a62cc90532080e2f68d86e4b6dbefb90fc46d1e4866bbdae503c478f4`
+- **B1–B3 主声**　[Cat Meow](https://freesound.org/people/ghostlung/sounds/381783/) · ghostlung · [原始取用文件](https://cdn.freesound.org/previews/381/381783_7086834-hq.mp3) · CC0 1.0
+  - 文件 381783.mp3，SHA-256 `3859c1dc6893572df748ee2cf7d9f8c12d608d61491c3f31a313ca04510eee08`
+
+## 剪辑单
+
+各段按底噪采样做温和频谱降噪，滤除低频杂音并控制刺耳的中高频，波形相似重叠相加缩时，音调轻微下滑，淡入淡出，按短窗响度平衡。Boss 串接同一段录音里的不同短咕噜，主声来自另外三声自然猫叫，尾部带短房间反射。
+
+| 编号 | 内容 | 时长 | 录音编号及取段（秒） | 主声音调起始 / 尾端额外变化（半音） |
+|---|---|---:|---|---|
+| N1 | 短喵 | 0.373 s | 0098 · 2.142–2.648 | +0.25 / -0.55 |
+| N2 | 扁嘴 | 0.420 s | 0098 · 1.081–1.737 | +0.65 / -0.32 |
+| N3 | 打嗝 | 0.393 s | 0098 · 3.181–3.763 | +0.32 / -0.65 |
+| N4 | 上扬 | 0.454 s | 0098 · 0.082–0.698 | +0.08 / -0.52 |
+| E1 | 鼻音 | 0.599 s | 534268 · 0.229–1.035 | -0.67 / -0.67 |
+| E2 | 低哼 | 0.549 s | 383427 · 0.103–0.857 | -0.28 / -0.53 |
+| E3 | 拐弯 | 0.678 s | 534268 · 1.946–2.889 | -0.51 / -0.50 |
+| E4 | 嘟囔 | 0.620 s | 383427 · 2.074–2.966 | -0.34 / -0.36 |
+| B1 | 咕噜下滑 | 1.236 s | 1894 · 0.017–0.232 ＋ 381783 · 2.994–4.079 | -0.87 / -1.05 |
+| B2 | 咕噜上挑 | 1.153 s | 1894 · 0.926–1.111 ＋ 381783 · 0.045–1.075 | -1.05 / -0.88 |
+| B3 | 咕噜转音 | 1.175 s | 1894 · 0.326–0.529 ＋ 381783 · 1.314–2.462 | -1.21 / -1.08 |

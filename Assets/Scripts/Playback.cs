@@ -73,6 +73,7 @@ public sealed partial class Adventure {
                 g.Tick(new Keys{dx=(k&3)-1,dy=((k>>2)&3)-1,skill=(k>>4)&7,jump=(k&128)!=0,drop=(k&256)!=0,up=(k&512)!=0,
                     claw=(k&1024)!=0,push=(k&2048)!=0,roll=(k&4096)!=0,super=(k&8192)!=0,use=(k&16384)!=0,shop=(k&32768)!=0,gate=(k&65536)!=0});
             }
+            if(ComicActive)return; // Comic playback owns input until this shot finishes.
             if(fast&&g.page!=Page.Lost)continue;
             string key="0"+g.L+"-";
             if(g.page==Page.Lost){StartCoroutine(Snap(key+"failed",true));return;}

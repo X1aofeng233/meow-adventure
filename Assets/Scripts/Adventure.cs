@@ -84,19 +84,20 @@ public sealed partial class Adventure:MonoBehaviour {
         PlayerPrefs.SetInt("award-"+badge,1);PlayerPrefs.Save();
     }
     void StartRun(Run run,bool fresh){
-        g=new Game(atlas,run);
-        g.sound=Play;g.achievement=Earn;g.retire=Retire;g.save=Save;
+        g=new Game(atlas,run){ShowGateTravel=!replaying};
+        g.sound=Play;g.achievement=Earn;g.retire=RetireWithStory;g.save=Save;
         StopVoices(sceneVoices);lastSound.Clear();ResetSound();
         Switch("game");details=false;levelVersion=-1;held=default;
         if(fresh){Earn(trophies[0]);Save();}
     }
-    void Begin(){
+    void Begin(bool opening=true){
         if(resume!=null&&!sandbox){g.r.seed=resume.seed;Retire();}
         int seed=U.Random.Range(1,2000000000);
 #if PAWS_REPLAY
         if(replaying)seed=replaySeed;
 #endif
         StartRun(new Run{seed=seed},true);
+        if(opening)StartComic(0);
     }
     void Switch(string next){previous=mode;mode=next;selection=goal=0;noticeTime=dealFlash=0;purchase=false;accumulator=0;held=default;}
     void Alert(string s){notice=s;noticeTime=2;}
@@ -115,7 +116,7 @@ public sealed partial class Adventure:MonoBehaviour {
         dealFlash=Mathf.Max(0,dealFlash-Time.unscaledDeltaTime);
 #if PAWS_REPLAY
         if(replaying){
-            try{AdvanceReplay();}catch(Exception e){Debug.LogException(e);Application.Quit(4);}
+            try{if(ComicActive)ReplayComic();else AdvanceReplay();}catch(Exception e){Debug.LogException(e);Application.Quit(4);}
             return;
         }
 #endif
@@ -123,11 +124,12 @@ public sealed partial class Adventure:MonoBehaviour {
         ReadPointer();
         if(hoverId!=null&&hoverId!=oldHover&&pointerKey==KeyCode.None)Play("选中");
         if(Down(KeyCode.F11))Screen.fullScreen=!Screen.fullScreen;
+        if(ComicActive){UpdateComic(Mathf.Min(.12f,Time.unscaledDeltaTime));RenderWorld();return;}
         if(Down(KeyCode.L))Language();
         if(mode=="route"){if(Down(KeyCode.M)||Down(KeyCode.Escape)||Click){Play("选中");Switch("game");}}
         else if(mode!="game")MenuInput();
         else if(g.page!=Page.Play)PageInput();
-        else if(Down(KeyCode.M)&&g.b==null){Play("选中");Switch("route");}
+        else if(Down(KeyCode.M)&&g.b==null&&!g.Crossing){Play("选中");Switch("route");}
         else if(Down(KeyCode.Escape)&&g.ending<=0){Play("选中");Switch("pause");}
         else{
             if(Down(KeyCode.T))details=!details;
@@ -143,7 +145,9 @@ public sealed partial class Adventure:MonoBehaviour {
                 accumulator-=.02f;
                 var key=held;
                 held=new Keys{dx=key.dx,dy=key.dy,up=key.up,claw=Input.GetKey(KeyCode.J)};
+                bool crossing=g.Crossing;
                 g.Tick(key);SampleSound();
+                if(crossing||g.Crossing)held=default;
                 if(g.page!=Page.Play){
                     selection=g.browsing!=null?g.browsing.slot+3:g.page==Page.Store&&g.Closest()?.a.stop=="end"?3:0;
                     purchase=false;goal=0;held=default;accumulator=0;
@@ -246,7 +250,7 @@ public sealed partial class Adventure:MonoBehaviour {
             case Page.Result:g.Next();details=false;break;
             case Page.Branch:if(selection==0){g.wormhole=true;g.page=Page.Play;}else g.page=Page.Confirm;break;
             case Page.Confirm:if(selection==1){g.Finish(false);Play("交托");}else g.page=Page.Branch;break;
-            case Page.Lost:if(selection==0)Begin();else Switch("menu");break;
+            case Page.Lost:if(selection==0)Begin(false);else Switch("menu");break;
             case Page.Gift:case Page.Share:Switch("menu");break;
         }
         selection=0;held=default;

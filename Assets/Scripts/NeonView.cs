@@ -8,11 +8,13 @@ public sealed partial class WorldView {
     Color32[] fanPixels;
     int fanStamp=-1;
     Battle fanSource;
+    bool fanInked;
+    Battle fadingFan;
     static readonly Color PoolBlue=C(0x49DBFF), Rose=C(0xFA7ACC), Shock=C(0x64FFEC);
     void ReleaseNeon(){
         if(neonSky){Destroy(neonSky.texture);Destroy(neonSky);neonSky=null;}
         if(fanLayer){Destroy(fanLayer.texture);Destroy(fanLayer);fanLayer=null;}
-        fanPixels=null;fanSource=null;
+        fanPixels=null;fanSource=null;fadingFan=null;fanStamp=-1;
     }
 
     // One small background texture for all the static art. Twenty texels per
@@ -229,7 +231,6 @@ public sealed partial class WorldView {
             float edge=x+s*1.45f;
             RectAt(edge,-.169f,.13f,.34f,Ink);
             RectAt(edge,-.108f,.073f,.19f,light);
-            if(warn||hot)Line(x+s*1.5f,0,x+s*1.5f,hot?.5f:1.04f,.047f,light,!hot);
         }
         if(n==0)return;
         if(ready){
@@ -240,22 +241,21 @@ public sealed partial class WorldView {
                 Line(x+j+.13f,y,x+j,y-.12f,.056f,Cream);
             }
         }
+        if(warn||hot)
+            WarnBox("plate",x,b.NeonPlateY(i),3,.5f,Clamp01(b.PlateFrame/45f),b.PlateFrame>=35,hot);
         if(warn){
-            RectAt(x,.52f,3,1.04f,A(Gold,.09f+.055f*pulse));
             RectAt(x,-.36f,3*Clamp01(1-left/.9f),.06f,Cream);
-            Halo(x,.06f,3.6f,A(Gold,.46f+.17f*pulse));
+            if(effects)Halo(x,.06f,3.6f,A(Gold,.23f+.11f*pulse));
         }
+        bool authored=effects&&(warn||hot)&&Vfx(502,b.PlateFrame*.02f,x,b.NeonPlateY(i));
         if(hot){
-            RectAt(x,.25f,3,.50f,A(Shock,.21f+.12f*pulse));
-            for(int j=-1;j<=1;j++){
-                Halo(x+j,.18f,1.62f,A(Shock,.64f));
-                Strip("fx/electric",x+j,.15f,1.16f,.67f,2.71f+Repeat(1.1f-left+j*.06f,1.01f));
-            }
-            float prev=.05f;
-            for(int j=1;j<=18;j++){
-                float y=j%3==0?.07f:.17f+.29f*Repeat(Sin(Floor(t*22)+j*13.93f)*93,1);
-                Line(x-1.5f+(j-1)/6f,prev,x-1.5f+j/6f,y,.049f,C(0xF0FFFF));
-                prev=y;
+            if(!authored){
+                float prev=.05f;
+                for(int j=1;j<=18;j++){
+                    float y=j%3==0?.07f:.17f+.29f*Repeat(Sin(Floor(t*22)+j*13.93f)*93,1);
+                    Line(x-1.5f+(j-1)/6f,prev,x-1.5f+j/6f,y,.049f,C(0xF0FFFF));
+                    prev=y;
+                }
             }
         }
         if(hot)RectAt(x,-.36f,3*Clamp01(left/1.1f),.06f,Shock);
@@ -268,27 +268,31 @@ public sealed partial class WorldView {
         float seconds=b.NeonFrame*.02f,x=b.x,y=b.y;
         bool fan=state=="Breath"&&b.second;
         if(state=="Breath"&&!fan)NeonBreath(b);
-        if(!fan)fanStamp=-1;
+        // Residues are visual only. Neither reinstates the live fill or rim.
+        if(fan&&b.NeonFanLive)fadingFan=b;
+        bool tail=effects&&state=="Ready"&&fadingFan==b&&b.NeonFrame<12;
+        if(tail)NeonFan(b,true);
+        if(!fan&&!tail){fanStamp=-1;fadingFan=null;}
+        if(effects&&state=="Guards"&&b.NeonCueBeat>=230&&b.NeonCueBeat<242){
+            float edge=10*b.BreathDir;
+            Vfx(508,(50+b.NeonCueBeat-230)*.02f,(x+edge)*.5f,.34f,b.BreathDir,Abs(edge-x)/10);
+        }
         if(state=="Aim"||state=="Leap"){
             float tx=b.TargetX;
             bool locked=b.NeonLocked;
-            RectAt(tx,.43f,2.5f,.86f,A(locked?Fire:Gold,locked?.185f:.09f));
-            for(int s=-1;s<=1;s+=2){
-                float edge=tx+1.25f*s;
-                Line(edge,0,edge,.86f,.039f,locked?Fire:Gold,!locked);
-                RectAt(edge-s*.12f,.86f,.29f,.048f,locked?Fire:Gold);
-            }
-            if(locked&&state=="Aim"){
-                // Same quadratic apex as the jump, ending at the actual locked x.
-                for(int j=1;j<16;j++){
-                    float u=j/16f;
-                    RectAt(Lerp(x,tx,u),.24f+12*u*(1-u),.075f,.075f,A(Gold,.76f),45);
-                }
+            int frame=b.NeonFrame+(state=="Leap"?Battle.JumpTakeoffFrame:0);
+            WarnBox("area",tx,b.TargetY,2.5f,.86f,Clamp01(frame*Motor.Dt/1.91f),locked);
+            if(effects){
+                Vfx(504,frame*.02f,tx,b.TargetY);
+                if(state=="Leap")Vfx(503,seconds,x,y+.93f,b.BreathDir);
             }
         }
-        if(state=="Recover"&&seconds<.23f&&(!b.second||b.Shielded)){
-            Strip("fx/slam",b.TargetX,.49f,3.05f,2.48f,1.39f+seconds);
-            RectAt(b.TargetX,.075f,2.5f,.15f,A(Fire,Clamp01(1-seconds/.23f)));
+        if(state=="Recover"&&b.NeonFrame<23&&(!b.second||b.Shielded)){
+            // A successful electrical counter goes to Open and has no impact hitbox.
+            if(b.NeonFrame==0)WarnBox("area",b.TargetX,b.TargetY,2.5f,.86f,1,true,true);
+            if((!effects||!Vfx(505,seconds,b.TargetX,b.TargetY+.25f))&&seconds<.23f)
+                Strip("fx/slam",b.TargetX,.49f,3.05f,2.48f,1.39f+seconds);
+            if(seconds<.23f)RectAt(b.TargetX,.075f,2.5f,.15f,A(Fire,Clamp01(1-seconds/.23f)));
         }
         float ground=1-Clamp01(y/4);
         Paint(glow,x,.02f,2.2f*ground,.23f,A(Ink,.94f));
@@ -334,6 +338,8 @@ public sealed partial class WorldView {
         if(fan&&!downward)NeonFan(b);
         ArtAt(key,x,y,1.77f,0,anim,face,g.Since("bossHit")<.09f?C(0xFFAE90):Color.white,true);
         if(downward)NeonFan(b);
+        if(effects&&state=="Open"&&b.second&&b.Breaks>0&&b.NeonFrame<23)
+            Vfx(506,seconds,x,y+.25f);
         if(b.Shielded){
             for(int j=0;j<4;j++){
                 float a=t*1.35f+j*PI*.5f;
@@ -351,7 +357,7 @@ public sealed partial class WorldView {
         if(!b.second)for(int i=0;i<2;i++)NeonGuard(b,i);
         foreach(var cue in g.cues){
             float age=g.visualTime-cue.at;
-            if(cue.id=="shock"&&age<.49f){
+            if(!effects&&cue.id=="shock"&&age<.49f){
                 float v=age/.49f;
                 if(age<.4f)Strip("fx/zap",cue.x,.98f,3.13f,3.13f,age);
                 for(int j=0;j<12;j++){
@@ -381,135 +387,79 @@ public sealed partial class WorldView {
             if(c.id=="neonHit"&&Abs(c.x-x)<.05f){hurt=g.visualTime-c.at;break;}
         }
         if(charging){
-            // Clip the ray at the first floor or outer edge. A platform does
-            // not absorb an audio wave, so the ray passes straight through.
-            float len=16;
-            if(Abs(dx)>.001f)len=Min(len,(Sign(dx)*10-x)/dx);
-            if(dy<-.001f)len=Min(len,-.40f/dy);
-            if(dy>.001f)len=Min(len,6.42f/dy);
+            WarnNeonGuard(b,i,dx,dy);
             var light=locked?C(0xFF715C):Gold;
-            Line(x,.4f,x+dx*len,.4f+dy*len,.102f,A(Ink,.74f),!locked);
-            Line(x,.4f,x+dx*len,.4f+dy*len,.054f,light,!locked);
-            if(locked){
-                for(float k=1.2f;k<len-.1f;k+=2.21f){
-                    float px=x+k*dx,py=.4f+k*dy;
-                    Line(px,py,px-.16f*dx+.11f*dy,py-.16f*dy-.11f*dx,.052f,Cream);
-                    Line(px,py,px-.16f*dx-.11f*dy,py-.16f*dy+.11f*dx,.052f,Cream);
-                }
-            }
-            Halo(x,.57f,2.44f,A(light,.44f+.25f*wind/35));
-            FoeOverlay("foe/lock",x,1.55f,.78f,wind*.0126f);
-        }
+            if(effects)Halo(x,.57f,1.82f,A(light,.24f+.16f*wind/35));
+            if(!effects||!Vfx(500,wind*.02f,x+.44f*dx,b.NeonShooterY(i)+.49f))
+                WarnStamp(3,x+.44f*dx,b.NeonShooterY(i)+.4f+.44f*dy,.54f,.45f,wind/35f);
+        }else neonLastWind[i]=-1;
         Paint(glow,x,0,1.37f,.17f,Ink);
         string key=charging?"E17attack":hurt<.29f?"E17hurt":"E17";
         float clock=charging?wind*.0231f:hurt<.29f?hurt:t+.29f*i;
         ArtAt(key,x,0,1.04f,0,clock,dir,hurt<.13f?Fire:Color.white,true);
-        if(hurt<.18f)FoeOverlay("foe/hit",x,.5f,.96f,hurt);
+        if(!effects&&hurt<.18f)FoeOverlay("foe/hit",x,.5f,.96f,hurt);
         RectAt(x,1.189f,1.14f,.169f,Ink);
+        Discovery(x,1.95f,b.GuardAlertAge(i));
         for(int j=0;j<4;j++){
             float fill=Clamp01(hp-j),q=x-.39f+.26f*j;
             RectAt(q,1.19f,.226f,.096f,C(0x4D3D6C));
             RectAt(q-.113f*(1-fill),1.19f,.226f*fill,.096f,locked?Fire:Rose);
         }
     }
-    // A single 20 px/unit surface matches the pixel grid of the skyline.
-    // Its bounds are the roof edges and ground, so even steep rays cannot
-    // spill below the roof or tint the controls. The player draws afterwards.
-    void NeonFan(Battle b){
+    // The unified fan owns the outline and fill in both graphics modes.
+    // Composite only the artist's F509 brush inside that exact projection.
+    void NeonFan(Battle b,bool residual=false){
+        if(!residual&&b.WarnZoneOpen)
+            WarnFan(b.NeonFanX,b.NeonFanY,b.FanRange,b.FanAngle,b.FanHalf,
+                    Clamp01(b.NeonFrame/58f),b.FanLocked,b.NeonFanLive);
+        if(!effects)return;
         const int ppu=20,w=20*ppu,h=9*ppu;
         if(!fanLayer){
             var tex=new Texture2D(w,h,TextureFormat.RGBA32,false){
-                name="04B breath field",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Point
+                name="04B breath ink",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Point
             };
             fanLayer=Sprite.Create(tex,new Rect(0,0,w,h),Vector2.one*.5f,ppu,0,SpriteMeshType.FullRect);
             fanPixels=new Color32[w*h];
         }
-        int frame=b.NeonFrame;
-        bool hot=b.NeonFanLive,locked=b.FanLocked||hot;
-        float dx=Cos(b.FanAngle),dy=Sin(b.FanAngle);
+        int frame=b.NeonFrame+(residual?66:0);
         if(fanSource!=b||frame!=fanStamp){
-            fanSource=b;fanStamp=frame;
-            float originX=b.NeonFanX,originY=b.NeonFanY,max=b.FanRange;
-            float sn=Sin(b.FanHalf),cs=Cos(b.FanHalf);
-            float charge=Clamp01((frame-25)/33f);
-            float rush=Clamp01((frame-58)/7f);
-            float range2=max*max;
-            Color32 soft=C(0xFFBE38,.17f),amber=C(0xFFD463,.97f);
-            Color32 warning=C(0xFF4C44,.22f+.12f*charge),outline=C(0xFF6650);
-            Color32 prime=C(0xFFBD68,.50f),glint=C(0xFFF0AB,.98f);
-            Color32 plume=C(0xFD463C,.55f),band=C(0xFF7445,.72f),flare=C(0xFFBB58,.83f);
-            Color32 crest=C(0xFFE690,.97f),whiteHot=C(0xFFFFDD);
+            fanSource=b;fanStamp=frame;fanInked=false;
+            float dx=Cos(b.FanAngle),dy=Sin(b.FanAngle);
+            float sn=Sin(b.FanHalf),cs=Cos(b.FanHalf),range2=b.FanRange*b.FanRange;
             System.Array.Clear(fanPixels,0,fanPixels.Length);
             for(int j=0;j<h;j++){
-                float y=(j+.5f)/ppu-originY;
+                float y=(j+.5f)/ppu-b.NeonFanY;
                 for(int i=0;i<w;i++){
-                    float x=(i+.5f)/ppu-10-originX;
-                    float along=x*dx+y*dy;
-                    if(along<0)continue;
-                    float normal=Abs(y*dx-x*dy);
-                    float gap=along*sn-normal*cs;
-                    float r2=x*x+y*y;
-                    if(gap<0||r2>range2)continue;
-                    float r=Sqrt(r2);
-                    // Signed distance to the nearer flank or outer arc. Seal
-                    // the visible edge where a ray meets a sidewall or floor.
-                    bool rim=gap<.071f||max-r<.067f||j==0||i==0||i==w-1;
-                    Color32 tone;
-                    if(hot){
-                        // Curved, expanding fronts and narrow outward streaks.
-                        // Damage starts across the full sector on the first tick.
-                        float strip=normal/Max(.15f,r*sn);
-                        float ripple=r-3.9f*rush+.12f*Sin(strip*19+rush*5);
-                        float arc=Repeat(ripple,2.48f);
-                        float streak=Repeat(strip*6.5f+.08f*Sin(2*r-rush*8),1);
-                        tone=strip<.32f||arc<.47f?band:plume;
-                        if(streak<.18f&&Repeat(r+Floor(strip*6.5f)*.93f-4*rush,2.4f)<1.55f)tone=flare;
-                        if(arc<.16f||gap<.14f||normal<.095f)tone=crest;
-                        if(rim||r<1.94f+.26f*Sin(frame*2)||arc<.06f)tone=whiteHot;
-                    }else if(locked){
-                        tone=warning;
-                        // A row of moving chevrons points out of the cat's face.
-                        float arrow=Repeat(along+normal*.72f-charge*1.89f,1.89f);
-                        if(normal<.19f&&arrow<.085f)tone=glint;
-                        else if(normal<.036f&&Repeat(along,.43f)<.25f)tone=prime;
-                        if(gap<.17f&&r<charge*max)tone=prime;
-                        if(rim)tone=outline;
-                        if(!rim&&r<1.3f+1.04f*charge)tone=prime;
-                    }else{
-                        tone=soft;
-                        if(normal<.029f&&Repeat(along,.40f)<.19f)tone=amber;
-                        if(rim&&Repeat(r+.013f*frame,.39f)<.25f)tone=amber;
-                        if(Repeat(r+frame*.079f,2.25f)<.064f)tone=prime;
-                    }
-                    fanPixels[j*w+i]=tone;
+                    float x=(i+.5f)/ppu-10-b.NeonFanX;
+                    float along=x*dx+y*dy,across=y*dx-x*dy;
+                    if(along<0||along*sn<Abs(across)*cs||x*x+y*y>range2)continue;
+                    var ink=VfxSample(509,frame*Motor.Dt,along-6,across);
+                    if(ink.a==0)continue;
+                    fanInked=true;
+                    fanPixels[j*w+i]=ink;
                 }
             }
             fanLayer.texture.SetPixels32(fanPixels);
             fanLayer.texture.Apply(false,false);
         }
-        Paint(fanLayer,0,4.5f,1,1,Color.white);
+        if(!fanInked)return;
+        Paint(fanLayer,0,4.5f,1,1,A(Color.white,residual||b.NeonFanLive?1:.72f));
+        TraceInk(509,frame,b.NeonFanX,b.NeonFanY,1,1,1,b.FanAngle*Rad2Deg);
     }
     void NeonBreath(Battle b){
         int dir=b.BreathDir;
         float w=Abs(10*dir-b.x),x=b.x+.5f*dir*w;
         bool live=b.NeonFrame>=40;
-        var c=live?Fire:Gold;
-        RectAt(x,.265f,w,.53f,A(c,live?.43f:.12f));
-        Line(b.x,.53f,dir*10,.53f,.045f,c,!live);
-        RectAt(x,.031f,w,.062f,c);
-        RectAt(b.x+dir*w*.5f*Clamp01(b.NeonFrame/40f),.084f,w*Clamp01(b.NeonFrame/40f),.04f,Cream);
-        if(live)Strip("fx/breath",x,.29f,w*1.05f,1.54f,b.NeonFrame*.02f,dir);
-        else for(int j=1;j<=4;j++){
-            float q=b.x+dir*(j*.205f*w+Repeat(t*1.46f,.76f));
-            Line(q,.39f,q-.108f,.25f,.041f,c);
-            Line(q,.39f,q+.108f,.25f,.041f,c);
-        }
+        if(b.WarnZoneOpen)WarnBox("wave",x,0,w,.53f,Clamp01(b.NeonFrame/40f),b.NeonFrame>=30,live,dir);
+        bool painted=effects&&Vfx(508,b.NeonFrame*.02f,x,.34f,dir,w/10);
+        if(live&&!painted)Strip("fx/breath",x,.29f,w*1.05f,1.54f,b.NeonFrame*.02f,dir);
     }
     void NeonForeground(Battle b){
         foreach(var wave in b.Waves){
             float x=wave.x,y=wave.y,a=Atan2(wave.dy,wave.dx);
             float dx=Cos(a),dy=Sin(a);
             if(!Seen(x,y,.7f))continue;
+            if(effects&&Vfx(501,0,x,y,1,1,1,a*Rad2Deg))continue;
             Halo(x,y,1.38f,A(Rose,.76f));
             for(int j=0;j<3;j++){
                 float q=.27f+.105f*j;
@@ -522,23 +472,11 @@ public sealed partial class WorldView {
                 y-scale*(ink.center.x*dy+ink.center.y*dx),scale,scale,Color.white,false,a*Rad2Deg);
         }
         if(b.NeonState!="Aim"&&b.NeonState!="Leap")return;
-        float target=b.TargetX;
-        if(!b.NeonLocked){
-            for(int j=0;j<32;j++){
-                float u=j*PI/16;
-                RectAt(target+.61f*Cos(u),.64f+.61f*Sin(u),.133f,.057f,Gold,90+j*11.25f);
-            }
-            return;
-        }
-        // A fixed cross-section at the feet, independent of the jump arc.
-        float tip=1.00f;
         if(b.NeonState=="Leap"&&b.NeonFrame>=17)return;
-        Halo(target,tip+.22f,1.42f,A(Fire,.51f));
-        for(int j=0;j<10;j++)RectAt(target,tip+.05f*j,.12f+.063f*j,.065f,Ink);
-        for(int j=1;j<9;j++)RectAt(target,tip+.05f*j,.021f+.063f*j,.057f,Fire);
-        RectAt(target,tip+.378f,.42f,.043f,C(0xFFB29A));
-        Line(target,.06f,target,tip,.032f,C(0xFF907D),true);
-        RectAt(target,.06f,.24f,.077f,Fire);
+        int frame=b.NeonFrame+(b.NeonState=="Leap"?Battle.JumpTakeoffFrame:0);
+        float progress=Clamp01(frame*Motor.Dt/1.91f),tip=b.TargetY+1.13f+.10f*(1-progress);
+        WarnStamp(2,b.TargetX,tip,.69f,.58f,progress,b.NeonLocked?1:.79f);
+        if(b.NeonLocked)WarnStamp(3,b.TargetX,tip,.32f,.27f,progress);
     }
     void NeonRewards(){
         if(!effects)return;
