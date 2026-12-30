@@ -44,8 +44,11 @@ public sealed partial class Game {
         f.escaping=false;
         bool leftOpen=true,rightOpen=true;
         float ledge=float.NaN;
+        // At equal distances, retreat toward the recorded bell origin.
+        int firstSide=f.hasBellOrigin&&Abs(f.y-f.bellOriginY)<.1f&&f.bellOriginX>f.x?1:-1;
         for(int n=1;n<=100&&(leftOpen||rightOpen);n++){
-            for(int side=-1;side<=1;side+=2){
+            for(int candidate=0;candidate<2;candidate++){
+                int side=candidate==0?firstSide:-firstSide;
                 if(side<0?!leftOpen:!rightOpen)continue;
                 float x=f.x+side*n*.10f;
                 if(Ground(tiles,x,f.y,.03f)==null||!Clear(tiles,x,f.y,.29f,.72f)||ShopBlocks(f,x)){
@@ -93,14 +96,15 @@ public sealed partial class Game {
         }
         foreach(var f in foes){
             if(f.Dead){
+                f.hasBellOrigin=false;
                 if(f.respawn>0&&(f.respawn-=Dt)<=0){f.x=f.data.x;f.y=f.data.y;f.hp=f.max;f.tagged=f.escaping=f.avoidTraps=false;f.heardBell=null;f.lure=f.lureCooldown=0;f.vy=f.push=0;}
                 continue;
             }
             if(RefinementMap){
                 f.lureCooldown=Max(0,f.lureCooldown-Dt);
-                f.lure=Max(0,f.lure-Dt);
-                if(f.lure<.0001f)f.lure=0;
             }
+            f.lure=Max(0,f.lure-Dt);
+            if(f.lure<.0001f)f.lure=0;
             f.moving=false;f.danger-=Dt;f.flash-=Dt;f.stun-=Dt;f.rest-=Dt;
             float dist=p.x-f.x,dy=p.y-f.y;
             if(Abs(f.push)>.001f){
@@ -111,7 +115,7 @@ public sealed partial class Game {
             if(Ground(tiles,f.x,f.y,.03f,.008f)==null){
                 f.vy-=29.43f*Dt;float ny=f.y+f.vy*Dt;
                 foreach(var t in tiles)if(f.x>t.x&&f.x<t.x2&&f.y>=t.y&&ny<=t.y){ny=t.y;f.vy=0;}
-                f.escaping=false;f.y=ny;f.wind=f.charge=f.lure=0;
+                f.hasBellOrigin=false;f.escaping=false;f.y=ny;f.wind=f.charge=f.lure=0;
                 if(ny<bottom-1.9f){
                     if(f.pushed&&!f.Elite)Defeat(f,"pit",f.fromSuper);
                     else {f.x=f.data.x;f.y=f.data.y;f.vy=0;}
@@ -167,10 +171,17 @@ public sealed partial class Game {
                 continue;
             }
             if(f.lure>0){
-                if(!RefinementMap)f.lure-=Dt;
                 float dx=f.wait-f.x;
                 if(Abs(dx)>.055f){f.face=Sign(dx);if(!Walk(f,Sign(dx)*.06f))f.lure=0;}
                 continue;
+            }
+            if(f.hasBellOrigin){
+                float remaining=f.bellOriginX-f.x;
+                if(Abs(f.y-f.bellOriginY)<.1f&&Abs(remaining)>.001f){
+                    f.face=Sign(remaining);
+                    if(Walk(f,f.face*Min(Abs(remaining),.06f)))continue;
+                }
+                f.hasBellOrigin=false;
             }
             if(f.rest>0||introGuide!=null)continue;
             bool ranged=type==1||type==2&&(Abs(dist)>=2.2f||Abs(dy)>.7f||Abs(dist)>1.6f&&f.shooting);

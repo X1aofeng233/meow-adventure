@@ -493,8 +493,9 @@ namespace Paws
         Random forestRandom;
         int ambush = -1, carrier = -1;
         float fuse, carrierHp, launchDelay, blast;
-        // A shield break lasts exactly 250 steps on the 50 Hz gameplay clock.
-        const int WuLength = 250;
+        // 83 fixed steps give players one short counterattack before the shield returns.
+        const int WuLength = 83;
+        public const float WuBreakDuration = WuLength * Motor.Dt;
         int wuTime;
         bool wuKicked;
         float wuLandX, wuLandY;
@@ -559,7 +560,7 @@ namespace Paws
             px=x; py=y;
             ForestTarget(); wuLandX=tx; wuLandY=ty;
             px=oldX; py=oldY;
-            Open(WuLength*Motor.Dt);
+            Open(WuBreakDuration);
             hint="护罩炸开！靠近按住 J 连抓";
             cue?.Invoke("bossHit",x,y+.72f,side,1);
         }

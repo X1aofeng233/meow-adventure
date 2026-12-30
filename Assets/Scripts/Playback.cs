@@ -143,7 +143,7 @@ public sealed partial class Adventure {
             else if(!g.won&&g.L==2&&g.b.WuShield&&g.b.WuDudReady&&!captured.Contains(key+"dud"))key+="dud";
             else if(!g.won&&g.L==2&&g.b.WuPush&&g.b.WuTrailCount>=1&&!captured.Contains(key+"launch"))key+="launch";
             else if(!g.won&&g.L==2&&g.b.WuPush&&g.b.WuTrailCount>=7&&!captured.Contains(key+"homing"))key+="homing";
-            else if(!g.won&&g.L==2&&g.b.WuSeconds>4.6f&&g.b.WuSeconds<=4.88f&&!captured.Contains(key+"broken"))key+="broken";
+            else if(!g.won&&g.L==2&&g.b.WuSeconds>Battle.WuBreakDuration-.4f&&g.b.WuSeconds<=Battle.WuBreakDuration-.12f&&!captured.Contains(key+"broken"))key+="broken";
             else if(!g.won&&g.L==2&&g.b.step=="PlungeAim"&&g.b.remaining<.58f&&!captured.Contains(key+"dive"))key+="dive";
             else if(!g.won&&g.L==2&&g.b.step=="AmbushTell"&&g.b.remaining<.85f&&!captured.Contains(key+"ambush"))key+="ambush";
             else if(!g.won&&g.L==4&&g.b.second&&g.b.FanLocked&&g.b.NeonFrame==42&&!captured.Contains(key+"cone"))key+="cone";

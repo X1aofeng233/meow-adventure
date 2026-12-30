@@ -89,6 +89,10 @@ public sealed partial class Game {
         }
         return true;
     }
+    void RememberBellOrigin(Foe f){
+        if(f.hasBellOrigin)return;
+        f.bellOriginX=f.x;f.bellOriginY=f.y;f.hasBellOrigin=true;
+    }
     bool Listen(Device d){
         bool found=false,changed=false;
         foreach(var f in foes){
@@ -102,7 +106,7 @@ public sealed partial class Game {
             if(Abs(f.push)>.001f||!BellPath(f,d))continue;
             // A push can interrupt a listener. Resume only the remaining
             // portion of this sound, without renewing the personal cooldown.
-            if(!same){f.heardBell=d;f.lureCooldown=5;}
+            if(!same){RememberBellOrigin(f);f.heardBell=d;f.lureCooldown=BellSeconds+1;}
             f.wind=f.charge=0;f.wait=d.a.tx;f.lure=d.cd;
             changed=found=true;
         }
@@ -118,13 +122,12 @@ public sealed partial class Game {
                 float offset=group.Length<2?0:(n/(group.Length-1f)-.5f)*1.04f;
                 var v=group[n];float goal=a.tx+offset;
                 if(Ground(tiles,goal,a.ty)!=null&&Clear(tiles,goal,a.ty)){
-                    if(!RefinementMap)v.lure+=(Abs(v.x-goal)-Abs(v.x-a.tx))/3;
                     v.wait=goal;
                 }
             }
         }
     }
-    public const float BellSeconds=4;
+    public const float BellSeconds=5;
     public void Ring(Device d){
         d.cd=RefinementMap?BellSeconds:1;var a=d.a;Fx("pull",p.x,p.y);Fx("bell",a.bx,a.by);
         bool found=false;
@@ -133,8 +136,9 @@ public sealed partial class Game {
             foreach(var f in foes){
                 if(f.Dead||f.Elite||Abs(f.y-a.ty)>.44f||Abs(f.x-a.tx)>9||!Sight(f.x,f.y+.32f,a.tx,a.ty+.32f))continue;
                 found=true;
-                f.lure=Abs(f.x-a.tx)/3+5;f.wait=a.tx;
-                if(f.wind>0||f.charge>0)f.lure+=f.wind+f.charge;
+                RememberBellOrigin(f);
+                if(f.lure<=0)f.lure=BellSeconds;
+                f.wait=a.tx;
             }
             if(found)SpreadAtBucket(d);
         }
@@ -146,7 +150,7 @@ public sealed partial class Game {
                 o.t=o.safe-(o.key=="press"?1:0);o.awake=o.on=true;o.iteration++;o.hits.Clear();
             }
         }
-        Sfx("铃铛引诱");Tell(found?(RefinementMap?"铃声吸引最多 4 秒":"铃响了 · 目标抵达后停留 5 秒"):backup?"备用线路已接通":RefinementMap?"铃响 4 秒 · 可推入敌人":"附近没有可引来的敌人",1.6f);
+        Sfx("铃铛引诱");Tell(found?"铃声结束后目标返回原位":backup?"备用线路已接通":RefinementMap?"铃响 5 秒 · 可推入敌人":"附近没有可引来的敌人",1.6f);
     }
     public void Devices(){
         foreach(var d in devices){

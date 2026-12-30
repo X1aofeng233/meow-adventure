@@ -55,6 +55,8 @@ public class Foe {
     public Node data;
     // A presentation sample only. The firing direction is still given by aim.
     public float lockX,lockY;
+    public bool hasBellOrigin;
+    public float bellOriginX,bellOriginY;
     public float x,y,vy,hp,max,rest,wind,charge,push,lure,wait,aim,sy,flash,stun,danger,respawn,forget;
     public bool escaping,avoidTraps;
     public float refuge,lureCooldown;
