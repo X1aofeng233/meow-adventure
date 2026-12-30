@@ -347,7 +347,7 @@ public sealed partial class WorldView {
             }
         }
         if(stunned){
-            float v=Clamp01(b.window/2.7f);
+            float v=Clamp01(b.window/b.NeonDuration);
             Halo(x,2.01f,1.74f,A(Gold,.86f));
             ArtAt("fx/paw",x,1.70f+.052f*Sin(t*8),.68f,0,t);
             Tag(x,2.82f,"J  "+b.window.ToString("0.0")+" s",Gold);

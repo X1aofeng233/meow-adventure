@@ -43,6 +43,9 @@ public class Store {
         else {
             int s=target>0?target:set[slot],q=target>0?run.quality[slot]:rank[slot];
             if(s==run.set[slot]&&q==run.quality[slot])return false;
+            // Keep the sold card tied to the transaction, even after reopening
+            // the shop or changing gear elsewhere. Refresh repopulates the slot.
+            if(target!=0){set[slot]=s;rank[slot]=q;}
             run.set[slot]=s;run.quality[slot]=q;special|=target!=0;
         }
         sold[item]=true;run.coins-=cost;return true;
@@ -53,6 +56,9 @@ public class Foe {
     // A presentation sample only. The firing direction is still given by aim.
     public float lockX,lockY;
     public float x,y,vy,hp,max,rest,wind,charge,push,lure,wait,aim,sy,flash,stun,danger,respawn,forget;
+    public bool escaping,avoidTraps;
+    public float refuge,lureCooldown;
+    public Device heardBell;
     public float alertedAt=-10,releasedAt=-10,hurtAt=-10,blockedAt=-10,defeatedAt=-10;
     public int face=-1,hit,action;
     public bool aware,shooting,moving,pushed,knocked,tagged,fromSuper;
@@ -105,9 +111,13 @@ public class Device {
     void Cycle(float warning,float live,float recovery,float idle,float width,float height){
         warn=warning;active=live;reset=recovery;safe=idle;w=width;h=height;
     }
+    // Only the factory and neon levels use solid, impact-only presses.
+    public Tile pressBlock;
+    public const float PressHeight=.72f;
+    public float HitHalfWidth=>w*.5f+.18f;
     public bool Covers(float px,float py){
         if(key=="pulse")return (px-x)*(px-x)+(py-y)*(py-y)<=4.001f;
-        return Abs(px-x)<w*.5f+.18f&&py<y+h&&py+.5f>y;
+        return Abs(px-x)<HitHalfWidth&&py<y+h&&py+.5f>y;
     }
     public bool Usable=>key=="door"||key=="bell"||key=="rope"||key=="pipe"&&!a.exitOnly||key=="portal"||key=="shop"||key=="guide";
 }

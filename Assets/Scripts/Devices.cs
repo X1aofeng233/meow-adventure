@@ -24,7 +24,8 @@ public sealed partial class Game {
     }
     public bool Danger(float x,float y,float lead){
         foreach(var d in devices)if(d.Period>0&&d.Covers(x,y)&&
-            (d.phase==2||d.t+lead>=d.safe+d.warn&&d.t<d.safe+d.warn+d.active))return true;
+            (d.pressBlock!=null ? d.t<d.safe+d.warn&&d.t+lead>=d.safe+d.warn :
+             d.phase==2||d.t+lead>=d.safe+d.warn&&d.t<d.safe+d.warn+d.active))return true;
         return false;
     }
     public bool Powered(Device d){
@@ -75,25 +76,67 @@ public sealed partial class Game {
                 bucket.on=d.on=d.used=true;bucket.fall=1;Fx("pull",p.x,p.y);Tell("落桶！离开标记区",1);break;
         }
     }
-    public void Ring(Device d){
-        d.cd=1;var a=d.a;Fx("pull",p.x,p.y);Fx("bell",a.bx,a.by);
-        bool found=false;
-        foreach(var f in foes){
-            if(f.Dead||f.Elite||Abs(f.y-a.ty)>.44f||Abs(f.x-a.tx)>9||!Sight(f.x,f.y+.32f,a.tx,a.ty+.32f))continue;
-            found=true;f.lure=Abs(f.x-a.tx)/3+5;f.wait=a.tx;
-            if(f.wind>0||f.charge>0)f.lure+=f.wind+f.charge;
+    // Sound reaches both the pull switch and the landing point. Never guide
+    // a grounded enemy over a gap, even if the target is visible.
+    bool BellPath(Foe f,Device d){
+        var a=d.a;
+        if(Abs(f.y-a.ty)>.44f||Abs(f.x-a.tx)>Max(9,Abs(d.x-a.tx)+1.21f)
+            ||Ground(tiles,f.x,f.y,.03f,.008f)==null||!Sight(f.x,f.y+.32f,a.tx,a.ty+.32f))return false;
+        int steps=(int)Ceiling(Abs(a.tx-f.x)/.1f);
+        for(int i=1;i<=steps;i++){
+            float x=f.x+(a.tx-f.x)*i/steps;
+            if(Ground(tiles,x,f.y,.03f)==null||!Clear(tiles,x,f.y,.29f,.72f)||ShopBlocks(f,x))return false;
         }
+        return true;
+    }
+    bool Listen(Device d){
+        bool found=false,changed=false;
+        foreach(var f in foes){
+            bool same=f.heardBell==d;
+            if(d.cd<=0||f.Dead||f.escaping){
+                if(same){f.heardBell=null;f.lure=0;}
+                continue;
+            }
+            if(f.Elite||f.data.tutorial||(!same&&f.lureCooldown>0))continue;
+            if(same&&f.lure>0){found=true;continue;}
+            if(Abs(f.push)>.001f||!BellPath(f,d))continue;
+            // A push can interrupt a listener. Resume only the remaining
+            // portion of this sound, without renewing the personal cooldown.
+            if(!same){f.heardBell=d;f.lureCooldown=5;}
+            f.wind=f.charge=0;f.wait=d.a.tx;f.lure=d.cd;
+            changed=found=true;
+        }
+        if(changed)SpreadAtBucket(d);
+        return found;
+    }
+    void SpreadAtBucket(Device d){
+        var a=d.a;
         // Split the crowd only inside a bucket footprint. Keep the trigger, radius and damage identical.
-        if(found&&devices.Exists(o=>o.key=="barrel"&&!o.used&&Abs(o.x-a.tx)<.1f&&Abs(o.y-a.ty)<.1f)){
-            var group=foes.Where(v=>!v.Dead&&v.lure>0&&Abs(v.wait-a.tx)<.01f&&Abs(v.y-a.ty)<.44f).OrderBy(v=>v.x).ToArray();
+        if(devices.Exists(o=>o.key=="barrel"&&!o.used&&Abs(o.x-a.tx)<.1f&&Abs(o.y-a.ty)<.1f)){
+            var group=foes.Where(v=>!v.Dead&&v.lure>0&&(RefinementMap?v.heardBell==d:Abs(v.wait-a.tx)<.01f)&&Abs(v.y-a.ty)<.44f).OrderBy(v=>v.x).ToArray();
             for(int n=0;n<group.Length;n++){
                 float offset=group.Length<2?0:(n/(group.Length-1f)-.5f)*1.04f;
                 var v=group[n];float goal=a.tx+offset;
                 if(Ground(tiles,goal,a.ty)!=null&&Clear(tiles,goal,a.ty)){
-                    v.lure+=(Abs(v.x-goal)-Abs(v.x-a.tx))/3;
+                    if(!RefinementMap)v.lure+=(Abs(v.x-goal)-Abs(v.x-a.tx))/3;
                     v.wait=goal;
                 }
             }
+        }
+    }
+    public const float BellSeconds=4;
+    public void Ring(Device d){
+        d.cd=RefinementMap?BellSeconds:1;var a=d.a;Fx("pull",p.x,p.y);Fx("bell",a.bx,a.by);
+        bool found=false;
+        if(RefinementMap)found=Listen(d);
+        else{
+            foreach(var f in foes){
+                if(f.Dead||f.Elite||Abs(f.y-a.ty)>.44f||Abs(f.x-a.tx)>9||!Sight(f.x,f.y+.32f,a.tx,a.ty+.32f))continue;
+                found=true;
+                f.lure=Abs(f.x-a.tx)/3+5;f.wait=a.tx;
+                if(f.wind>0||f.charge>0)f.lure+=f.wind+f.charge;
+            }
+            if(found)SpreadAtBucket(d);
         }
         bool backup=false;
         foreach(var o in devices){
@@ -103,11 +146,19 @@ public sealed partial class Game {
                 o.t=o.safe-(o.key=="press"?1:0);o.awake=o.on=true;o.iteration++;o.hits.Clear();
             }
         }
-        Sfx("铃铛引诱");Tell(found?"铃响了 · 目标抵达后停留 5 秒":backup?"备用线路已接通":"附近没有可引来的敌人",1.6f);
+        Sfx("铃铛引诱");Tell(found?(RefinementMap?"铃声吸引最多 4 秒":"铃响了 · 目标抵达后停留 5 秒"):backup?"备用线路已接通":RefinementMap?"铃响 4 秒 · 可推入敌人":"附近没有可引来的敌人",1.6f);
     }
     public void Devices(){
         foreach(var d in devices){
             if(d.used)continue;
+            if(RefinementMap&&d.key=="bell"){
+                if(d.cd>0){
+                    d.cd-=Dt;
+                    if(d.cd<.0001f)d.cd=0;
+                    Listen(d);
+                }
+                continue;
+            }
             d.cd-=Dt;
             if(d.Period>0){
                 if(Abs(p.x-d.x)<10&&Abs(p.y-d.y)<7)d.awake=true;
@@ -119,11 +170,14 @@ public sealed partial class Game {
                 d.phase=t<0?0:t<d.warn?1:t<d.warn+d.active?2:3;
                 if(d.phase==2&&lastPhase!=2&&d.key=="press")Fx("impact",d.x,d.y,1,d.w);
                 if(d.key=="gear")d.x=d.a.x+(d.iteration%2==0?1:-1)*(Motor.Clamp((t-d.warn)/d.active,0,1)*2-1)*(d.a.travel>0?d.a.travel:3);
-                if(d.phase!=2)continue;
-                if(d.Covers(p.x,p.y)&&d.playerHit!=d.iteration){
-                    d.playerHit=d.iteration;Hurt(d.a.name);
+                // Damage once on impact, never on contact with a resting head.
+                if(d.phase!=2||d.pressBlock!=null&&lastPhase==2)continue;
+                if((d.Covers(p.x,p.y)||d.pressBlock!=null&&Abs(p.x-d.x)<d.w*.5f+Radius&&
+                    p.y<d.y+d.h&&p.y+Height>d.y)&&d.playerHit!=d.iteration){
+                    d.playerHit=d.iteration;
+                    if(d.Covers(p.x,p.y))Hurt(d.a.name);
                     if(r.hp<=0)return;
-                    if(d.key=="press"&&stun>0){
+                    if(d.key=="press"&&(stun>0||d.pressBlock!=null)){
                         float nx=d.x+(p.x<d.x?-1:1)*1.67f;
                         if(Clear(tiles,nx,d.y)&&Ground(tiles,nx,d.y)!=null)p.Place(nx,d.y,Ground(tiles,nx,d.y));
                     }
@@ -132,6 +186,7 @@ public sealed partial class Game {
                     f.hp-=f.max*.5f;f.flash=.15f;f.hurtAt=sceneTime;f.danger=.50f;
                     Fx("half",f.x,f.y+1.08f);
                     if(f.hp<=0)Defeat(f,d.key,f.pushed&&f.fromSuper);
+                    else if(RefinementMap)Retreat(f);
                 }
                 continue;
             }
