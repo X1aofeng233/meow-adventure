@@ -1,0 +1,61 @@
+PASS L3 L3-main-v2-v14 L3-main-v2-v16 returned=28.70
+PASS L3 L3-main-v2-v27 L3-main-v2-v31 returned=43.17
+PASS L3 L3-main-v2-v38 L3-main-v2-v41 returned=62.10
+PASS L3 L3-main-v2-v55 L3-main-v2-v58 returned=46.45
+PASS L3 L3-main-v2-v70 L3-main-v2-v72 returned=78.30
+PASS L3 L3-main-v2-v78 L3-main-v2-v81 returned=84.60
+PASS L4 L4-main-v2-v11 L4-main-v2-v101 returned=15.70
+PASS L4 L4-main-v2-v27 L4-main-v2-v104 returned=49.20
+PASS L4 L4-main-v2-v53 L4-main-v2-v110 returned=91.95
+PASS L4 L4-main-v2-v53 L4-main-v2-v111 returned=98.29
+PASS L4 L4-main-v2-v80 L4-main-v2-v116 returned=131.43
+PASS L5 L5-main-v2-v95 L5-main-v2-v110 returned=32.08
+PASS L5 L5-main-v2-v96 L5-main-v2-v115 returned=57.90
+PASS L5 L5-main-v2-v96 L5-main-v2-v116 returned=56.50
+PASS L5 L5-main-v2-v97 hB-_MoTDMhx_JvLB4yuu-35 returned=119.23
+PASS L5 L5-main-v2-v97 L5-main-v2-v119 returned=108.45
+PASS L5 L5-main-v2-v98 L5-main-v2-v123 returned=151.95
+PASS L5 L5-main-v2-v98 L5-main-v2-v124 returned=145.70
+TRAP electric 3.445 6.3
+TRAP electric 16.645 10.5
+TRAP electric 7.445 2.1
+TRAP electric 17.445 2.1
+TRAP electric 23.445 6.3
+TRAP electric 31.045 11.5
+TRAP electric 33.845 11.5
+TRAP electric 36.645 11.5
+TRAP electric 58.645 5.7
+TRAP electric 58.645 10.54
+TRAP electric 67.045 6.37
+TRAP electric 95.245 6.3
+TRAP electric 81.645 8.4
+TRAP gear 101.8838 12.6
+TRAP gear 107.4838 2.1
+TRAP press 129.85 6.3
+TRAP electric 128.445 10.5
+TRAP electric 131.245 10.5
+TRAP electric 134.045 10.5
+TRAP electric 158.7786 6.205
+TRAP gear 141.4838 4.0574
+TRAP gear 141.4838 8.2
+TRAP gear 151.8838 8.4
+TRAP gear 152.2838 4.2
+TRAP electric 146.645 6.3
+TRAP electric 113.045 12.1
+TRAP electric 115.845 12.1
+TRAP electric 118.645 12.1
+TRAP gear 71.4838 8.6
+TRAP electric 8.6 8.4
+TRAP electric 51.65 8.4
+TRAP gear 46.35 4.2
+TRAP gear 77.4 4.2
+TRAP gear 92.8 2.1
+TRAP electric 127.825 2.1
+TRAP press 41.05 4.2
+TRAP press 114.25 4.2
+BELL4 L4-main-v2-v80 goal=127.825,2.1
+REFUGE x=127.825 safe=129.72499 origin=131.435
+PASS fourth bell electrical retreat and return
+PASS tie origin direction -1
+PASS tie origin direction 1
+PASS legacy ordering without same-height origin
