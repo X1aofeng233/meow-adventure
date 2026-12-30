@@ -19,7 +19,7 @@ public sealed partial class Adventure {
                 return g.CanWakeCore?Tr("按 E 唤醒九命核心","Press E to wake the core"):
                     Tr("靠近中央的九命核心","Approach the core in the center");
             }
-            if(g.trialTime>0)return Tr("试招中 · 结束后恢复状态","Practice · Your stats will be restored");
+            if(g.trialTime>0)return Tr("试招中 · E 提前结束","Practice · E to finish early");
             if(g.NeedShard){
                 if(g.DropAge<Game.Touchdown)return Tr("守护者已败退","Guardian defeated");
                 if(g.L==2 && g.p.y<g.ShardY-1.05f)
@@ -321,6 +321,9 @@ public sealed partial class Adventure {
             "尚未获得这枚信物"=>"Skill still locked",
             "冷却中" or "技能冷却中"=>"On cooldown",
             "能量不足"=>"Not enough energy",
+            "请落地后再试招"=>"Land before trying this skill.",
+            "上方空间不足"=>"Not enough room to jump.",
+            "商店保护区挡住了推击，请向外推"=>"Blocked! Push away from the shop.",
             "当前姿态无法施放"=>"Cannot use this move right now",
             "举盾中 · 等冲锋结束或按 K 推"=>"Shield up. Wait for the charge or push with K.",
             "缺少八片，请恢复上一入口"=>"Eight shards required. Reload your checkpoint.",

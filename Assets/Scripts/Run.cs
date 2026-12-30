@@ -25,6 +25,7 @@ public class Store {
     public int[] set=new int[3],rank=new int[3];
     public bool[] sold=new bool[6];
     public bool special,free;
+    public int freeSlot=-1;
     public int rolls;
     Random rng;
     Run run;
@@ -34,15 +35,39 @@ public class Store {
         if(rolls>=2||run.coins<4*(1+rolls)||free)return false;
         run.coins-=4*(++rolls);Fill();return true;
     }
-    public int Price(int item,int target=0)=>free?0:item<3?Prices[item]:Prices[3+(target==0?rank[item-3]:run.quality[item-3])];
+    public enum Refusal { None, Invalid, Sold, Full, Equipped, Used, Poor }
+    public (int set,int rank) Offer(int item,int target){
+        if(item<3||item>=6||target<0||target>5)return (0,0);
+        int slot=item-3;
+        return target!=0&&!sold[item]?(target,run.quality[slot]):(set[slot],rank[slot]);
+    }
+    public int Price(int item,int target=0){
+        if(item<0||item>=6||target<0||target>5||item<3&&target!=0)return -1;
+        if(free)return item>=3&&item-3==freeSlot&&target==0?0:-1;
+        if(item<3)return Prices[item];
+        int q=Offer(item,target).rank;
+        return q>=0&&q<4?Prices[3+q]:-1;
+    }
+    public Refusal Check(int item,int target=0){
+        int cost=Price(item,target);
+        if(cost<0||run.hp<=0)return Refusal.Invalid;
+        if(sold[item])return Refusal.Sold;
+        if(target!=0&&special)return Refusal.Used;
+        if(item<3){
+            if(run.hp>=9)return Refusal.Full;
+        }else{
+            var (s,q)=Offer(item,target);
+            if(s<1||s>5||q<0||q>3)return Refusal.Invalid;
+            if(run.set[item-3]==s&&run.quality[item-3]==q)return Refusal.Equipped;
+        }
+        return run.coins<cost?Refusal.Poor:Refusal.None;
+    }
     public bool Buy(int item,int target=0){
-        if(item<0||item>5||sold[item]||target<0||target>5||(target!=0&&(special||item<3||free)))return false;
+        if(Check(item,target)!=Refusal.None)return false;
         int slot=item-3,cost=Price(item,target);
-        if(run.coins<cost)return false;
-        if(item<3){if(run.hp==9||run.hp<=0)return false;run.hp=Min(9,run.hp+Heal[item]);}
+        if(item<3)run.hp=Min(9,run.hp+Heal[item]);
         else {
-            int s=target>0?target:set[slot],q=target>0?run.quality[slot]:rank[slot];
-            if(s==run.set[slot]&&q==run.quality[slot])return false;
+            var (s,q)=Offer(item,target);
             // Keep the sold card tied to the transaction, even after reopening
             // the shop or changing gear elsewhere. Refresh repopulates the slot.
             if(target!=0){set[slot]=s;rank[slot]=q;}
@@ -63,7 +88,7 @@ public class Foe {
     public Device heardBell;
     public float alertedAt=-10,releasedAt=-10,hurtAt=-10,blockedAt=-10,defeatedAt=-10;
     public int face=-1,hit,action;
-    public bool aware,shooting,moving,pushed,knocked,tagged,fromSuper;
+    public bool aware,shooting,moving,pushed,kicked,knocked,tagged,fromSuper;
     public bool Elite=>data.type==4;
     public bool Shield=>data.type==3&&rest<=0&&stun<=0;
     public bool Dead=>hp<=0;
@@ -113,7 +138,7 @@ public class Device {
     void Cycle(float warning,float live,float recovery,float idle,float width,float height){
         warn=warning;active=live;reset=recovery;safe=idle;w=width;h=height;
     }
-    // Only the factory and neon levels use solid, impact-only presses.
+    // Temporary player collision while the press is down.
     public Tile pressBlock;
     public const float PressHeight=.72f;
     public float HitHalfWidth=>w*.5f+.18f;

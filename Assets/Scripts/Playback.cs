@@ -63,7 +63,10 @@ public sealed partial class Adventure {
             if(cmd.StartsWith("SEED ")){replaySeed=int.Parse(cmd.Substring(5));MenuKey(KeyCode.E);CheckEntry();}
             else if(cmd.StartsWith("BUY ")){int item=int.Parse(cmd.Substring(4));
                 if(g.store==null||g.page!=Page.Store)throw new Exception("No store at "+stepIndex);
-                for(int count=0;count<6&&selection!=item;count++)MenuKey(KeyCode.DownArrow);
+                if(item<0||item>=6)throw new Exception("Invalid item at "+stepIndex);
+                if(selection/3!=item/3)MenuKey(item<3?KeyCode.LeftArrow:KeyCode.RightArrow);
+                for(int count=0;count<3&&selection!=item;count++)MenuKey(KeyCode.DownArrow);
+                if(selection!=item)throw new Exception("Navigation failed at "+stepIndex);
                 MenuKey(KeyCode.E);MenuKey(KeyCode.E);
                 if(!g.store.sold[item])throw new Exception("Rejected sale "+stepIndex);}
             else if(cmd=="CLOSE"){MenuKey(KeyCode.Escape);}

@@ -23,7 +23,6 @@ public sealed partial class Game {
         // impacts and shield resets outside the player's audible range.
         if(Abs(p.x-x)<=9.6f&&Abs(p.y-y)<=5.4f)Sfx(cue);
     }
-    bool RefinementMap=>L==3||L==4;
     bool TrapAt(float x,float y){
         foreach(var d in devices)if(d.Period>0&&!d.used&&d.Covers(x,y))return true;
         return false;
@@ -33,7 +32,7 @@ public sealed partial class Game {
     bool ShopBlocks(Foe f,float next)=>ShopBlocks(f.x,f.y,next);
     internal bool ShopBlocks(float current,float y,float next){
         foreach(var d in devices)if(d.key=="shop"&&Abs(y-d.y)<1&&Abs(next-d.x)<1.8f&&
-            Abs(next-d.x)<Abs(current-d.x))return true;
+            (current-d.x)*(next-current)<0)return true;
         return false;
     }
     // Search both ways along continuous ground. A dormant hazard is not a refuge.
@@ -52,7 +51,7 @@ public sealed partial class Game {
                 if(side<0?!leftOpen:!rightOpen)continue;
                 float x=f.x+side*n*.10f;
                 if(Ground(tiles,x,f.y,.03f)==null||!Clear(tiles,x,f.y,.29f,.72f)||ShopBlocks(f,x)){
-                    if(float.IsNaN(ledge)&&Ground(tiles,x,f.y,.03f)==null&&SafeLanding(x,f.y))ledge=x;
+                    if(float.IsNaN(ledge)&&!ShopBlocks(f,x)&&Ground(tiles,x,f.y,.03f)==null&&SafeLanding(x,f.y))ledge=x;
                     if(side<0)leftOpen=false;else rightOpen=false;
                     continue;
                 }
@@ -70,13 +69,17 @@ public sealed partial class Game {
         if(floor==null||x-floor.x<.29f||floor.x2-x<.29f||y-floor.y>5)return false;
         for(float h=y;h>floor.y;h-=.1f)
             if(!Clear(tiles,x,h,.29f,.72f))return false;
+        foreach(var d in devices)if(d.key=="shop"&&Abs(floor.y-d.y)<1&&Abs(x-d.x)<1.8f)return false;
         return Clear(tiles,x,floor.y,.29f,.72f)&&!TrapAt(x,floor.y);
     }
     bool Walk(Foe f,float dx,bool canFall=false){
         float next=f.x+dx;
         if(!Clear(tiles,next,f.y,.29f,.72f))return false;
-        // As in V4, forced displacement may cross the merchant in either direction.
-        if(!canFall&&ShopBlocks(f,next))return false;
+        // Falling and shop entry are separate permissions. A trapped foe can always move out.
+        if(ShopBlocks(f,next)){
+            if(canFall&&f.kicked&&Abs(f.push)>.001f)Tell("商店保护区挡住了推击，请向外推",1.5f);
+            return false;
+        }
         if(f.avoidTraps&&!canFall&&!f.escaping&&f.lure<=0&&TrapAt(next,f.y)&&!TrapAt(f.x,f.y))return false;
         if(Ground(tiles,next,f.y,.03f)==null&&(!canFall||f.Elite))return false;
         f.x=next;f.moving=true;return true;
@@ -100,9 +103,7 @@ public sealed partial class Game {
                 if(f.respawn>0&&(f.respawn-=Dt)<=0){f.x=f.data.x;f.y=f.data.y;f.hp=f.max;f.tagged=f.escaping=f.avoidTraps=false;f.heardBell=null;f.lure=f.lureCooldown=0;f.vy=f.push=0;}
                 continue;
             }
-            if(RefinementMap){
-                f.lureCooldown=Max(0,f.lureCooldown-Dt);
-            }
+            f.lureCooldown=Max(0,f.lureCooldown-Dt);
             f.lure=Max(0,f.lure-Dt);
             if(f.lure<.0001f)f.lure=0;
             f.moving=false;f.danger-=Dt;f.flash-=Dt;f.stun-=Dt;f.rest-=Dt;
@@ -125,6 +126,7 @@ public sealed partial class Game {
             if(Abs(f.push)>.001f)continue;
             if(f.escaping){
                 float dx=Motor.Clamp(f.refuge-f.x,-.10f,.10f);
+                if(Abs(dx)<.001f){f.escaping=false;continue;}
                 f.face=Sign(dx);
                 bool stepOff=Ground(tiles,f.x+dx,f.y,.03f)==null&&SafeLanding(f.x+dx,f.y);
                 if(!Walk(f,dx,stepOff)||Abs(f.x-f.refuge)<.001f){
@@ -135,23 +137,33 @@ public sealed partial class Game {
                 continue;
             }
             if(f.data.tutorial||f.stun>0)continue;
+            // Keep the first level's reaction and recovery windows intact.
+            // Elsewhere, losing sight during windup or recovery counts toward the same timeout.
+            int type=f.AttackType(L);
+            bool ranged=type==1||type==2&&(Abs(dist)>=2.2f||Abs(dy)>.7f||Abs(dist)>1.6f&&f.shooting);
+            float range=(ranged?8:type==3?5:6)*(f.Elite?1.2f:1);
+            bool visible=Abs(dist)<=range&&Abs(dy)<=(ranged?(L>=4?2.45f:3.2f):.65f)&&Sight(f.x,f.y+.4f,p.x,p.y+.3f);
+            if(L!=1||f.rest<=0&&introGuide==null&&f.charge<=0&&f.wind<=0&&f.lure<=0&&!f.hasBellOrigin){
+                f.forget=visible?0:f.forget+Dt;
+                if(f.forget>2)f.aware=false;
+            }
             if(f.charge>0){
                 f.charge-=Dt;
                 if(!Walk(f,f.face*.20f))f.charge=0;
-                if(Abs(dist)<.8f&&Abs(dy)<.68f)Hurt("盾兵冲锋");
+                if(Abs(dist)<.8f&&Abs(dy)<.68f&&Sight(f.x,f.y+.4f,p.x,p.y+.3f))Hurt("盾兵冲锋");
                 if(f.charge<=.0001f){
                     f.charge=0;f.rest=1.8f;
                     FoeSound("盾兵垂盾",f.x,f.y);
                 }
                 continue;
             }
-            int type=f.AttackType(L);
             if(f.wind>0){
                 bool tracking=f.wind>f.LockTime;
                 f.wind-=Dt;
-                if(f.wind>f.LockTime){
+                if(tracking){
                     f.face=dist>=0?1:-1;f.aim=(float)Atan2(dy-.1f,dist);
-                }else if(tracking){
+                }
+                if(tracking&&f.wind<=f.LockTime){
                     f.lockX=p.x;f.lockY=p.y+.3f;
                     FoeSound("锁定方向",f.x,f.y);
                 }
@@ -164,7 +176,7 @@ public sealed partial class Game {
                         FoeSound("敌方远射",f.x,f.y);
                     }else{
                         FoeSound(f.Elite?"J3_扑爪":type==2?"J2_挑爪":"J1_挥爪",f.x,f.y);
-                        if(dist*f.face>=-.18f&&Abs(dist)<=(type==2?2.2f:1.6f)&&Abs(dy)<.7f)Hurt("近身爪击");
+                        if(dist*f.face>=-.18f&&Abs(dist)<=(type==2?2.2f:1.6f)&&Abs(dy)<.7f&&Sight(f.x,f.y+.4f,p.x,p.y+.3f))Hurt("近身爪击");
                     }
                     f.rest=(f.shooting?.95f:.75f)*(f.Elite?.75f:1);
                 }
@@ -184,14 +196,10 @@ public sealed partial class Game {
                 f.hasBellOrigin=false;
             }
             if(f.rest>0||introGuide!=null)continue;
-            bool ranged=type==1||type==2&&(Abs(dist)>=2.2f||Abs(dy)>.7f||Abs(dist)>1.6f&&f.shooting);
-            float range=(ranged?8:type==3?5:6)*(f.Elite?1.2f:1);
-            if(Abs(dist)>range||Abs(dy)>(ranged?(L>=4?2.45f:3.2f):.65f)||!Sight(f.x,f.y+.4f,p.x,p.y+.3f)){
-                f.forget+=Dt;
-                if(f.forget>2){f.aware=false;if(Abs(f.data.y-f.y)<.1f&&Abs(f.x-f.data.x)>.07f)Walk(f,Sign(f.data.x-f.x)*.046f);}
+            if(!visible){
+                if(f.forget>2&&Abs(f.data.y-f.y)<.1f&&Abs(f.x-f.data.x)>.07f)Walk(f,Sign(f.data.x-f.x)*.046f);
                 continue;
             }
-            f.forget=0;
             if(!f.aware){
                 f.aware=true;f.rest=L==1&&f.data.x<41?1.5f:f.Elite?.15f:.3f;
                 f.alertedAt=sceneTime;f.releasedAt=-10;

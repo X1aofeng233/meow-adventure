@@ -41,12 +41,16 @@ public sealed partial class Adventure {
     string ShopArt(int item,int set)=>item<3?catnipArt[item]:"Q0"+set+"-"+"HNT"[item-3];
     string Equipment(int i)=>ShopSlot(i)+"    "+(g.r.set[i]==0?"—":ShopRank(g.r.quality[i])+" "+ShopSet(g.r.set[i]));
 
-    // A targeted purchase keeps the equipped quality, just as Store.Buy does.
-    (int set,int rank) Offer(int item){
-        if(item<3)return (0,0);
-        int slot=item-3;
-        return goal>0&&!g.store.sold[item]?(goal,g.r.quality[slot]):(g.store.set[slot],g.store.rank[slot]);
-    }
+    (int set,int rank) Offer(int item)=>g.store.Offer(item,goal);
+    string ShopReason(Store.Refusal reason)=>reason switch {
+        Store.Refusal.None=>"",
+        Store.Refusal.Full=>Tr("生命已满","Full health"),
+        Store.Refusal.Sold=>Tr("已售罄","Sold out"),
+        Store.Refusal.Equipped=>Tr("已装备同款","Already equipped"),
+        Store.Refusal.Poor=>Tr("余额不足","Not enough coins"),
+        Store.Refusal.Used=>Tr("定向次数已用完","Set pick used"),
+        _=>Tr("商品或套装无效","Invalid item or set")
+    };
     // Match Combat.Player: the two recovery reductions are fixed times.
     // Positive magnitudes are beneficial, including reductions in cost or time.
     static readonly float[,] gearBase={
@@ -75,15 +79,15 @@ public sealed partial class Adventure {
         var (set,rank)=Offer(item);
         string id="goods"+item;
         bool chosen=item==selection,sold=g.store.sold[item];
-        if(!sold)Hit(id,x,y,282,82,KeyCode.E,item);
-        Ui("card_"+State(id,chosen,sold),x,y,282,82);
+        Hit(id,x,y,282,82,KeyCode.None,item);
+        Ui("card_"+State(id,chosen,sold&&hoverId!=id),x,y,282,82);
         if(chosen)Ui("notch",x-9,y+29,22,21);
         Picture(ShopArt(item,set),x+17,y+13,54,54,sold?.4f:1);
         Text((item<3?"":ShopSlot(item-3)+" · ")+ShopName(item,set),x+80,y+8,195,31,item<3?21:17,sold?Grey:chosen?Gold:Paper,0,true);
         if(sold)Text(Tr("已售出","Sold"),x+84,y+39,82,27,18,Grey);
         else{
             Picture("fish",x+85,y+42,21,21);
-            Text(""+g.store.Price(item,goal),x+114,y+38,49,29,20,Gold,0,true);
+            Text(""+g.store.Price(item,item<3?0:goal),x+114,y+38,49,29,20,Gold,0,true);
         }
         Text(item<3?"+"+Store.Heal[item]+" HP":ShopRank(rank),x+161,y+38,102,29,18,
             sold?Grey:item<3?Aqua:rankInk[rank],1,true);
@@ -135,18 +139,13 @@ public sealed partial class Adventure {
             Text(effect,x+36,y+279,396,29,16,loses?Red:count==3?Aqua:Grey);
         }
         Rule(x+33,y+315,402);
-        string total=s.free?Tr("免费换装","Free to equip"):r.coins<cost?Tr("还差 ","Need ")+(cost-r.coins)+Tr(" 枚鱼干币"," more coins"):
+        string total=s.free?Tr("免费换装","Free to equip"):r.coins<cost?Tr("价格 ","Price ")+cost+Tr("  ·  还差 ","  ·  Short ")+(cost-r.coins):
             Tr("购买后   ","Balance   ")+r.coins+"  −  "+cost+"  =  "+(r.coins-cost);
         Text(s.sold[i]?Tr("已售出","Sold"):total,x+34,y+323,400,50,23,r.coins<cost&&!s.sold[i]?Red:Gold,-1,true);
     }
     void Shop(){
         var s=g.store;var r=g.r;
-        var (set,rank)=Offer(selection);
-        int slot=selection-3;
-        string reason=s.sold[selection]?Tr("已售出","Sold"):
-            slot<0&&r.hp>=9?Tr("生命已满","Full health"):
-            slot>=0&&r.set[slot]==set&&r.quality[slot]==rank?Tr("已装备同款","Already equipped"):
-            r.coins<s.Price(selection,goal)?Tr("余额不足","Not enough coins"):"";
+        string reason=ShopReason(s.Check(selection,goal));
         // The modal owns the hit targets, so the item cannot change during confirmation.
         if(purchase||s.free){
             string title=!purchase?Tr("发现饰品","Gear found"):s.free?Tr("确认换装","Equip gear?"):Tr("确认购买","Confirm purchase");
@@ -175,8 +174,11 @@ public sealed partial class Adventure {
         ShopAction("target",s.special?Tr("定向已用","Pick used"):"Tab  "+(goal==0?Tr("定向选购","Pick a set"):ShopSet(goal)),
             274,507,194,KeyCode.Tab,!s.special);
         ShopAction("buy",reason==""?Tr("E  购买","E  Buy"):reason,476,507,210,KeyCode.E,reason=="",true);
-        Text(s.special?Tr("本店定向购买次数已用完","Set pick used at this shop"):Tr("每店可定向购买一件装备","One set pick per shop"),108,578,578,33,18,Grey,-1);
-        Text(Tr("↑ ↓  选择     ← →  换套     Esc  返回","↑ ↓  Select     ← →  Set     Esc  Back"),703,578,466,33,17,Grey,-1);
+        Text(s.special?Tr("本店定向购买次数已用完","Set pick used at this shop"):Tr("每店可定向购买一件装备","One set pick per shop"),108,577,490,33,18,Grey,-1);
+        Text(Tr("WASD / 方向键  选择商品     E  购买     R  刷新     Esc  返回",
+            "WASD / Arrows: Select    E: Buy    R: Restock    Esc: Back"),605,573,468,20,16,Grey,-1);
+        Text(Tr("Tab  切换套装     Shift + Tab  反向切换",
+            "Tab: Change Set    Shift + Tab: Previous Set"),605,594,468,20,16,Grey,-1);
     }
 }
 }

@@ -68,7 +68,7 @@ public sealed partial class Game {
         // Add lowered heads only for player movement. They cannot become
         // permanent platforms or alter enemy sight and projectile paths.
         int terrainCount=tiles.Count;
-        if(RefinementMap&&b==null)foreach(var d in devices)
+        if(b==null)foreach(var d in devices)
             if(d.pressBlock!=null&&d.phase==2&&!d.used)tiles.Add(d.pressBlock);
         try{p.Step(tiles,k,vines,forced,glide>0,autoGrabVines:L==2);}
         finally{if(tiles.Count>terrainCount)tiles.RemoveRange(terrainCount,tiles.Count-terrainCount);}
@@ -108,20 +108,22 @@ public sealed partial class Game {
             else {if(act=="dash")p.vx=0;act="";}
         }
     }
-    public void Cast(int skill){
+    public bool Cast(int skill){
         int i=skill-1;
-        if(skill>r.unlocked||skill>4){Tell("尚未获得这枚信物");return;}
-        if(r.cd[i]>0||r.energy<r.Cost(i)){Tell(r.cd[i]>0?"技能冷却中":"能量不足");return;}
+        if(skill<1||skill>r.unlocked||skill>4){Tell("尚未获得这枚信物");return false;}
+        if(r.cd[i]>0||r.energy<r.Cost(i)){Tell(r.cd[i]>0?"技能冷却中":"能量不足");return false;}
         if(skill==1&&p.airDash&&p.floor==null||skill==2&&p.floor==null||skill==3&&(p.airGlide||p.floor!=null)){
-            Tell("当前姿态无法施放");return;
+            Tell("当前姿态无法施放");return false;
         }
         r.energy-=r.Cost(i);r.cd[i]=r.Cool(i);
         if(skill==1){Begin("dash",.24f,"探爪冲刺");invul=Max(invul,.24f);slide=4/.24f;p.airDash=p.floor==null;}
         if(skill==2)Begin("slam",.7f,"掌心蓄力");
         if(skill==3){glide=3;p.airGlide=true;Sfx("夜枭滑翔");}
         if(skill==4)Begin("hiss",.3f,"圆头哈气");
+        return true;
     }
     void Hit(float reach,float damage,float push,bool claw,bool radial=false){
+        if(trialTime>0)return;
         float amp=act=="roll"?1:scale;
         if(L==5&&b!=null&&!b.landed&&!won){
             if((damage>0||act=="kick")&&b.HitNova(p.x,p.y,radial?0:dir,reach)){
@@ -172,7 +174,7 @@ public sealed partial class Game {
             if(f.Elite)shove=Min(shove,act=="hiss"?.8f:.5f);
             if(act=="slam")f.stun=f.Elite?.35f:1.5f;
             if(!claw&&act!="roll"){f.wind=f.lure=0;f.stun=Max(f.stun,.22f);}
-            if(shove>0){f.push=(act=="hiss"&&dx<0?-1:act=="hiss"?1:dir)*shove;f.sy=shove/10;f.fromSuper=powered;f.pushed=true;}
+            if(shove>0){f.push=(act=="hiss"&&dx<0?-1:act=="hiss"?1:dir)*shove;f.sy=shove/10;f.fromSuper=powered;f.pushed=true;f.kicked=act=="kick";}
         }
     }
     public void Defeat(Foe f,string source,bool super=false){
@@ -199,7 +201,7 @@ public sealed partial class Game {
         if(Ground(tiles,x,y)==null||Danger(x,y,1)){x=ax;y=ay;}
         if(rng.NextDouble()<(f.Elite?.30:.06))drops.Add(new Drop{x=x,y=y});
         if(gearDrops<2&&rng.NextDouble()<(f.Elite?.4:.08)){
-            var s=new Store(r,seed){free=true};int slot=rng.Next(3);s.set[slot]=rng.Next(1,6);s.rank[slot]=Store.Quality(rng);
+            var s=new Store(r,seed){free=true};int slot=rng.Next(3);s.freeSlot=slot;s.set[slot]=rng.Next(1,6);s.rank[slot]=Store.Quality(rng);
             drops.Add(new Drop{x=x,y=y,slot=slot,shop=s});gearDrops++;
         }
     }

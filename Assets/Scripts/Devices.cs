@@ -117,7 +117,7 @@ public sealed partial class Game {
         var a=d.a;
         // Split the crowd only inside a bucket footprint. Keep the trigger, radius and damage identical.
         if(devices.Exists(o=>o.key=="barrel"&&!o.used&&Abs(o.x-a.tx)<.1f&&Abs(o.y-a.ty)<.1f)){
-            var group=foes.Where(v=>!v.Dead&&v.lure>0&&(RefinementMap?v.heardBell==d:Abs(v.wait-a.tx)<.01f)&&Abs(v.y-a.ty)<.44f).OrderBy(v=>v.x).ToArray();
+            var group=foes.Where(v=>!v.Dead&&v.lure>0&&v.heardBell==d&&Abs(v.y-a.ty)<.44f).OrderBy(v=>v.x).ToArray();
             for(int n=0;n<group.Length;n++){
                 float offset=group.Length<2?0:(n/(group.Length-1f)-.5f)*1.04f;
                 var v=group[n];float goal=a.tx+offset;
@@ -129,19 +129,9 @@ public sealed partial class Game {
     }
     public const float BellSeconds=5;
     public void Ring(Device d){
-        d.cd=RefinementMap?BellSeconds:1;var a=d.a;Fx("pull",p.x,p.y);Fx("bell",a.bx,a.by);
-        bool found=false;
-        if(RefinementMap)found=Listen(d);
-        else{
-            foreach(var f in foes){
-                if(f.Dead||f.Elite||Abs(f.y-a.ty)>.44f||Abs(f.x-a.tx)>9||!Sight(f.x,f.y+.32f,a.tx,a.ty+.32f))continue;
-                found=true;
-                RememberBellOrigin(f);
-                if(f.lure<=0)f.lure=BellSeconds;
-                f.wait=a.tx;
-            }
-            if(found)SpreadAtBucket(d);
-        }
+        if(d.cd>0)return;
+        d.cd=BellSeconds;var a=d.a;Fx("pull",p.x,p.y);Fx("bell",a.bx,a.by);
+        bool found=Listen(d);
         bool backup=false;
         foreach(var o in devices){
             if(Abs(o.y-a.ty)>.25f)continue;
@@ -150,12 +140,23 @@ public sealed partial class Game {
                 o.t=o.safe-(o.key=="press"?1:0);o.awake=o.on=true;o.iteration++;o.hits.Clear();
             }
         }
-        Sfx("铃铛引诱");Tell(found?"铃声结束后目标返回原位":backup?"备用线路已接通":RefinementMap?"铃响 5 秒 · 可推入敌人":"附近没有可引来的敌人",1.6f);
+        Sfx("铃铛引诱");Tell(found?"铃声结束后目标返回原位":backup?"备用线路已接通":"铃响 5 秒 · 可推入敌人",1.6f);
+    }
+    void ResolvePressImpact(Device d){
+        // Separate the player at the nearest free edge without crossing a wall or a gap.
+        int side=p.x<d.x?-1:1;
+        float x=d.x+side*(d.w*.5f+Radius+.01f);
+        var floor=Ground(tiles,x,d.y);
+        if(floor!=null&&Clear(tiles,x,d.y)&&Sight(p.x,p.y+.25f,x,d.y+.25f)){
+            p.Place(x,d.y,floor);
+        }else if(Clear(tiles,p.x,d.pressBlock.y)){
+            p.Place(p.x,d.pressBlock.y,d.pressBlock);
+        }
     }
     public void Devices(){
         foreach(var d in devices){
             if(d.used)continue;
-            if(RefinementMap&&d.key=="bell"){
+            if(d.key=="bell"){
                 if(d.cd>0){
                     d.cd-=Dt;
                     if(d.cd<.0001f)d.cd=0;
@@ -172,6 +173,7 @@ public sealed partial class Game {
                 float t=d.t-d.safe;
                 int lastPhase=d.phase;
                 d.phase=t<0?0:t<d.warn?1:t<d.warn+d.active?2:3;
+                if(d.pressBlock!=null&&d.phase!=2&&p.floor==d.pressBlock)p.floor=null;
                 if(d.phase==2&&lastPhase!=2&&d.key=="press")Fx("impact",d.x,d.y,1,d.w);
                 if(d.key=="gear")d.x=d.a.x+(d.iteration%2==0?1:-1)*(Motor.Clamp((t-d.warn)/d.active,0,1)*2-1)*(d.a.travel>0?d.a.travel:3);
                 // Damage once on impact, never on contact with a resting head.
@@ -181,16 +183,13 @@ public sealed partial class Game {
                     d.playerHit=d.iteration;
                     if(d.Covers(p.x,p.y))Hurt(d.a.name);
                     if(r.hp<=0)return;
-                    if(d.key=="press"&&(stun>0||d.pressBlock!=null)){
-                        float nx=d.x+(p.x<d.x?-1:1)*1.67f;
-                        if(Clear(tiles,nx,d.y)&&Ground(tiles,nx,d.y)!=null)p.Place(nx,d.y,Ground(tiles,nx,d.y));
-                    }
+                    if(d.pressBlock!=null)ResolvePressImpact(d);
                 }
                 foreach(var f in foes)if(!f.Dead&&!f.Elite&&f.danger<=0&&d.Covers(f.x,f.y)&&d.hits.Add(f)){
                     f.hp-=f.max*.5f;f.flash=.15f;f.hurtAt=sceneTime;f.danger=.50f;
                     Fx("half",f.x,f.y+1.08f);
                     if(f.hp<=0)Defeat(f,d.key,f.pushed&&f.fromSuper);
-                    else if(RefinementMap)Retreat(f);
+                    else if(!f.data.tutorial)Retreat(f);
                 }
                 continue;
             }

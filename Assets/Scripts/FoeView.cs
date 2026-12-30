@@ -120,7 +120,7 @@ namespace Paws
             }else if(f.wind>0||launch){
                 float reach=type==2?2.2f:1.6f;
                 WarnBox("melee",f.x+f.face*(reach-.18f)*.5f,f.y-.7f,reach+.18f,1.4f,
-                    q,f.wind<=.18f,launch,f.face,true);
+                    q,f.wind<=f.LockTime,launch,f.face,true);
             }
         }
 
@@ -135,7 +135,7 @@ namespace Paws
             float x=f.x+(f.shooting?.44f*Cos(angle):f.face*height*(shield?.55f:.07f+.44f*swing));
             float y=f.y+(f.shooting?.4f+.44f*Sin(angle):height*(shield?.33f+.04f*q:
                 .31f+.29f*SmoothStep(0,1,q/.49f)+.23f*swing));
-            float lockTime=f.shooting||shield?f.LockTime:.18f;
+            float lockTime=f.LockTime;
             float snap=f.wind>lockTime?0:Clamp01(1-Abs(lockTime-f.wind-.048f)/.076f);
             float size=height*.45f,heat=.18f+.34f*SmoothStep(0,1,q)+.38f*SmoothStep(0,1,(q-.6f)/.4f);
             for(int i=0;i<(f.Elite?6:4);i++){
