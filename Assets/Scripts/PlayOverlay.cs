@@ -147,7 +147,7 @@ public sealed partial class Adventure {
             "bell"=>Tr("拉铃","Ring bell"),
             "rope"=>Tr(g.L==5?"拨杆放桶":"拉环放桶","Drop bucket"),
             "portal"=>Tr("传送","Portal")+"  "+d.a.name,
-            "pipe"=>g.Powered(d)?Tr("穿管","Use pipe"):d.a.requires=="shard"?Tr("先取碎片","Shard needed"):Tr("先点亮踏钮","Power the pad"),
+            "pipe"=>g.Powered(d)?(g.L==4?Tr(d.a.name[0]+" 管 · 双向","Pipe "+d.a.name[0]+" · Both ways"):Tr("穿管","Use pipe")):d.a.requires=="shard"?Tr("先取碎片","Shard needed"):Tr("先点亮踏钮","Power the pad"),
             "guide"=>Tr("哈基米德 · 教学","Hajimide · Tutorial"),
             _=>Tr("交谈","Talk")
         };

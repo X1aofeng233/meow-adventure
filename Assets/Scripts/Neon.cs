@@ -125,11 +125,17 @@ namespace Paws
             }
             return true;
         }
+        // 50 Hz simulation: half of 135 ticks rounded down in phase two.
+        int OpenTicks => second ? 67 : 135;
+        public float NeonDuration => OpenTicks * Motor.Dt;
+        float neonFloor;
         void NeonOpen()
         {
             y = home.y;
             Shielded = false;
-            Open(2.7f);
+            // Even a powered burst needs two breaks to take the last 11 HP.
+            neonFloor = second ? Math.Max(0, hp - 6) : split[4];
+            Open(NeonDuration);
             hint = "靠近圆头猫，按 J 连抓";
         }
         void NeonHurt(string source)
@@ -362,8 +368,8 @@ namespace Paws
                     if (NeonFrame >= 10) NeonOpen();
                     break;
                 case State.Open:
-                    window = Math.Max(0, 135 - NeonFrame) * Motor.Dt;
-                    if (NeonFrame >= 135)
+                    window = Math.Max(0, OpenTicks - NeonFrame) * Motor.Dt;
+                    if (NeonFrame >= OpenTicks)
                     {
                         if (second) ReturnHome(40);
                         else Summon();

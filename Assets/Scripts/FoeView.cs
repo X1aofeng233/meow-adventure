@@ -67,7 +67,7 @@ namespace Paws
         {
             float x=f.x,y=f.y+.4f;
             var target=locked?new Vector2(f.lockX,f.lockY):new Vector2(p.x,p.y+.3f);
-            // Same velocity, lifetime decrements, solid tiles, and shop barriers
+            // Same velocity, lifetime decrements and solid tile checks
             // as Game.Enemies. A removed projectile never deals contact damage.
             float speed=type==2?6.5f:6f;
             float dx=(float)System.Math.Cos(f.aim)*speed*Motor.Dt;
@@ -75,11 +75,7 @@ namespace Paws
             float ex=x,ey=y;
             for(float life=9f/speed-Motor.Dt;life>0;life-=Motor.Dt){
                 float nx=ex+dx,ny=ey+dy;
-                if(!Motor.Clear(g.tiles,nx,ny,.07f,.08f))break;
-                bool blocked=false;
-                foreach(var d in g.devices)
-                    if(d.key=="shop"&&Abs(ny-d.y)<1.1f&&Abs(nx-d.x)<1.85f){blocked=true;break;}
-                if(blocked)break;
+                if(g.ShotBlocked(nx,ny))break;
                 ex=nx;ey=ny;
             }
             float length=Sqrt((ex-x)*(ex-x)+(ey-y)*(ey-y));
@@ -96,8 +92,7 @@ namespace Paws
             for(float left=.4f-Motor.Dt;left>.0001f;left-=Motor.Dt){
                 float next=end+f.face*.20f;
                 if(!Motor.Clear(g.tiles,next,f.y,.29f,.72f)||Motor.Ground(g.tiles,next,f.y,.03f)==null)break;
-                foreach(var d in g.devices)
-                    if(d.key=="shop"&&Abs(f.y-d.y)<1&&Abs(next-d.x)<1.8f)return end;
+                if(g.ShopBlocks(end,f.y,next))return end;
                 end=next;
             }
             return end;

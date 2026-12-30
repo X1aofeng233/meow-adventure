@@ -26,6 +26,14 @@ public sealed partial class Adventure {
         {"Skill cost −10%","Skill cooldown −10%","Energy gain +10%"}
     };
 
+    string SetEffect(int set)=>set switch{
+        1=>Tr("第三段连击追加一次爪击","Extra hit on the third combo strike"),
+        2=>Tr("二段跳落地后加速 1.5 秒","Speed boost after double jump: 1.5s"),
+        3=>Tr("地形击败普通敌人多得 1 枚币","+1 coin per non-elite terrain kill"),
+        4=>Tr("闪避擦击伤害提升至 1","Dodge damage increases to 1"),
+        5=>Tr("超级变身延长到 20 秒","Super mode lasts 20s"),
+        _=>""
+    };
     string ShopSet(int set)=>Tr(Store.Sets[set],shopSets[set]);
     string ShopSlot(int slot)=>Tr(Store.Slots[slot]+"饰",shopSlots[slot]);
     string ShopRank(int rank)=>Tr(Store.Ranks[rank],shopRanks[rank]);
@@ -37,11 +45,31 @@ public sealed partial class Adventure {
     (int set,int rank) Offer(int item){
         if(item<3)return (0,0);
         int slot=item-3;
-        return goal>0?(goal,g.r.quality[slot]):(g.store.set[slot],g.store.rank[slot]);
+        return goal>0&&!g.store.sold[item]?(goal,g.r.quality[slot]):(g.store.set[slot],g.store.rank[slot]);
     }
+    // Match Combat.Player: the two recovery reductions are fixed times.
+    // Positive magnitudes are beneficial, including reductions in cost or time.
+    static readonly float[,] gearBase={
+        {0,0,0},{12,10,18},{20,20,25},{20,50,25},{12,10,20},{10,10,10}
+    };
+    static bool TimedGear(int set,int slot)=>set==1&&slot==2||set==3&&slot==1;
+    static float GearValue(int set,int slot,int rank)=>gearBase[set,slot]*(1+.25f*rank);
     string GearEffect(int set,int slot,int rank){
         string stat=Tr(Store.Effect[set,slot],shopEffects[set,slot]);
-        return rank==0||set==4&&slot==2?stat:stat+"   × "+(1+.25f*rank).ToString("0.##");
+        if(set==0)return stat;
+        string value=GearValue(set,slot,rank).ToString("0.##");
+        if(set==4&&slot==2){
+            string damage=g.r.set[0]==4&&g.r.set[1]==4?"1":"0.5";
+            return Tr("擦击 ","Hit ")+damage+Tr(" · 后摇 −"," · Recovery −")+value+"%";
+        }
+        int sign=stat.LastIndexOf(' ');
+        return stat.Substring(0,sign+2)+value+(TimedGear(set,slot)?Tr(" 毫秒"," ms"):"%");
+    }
+    string GearChange(int set,int slot,int before,int after){
+        float difference=GearValue(set,slot,after)-GearValue(set,slot,before);
+        if(difference==0)return Tr("相同","Same");
+        return (difference>0?Tr("提升 ","Better "):Tr("降低 ","Worse "))+Abs(difference).ToString("0.##")+
+            (TimedGear(set,slot)?Tr(" 毫秒"," ms"):Tr(" 个百分点"," pp"));
     }
     void ShopCard(int item,float x,float y){
         var (set,rank)=Offer(item);
@@ -51,7 +79,7 @@ public sealed partial class Adventure {
         Ui("card_"+State(id,chosen,sold),x,y,282,82);
         if(chosen)Ui("notch",x-9,y+29,22,21);
         Picture(ShopArt(item,set),x+17,y+13,54,54,sold?.4f:1);
-        Text(ShopName(item,set),x+84,y+8,180,31,21,sold?Grey:chosen?Gold:Paper,0,true);
+        Text((item<3?"":ShopSlot(item-3)+" · ")+ShopName(item,set),x+80,y+8,195,31,item<3?21:17,sold?Grey:chosen?Gold:Paper,0,true);
         if(sold)Text(Tr("已售出","Sold"),x+84,y+39,82,27,18,Grey);
         else{
             Picture("fish",x+85,y+42,21,21);
@@ -93,10 +121,18 @@ public sealed partial class Adventure {
             Text(Tr("现用   ","Equipped   ")+(old==0?Tr("未穿戴","None"):ShopName(i,old)+"  /  "+ShopRank(r.quality[slot])),
                 x+36,y+145,396,31,18,Grey);
             if(old>0)Text(GearEffect(old,slot,r.quality[slot]),x+36,y+176,396,26,17,Grey);
-            Text(GearEffect(set,slot,rank),x+36,y+206,396,37,22,Aqua,0,true);
-            Text(ShopSet(set)+Tr("套装"," set")+"    "+count+" / 3",x+36,y+247,396,31,19,Gold,0,true);
-            if(r.Suit!=0&&r.Suit!=set)Text(Tr("将拆散","Breaks the ")+ShopSet(r.Suit)+Tr("三件套"," set"),x+36,y+279,396,29,17,Red);
-            else if(count==3)Text(Tr("三件套效果生效","Set bonus active"),x+36,y+279,396,29,17,Aqua);
+            if(old==set&&!s.sold[i]){
+                Text(GearEffect(set,slot,rank),x+36,y+206,242,37,17,Aqua,0,true);
+                Text(GearChange(set,slot,r.quality[slot],rank),x+278,y+206,154,37,15,
+                    rank<r.quality[slot]?Red:rank>r.quality[slot]?Gold:Grey,1,true);
+            }else Text(GearEffect(set,slot,rank),x+36,y+206,396,37,22,Aqua,0,true);
+            int worn=count-(old==set?0:1);
+            string pieces=worn==count?count+" / 3":worn+" → "+count+" / 3";
+            Text(ShopSet(set)+Tr("套装"," set")+"    "+pieces,x+36,y+247,396,31,19,Gold,0,true);
+            bool loses=r.Suit!=0&&r.Suit!=set;
+            string effect=loses?Tr("将失去 · ","Lose · ")+SetEffect(r.Suit):
+                (worn==3?Tr("已生效 · ","Active · "):count==3?Tr("将激活 · ","Gain · "):Tr("三件套 · ","3 pcs · "))+SetEffect(set);
+            Text(effect,x+36,y+279,396,29,16,loses?Red:count==3?Aqua:Grey);
         }
         Rule(x+33,y+315,402);
         string total=s.free?Tr("免费换装","Free to equip"):r.coins<cost?Tr("还差 ","Need ")+(cost-r.coins)+Tr(" 枚鱼干币"," more coins"):

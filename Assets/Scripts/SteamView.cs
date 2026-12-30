@@ -19,12 +19,6 @@ public sealed partial class WorldView {
             var q=b.FanRay(i);
             float a=Atan2(q.dy,q.dx)*Rad2Deg;
             if(i==b.FanContact)continue;
-            if(tell){
-                // The phase-two ring has 30 rays and a different opening.
-                // FanRay supplies both the actual angle and the room cutoff.
-                WarnRay(fx,fy,fx+q.dx*q.edge,fy+q.dy*q.edge,u,b.SteamFrame>=Battle.FanLaunch-8,-1,"feather");
-                continue;
-            }
             // Mark the crossings at the height of the cat's centre. The sockets
             // stay teal so their interaction state is never mistaken for danger.
             if(b.FanContact<0&&q.dy<-.01f){
@@ -33,6 +27,12 @@ public sealed partial class WorldView {
                 if(at>.05f&&at<25.95f&&r<distance){
                     Strip("meowlMark",at,.175f,.77f,.45f,t);
                 }
+            }
+            if(tell){
+                // The phase-two ring has 30 rays and a different opening.
+                // FanRay supplies both the actual angle and the room cutoff.
+                WarnRay(fx,fy,fx+q.dx*q.edge,fy+q.dy*q.edge,u,b.SteamFrame>=Battle.FanLaunch-8,-1,"feather");
+                continue;
             }
             if(effects){
                 // An intercepted feather vanishes independently of its neighbours.
