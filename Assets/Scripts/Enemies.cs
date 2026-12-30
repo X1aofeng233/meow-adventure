@@ -44,8 +44,11 @@ public sealed partial class Game {
         f.escaping=false;
         bool leftOpen=true,rightOpen=true;
         float ledge=float.NaN;
+        // At equal distances, retreat toward the recorded bell origin.
+        int firstSide=f.hasBellOrigin&&Abs(f.y-f.bellOriginY)<.1f&&f.bellOriginX>f.x?1:-1;
         for(int n=1;n<=100&&(leftOpen||rightOpen);n++){
-            for(int side=-1;side<=1;side+=2){
+            for(int candidate=0;candidate<2;candidate++){
+                int side=candidate==0?firstSide:-firstSide;
                 if(side<0?!leftOpen:!rightOpen)continue;
                 float x=f.x+side*n*.10f;
                 if(Ground(tiles,x,f.y,.03f)==null||!Clear(tiles,x,f.y,.29f,.72f)||ShopBlocks(f,x)){
