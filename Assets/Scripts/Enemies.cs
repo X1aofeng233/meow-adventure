@@ -23,19 +23,11 @@ public sealed partial class Game {
         // impacts and shield resets outside the player's audible range.
         if(Abs(p.x-x)<=9.6f&&Abs(p.y-y)<=5.4f)Sfx(cue);
     }
-    bool Walk(Foe f,float dx,bool knockback=false){
+    bool Walk(Foe f,float dx,bool canFall=false){
         float next=f.x+dx;
         if(!Clear(tiles,next,f.y,.29f,.72f))return false;
-        foreach(var d in devices){
-            if(d.key!="shop"||Abs(f.y-d.y)>=1||Abs(next-d.x)>=1.8f)continue;
-            // A kick may move a trapped foe away from the merchant, never deeper inside.
-            if(knockback&&f.kickPush){
-                if((f.x-d.x)*dx>=0)continue;
-                Tell("商店保护区挡住了推击，请向外推",1.5f);
-            }
-            return false;
-        }
-        if(Ground(tiles,next,f.y,.03f)==null&&(!knockback||f.Elite))return false;
+        foreach(var d in devices)if(d.key=="shop"&&Abs(f.y-d.y)<1&&Abs(next-d.x)<1.8f)return false;
+        if(Ground(tiles,next,f.y,.03f)==null&&(!canFall||f.Elite))return false;
         f.x=next;f.moving=true;return true;
     }
     public void Enemies(){
@@ -61,7 +53,7 @@ public sealed partial class Game {
             float dist=p.x-f.x,dy=p.y-f.y;
             if(Abs(f.push)>.001f){
                 float dx=Sign(f.push)*Min(f.sy,Abs(f.push));
-                if(Walk(f,dx,knockback:true))f.push-=dx;else f.push=0;
+                if(Walk(f,dx,true))f.push-=dx;else f.push=0;
                 if(Ground(tiles,f.x,f.y,.03f)==null)f.push=0;
             }
             if(Ground(tiles,f.x,f.y,.03f,.008f)==null){

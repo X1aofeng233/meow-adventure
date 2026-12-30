@@ -166,10 +166,7 @@ public sealed partial class Game {
             if(f.Elite)shove=Min(shove,act=="hiss"?.8f:.5f);
             if(act=="slam")f.stun=f.Elite?.35f:1.5f;
             if(!claw&&act!="roll"){f.wind=f.lure=0;f.stun=Max(f.stun,.22f);}
-            if(shove>0){
-                f.push=(act=="hiss"&&dx<0?-1:act=="hiss"?1:dir)*shove;
-                f.sy=shove/10;f.fromSuper=powered;f.pushed=true;f.kickPush=act=="kick";
-            }
+            if(shove>0){f.push=(act=="hiss"&&dx<0?-1:act=="hiss"?1:dir)*shove;f.sy=shove/10;f.fromSuper=powered;f.pushed=true;}
         }
     }
     public void Defeat(Foe f,string source,bool super=false){

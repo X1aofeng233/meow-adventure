@@ -55,7 +55,7 @@ public class Foe {
     public float x,y,vy,hp,max,rest,wind,charge,push,lure,wait,aim,sy,flash,stun,danger,respawn,forget;
     public float alertedAt=-10,releasedAt=-10,hurtAt=-10,blockedAt=-10,defeatedAt=-10;
     public int face=-1,hit,action;
-    public bool aware,shooting,moving,pushed,knocked,tagged,fromSuper,kickPush;
+    public bool aware,shooting,moving,pushed,knocked,tagged,fromSuper;
     public bool Elite=>data.type==4;
     public bool Shield=>data.type==3&&rest<=0&&stun<=0;
     public bool Dead=>hp<=0;

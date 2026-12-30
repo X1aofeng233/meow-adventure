@@ -322,7 +322,6 @@ public sealed partial class Adventure {
             "冷却中" or "技能冷却中"=>"On cooldown",
             "能量不足"=>"Not enough energy",
             "当前姿态无法施放"=>"Cannot use this move right now",
-            "商店保护区挡住了推击，请向外推"=>"Blocked! Push away from the shop.",
             "举盾中 · 等冲锋结束或按 K 推"=>"Shield up. Wait for the charge or push with K.",
             "缺少八片，请恢复上一入口"=>"Eight shards required. Reload your checkpoint.",
             "先找齐地图碎片，再回到这里"=>"Find the map shard and come back",
