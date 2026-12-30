@@ -80,8 +80,12 @@ public sealed partial class Game {
         bool found=false;
         foreach(var f in foes){
             if(f.Dead||f.Elite||Abs(f.y-a.ty)>.44f||Abs(f.x-a.tx)>9||!Sight(f.x,f.y+.32f,a.tx,a.ty+.32f))continue;
-            found=true;f.lure=Abs(f.x-a.tx)/3+5;f.wait=a.tx;
-            if(f.wind>0||f.charge>0)f.lure+=f.wind+f.charge;
+            found=true;
+            if(!f.hasBellOrigin){
+                f.bellOriginX=f.x;f.bellOriginY=f.y;f.hasBellOrigin=true;
+            }
+            if(f.lure<=0)f.lure=5f;
+            f.wait=a.tx;
         }
         // Split the crowd only inside a bucket footprint. Keep the trigger, radius and damage identical.
         if(found&&devices.Exists(o=>o.key=="barrel"&&!o.used&&Abs(o.x-a.tx)<.1f&&Abs(o.y-a.ty)<.1f)){
@@ -90,7 +94,6 @@ public sealed partial class Game {
                 float offset=group.Length<2?0:(n/(group.Length-1f)-.5f)*1.04f;
                 var v=group[n];float goal=a.tx+offset;
                 if(Ground(tiles,goal,a.ty)!=null&&Clear(tiles,goal,a.ty)){
-                    v.lure+=(Abs(v.x-goal)-Abs(v.x-a.tx))/3;
                     v.wait=goal;
                 }
             }
@@ -103,7 +106,7 @@ public sealed partial class Game {
                 o.t=o.safe-(o.key=="press"?1:0);o.awake=o.on=true;o.iteration++;o.hits.Clear();
             }
         }
-        Sfx("铃铛引诱");Tell(found?"铃响了 · 目标抵达后停留 5 秒":backup?"备用线路已接通":"附近没有可引来的敌人",1.6f);
+        Sfx("铃铛引诱");Tell(found?"铃响了 · 目标受吸引 5 秒后返回":backup?"备用线路已接通":"附近没有可引来的敌人",1.6f);
     }
     public void Devices(){
         foreach(var d in devices){

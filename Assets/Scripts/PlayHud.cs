@@ -335,7 +335,7 @@ public sealed partial class Adventure {
             "这只桶已落下"=>"This bucket has already dropped",
             "落桶！离开标记区"=>"Bucket falling! Leave the marked area",
             "备用线路已接通"=>"Backup circuit connected",
-            "铃响了 · 目标抵达后停留 5 秒"=>"Bell rung · Targets wait 5s after arrival",
+            "铃响了 · 目标受吸引 5 秒后返回"=>"Bell rung · Targets return after 5s",
             "空铃 · 踏钮可走备用线路"=>"No target · Backup circuit available",
             "地图碎片"=>"Map shard  +1",
             "踏钮已点亮，管道双向接通"=>"Pad active · Pipe open in both directions",

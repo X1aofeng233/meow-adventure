@@ -46,9 +46,12 @@ public sealed partial class Game {
         }
         foreach(var f in foes){
             if(f.Dead){
+                f.lure=0;f.hasBellOrigin=false;
                 if(f.respawn>0&&(f.respawn-=Dt)<=0){f.x=f.data.x;f.y=f.data.y;f.hp=f.max;f.tagged=false;f.vy=f.push=0;}
                 continue;
             }
+            // Tick even during wind-up, stun and knockback.
+            f.lure=f.lure<=Dt+.00001f?0:f.lure-Dt;
             f.moving=false;f.danger-=Dt;f.flash-=Dt;f.stun-=Dt;f.rest-=Dt;
             float dist=p.x-f.x,dy=p.y-f.y;
             if(Abs(f.push)>.001f){
@@ -59,7 +62,7 @@ public sealed partial class Game {
             if(Ground(tiles,f.x,f.y,.03f,.008f)==null){
                 f.vy-=29.43f*Dt;float ny=f.y+f.vy*Dt;
                 foreach(var t in tiles)if(f.x>t.x&&f.x<t.x2&&f.y>=t.y&&ny<=t.y){ny=t.y;f.vy=0;}
-                f.y=ny;f.wind=f.charge=f.lure=0;
+                f.y=ny;f.wind=f.charge=f.lure=0;f.hasBellOrigin=false;
                 if(ny<bottom-1.9f){
                     if(f.pushed&&!f.Elite)Defeat(f,"pit",f.fromSuper);
                     else {f.x=f.data.x;f.y=f.data.y;f.vy=0;}
@@ -103,9 +106,17 @@ public sealed partial class Game {
                 continue;
             }
             if(f.lure>0){
-                f.lure-=Dt;float dx=f.wait-f.x;
+                float dx=f.wait-f.x;
                 if(Abs(dx)>.055f){f.face=Sign(dx);if(!Walk(f,Sign(dx)*.06f))f.lure=0;}
                 continue;
+            }
+            if(f.hasBellOrigin){
+                float remaining=f.bellOriginX-f.x;
+                if(Abs(f.y-f.bellOriginY)<.1f&&Abs(remaining)>.001f){
+                    f.face=Sign(remaining);
+                    if(Walk(f,f.face*Min(Abs(remaining),.06f)))continue;
+                }
+                f.hasBellOrigin=false;
             }
             if(f.rest>0)continue;
             bool ranged=type==1||type==2&&(Abs(dist)>=2.2f||Abs(dy)>.7f||Abs(dist)>1.6f&&f.shooting);

@@ -112,7 +112,7 @@ public sealed partial class WorldView {
             }
         }
         if(b.WuSeconds<=0)return;
-        float remain=Clamp01(b.WuSeconds/5),crest=b.y+1.94f;
+        float remain=Clamp01(b.WuSeconds/Battle.WuBreakDuration),crest=b.y+1.94f;
         float gap=.08f+.15f*Clamp01(b.WuBreak/.5f);
         Paint(wuLeft,x-gap,crest,.76f,.76f,Color.white,false,16);
         Paint(wuRight,x+gap,crest-.04f,.76f,.76f,Color.white,false,-16);
