@@ -16,6 +16,7 @@ public sealed partial class Adventure:MonoBehaviour {
     string savePath;
     Run resume;
     Keys held;
+    bool waitForClawRelease;
     const string Name="FivePaws-v1";
     static readonly string[] trophies={"夜市初遇","两猫一桶","毫发无伤","交托","共享"};
     public int preview=-1;
@@ -137,14 +138,16 @@ public sealed partial class Adventure:MonoBehaviour {
             held.up=Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow);
             held.dy=held.up?1:(Input.GetKey(KeyCode.DownArrow)||g.L==2&&g.p.vine!=null&&Input.GetKey(KeyCode.S))?-1:0;
             held.drop|=Down(KeyCode.S);held.jump|=Down(KeyCode.Space);held.roll|=Down(KeyCode.LeftShift)||Down(KeyCode.RightShift);
-            held.claw|=Input.GetKey(KeyCode.J);held.push|=Down(KeyCode.K);
+            bool clawHeld=Input.GetKey(KeyCode.J);
+            if(!clawHeld)waitForClawRelease=false;
+            held.claw|=clawHeld&&!waitForClawRelease;held.push|=Down(KeyCode.K);
             for(int i=1;i<=4;i++)if(Down(KeyCode.Alpha0+i))held.skill=i;
             held.super|=Down(KeyCode.F);held.use|=Down(KeyCode.E);held.shop|=Down(KeyCode.B);held.gate|=Down(KeyCode.G);
             accumulator+=Mathf.Min(.12f,Time.unscaledDeltaTime);
             while(accumulator>=.02f&&g.page==Page.Play){
                 accumulator-=.02f;
                 var key=held;
-                held=new Keys{dx=key.dx,dy=key.dy,up=key.up,claw=Input.GetKey(KeyCode.J)};
+                held=new Keys{dx=key.dx,dy=key.dy,up=key.up,claw=clawHeld&&!waitForClawRelease};
                 bool crossing=g.Crossing;
                 g.Tick(key);SampleSound();
                 if(crossing||g.Crossing)held=default;
@@ -200,38 +203,66 @@ public sealed partial class Adventure:MonoBehaviour {
             }
         }
     }
-    void CloseStore(){g.store=heardStore=null;g.browsing=null;g.page=Page.Play;purchase=false;goal=selection=0;noticeTime=dealFlash=0;}
+    void CloseStore(){
+        g.store=heardStore=null;g.browsing=null;g.page=Page.Play;
+        purchase=false;goal=selection=0;noticeTime=dealFlash=accumulator=0;
+        held=default;pointerKey=KeyCode.None;pressedId=hoverId=null;
+        waitForClawRelease=!replaying&&Input.GetKey(KeyCode.J);
+        g.ClearShopInput();
+    }
     void DealSound(bool free){
         g.Fx(selection<3?"heal":"equip",g.p.x,g.p.y+.4f);
         dealFlash=.7f;
         if(!free)Play("购买成功");
         Emit(selection<3?"回复":"装备穿戴",free?.48f:.36f,ui:true);
     }
+    void SelectGoods(int item){
+        if(purchase||g.store.free||item<0||item>=6)return;
+        selection=item;
+        if(item<3)goal=0;
+        dealFlash=noticeTime=0;
+    }
     void StoreInput(){
-        var s=g.store;bool free=s.free;
-        if(Down(KeyCode.Escape)){Play("选中");if(purchase)purchase=false;else CloseStore();return;}
-        if(!purchase&&!free){
+        var s=g.store;
+        if(Down(KeyCode.Escape)){
+            Play("选中");
+            if(purchase){purchase=false;noticeTime=0;}else CloseStore();
+            return;
+        }
+        if(!purchase&&!s.free){
             if(Down(KeyCode.R)){
-                if(s.Refresh()){Alert(Tr("已刷新","Stock refreshed"));Play("购买成功");goal=0;}
-                else {Play("不可购买");Alert(Tr("余额不足或刷新已用完","Not enough coins or no restocks left"));}
+                if(s.Refresh()){Alert(Tr("已刷新","Stock refreshed"));Play("购买成功");goal=0;dealFlash=0;}
+                else {Play("不可购买");Alert(s.rolls>=2?Tr("刷新次数已用完","No restocks left"):Tr("余额不足","Not enough coins"));}
                 return;
             }
-            if(Down(KeyCode.Tab)&&!s.special){selection=Math.Max(3,selection);goal=(goal+1)%6;Play("选中");return;}
-            int oldSelection=selection,oldGoal=goal;
-            if(Vert!=0)selection=(selection+Vert+6)%6;
-            if(selection<3)goal=0;
-            if(Horiz!=0&&selection>=3&&!s.special)goal=(goal+Horiz+6)%6;
-            if(oldGoal!=goal||oldSelection!=selection)Play("选中");
+            if(Down(KeyCode.Tab)){
+                if(s.special){Alert(ShopReason(Store.Refusal.Used));return;}
+                bool reverse=pointerKey!=KeyCode.Tab&&!replaying&&(Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift));
+                CycleSet(reverse);Play("选中");return;
+            }
+            int row=Vert,col=Horiz;
+            if(row!=0||col!=0){
+                int before=selection;
+                SelectGoods((col==0?selection/3:col>0?1:0)*3+(selection%3+row+3)%3);
+                if(before!=selection)Play("选中");
+                return;
+            }
         }
         if(!Click)return;
-        if(s.sold[selection]){Play("不可购买");Alert(Tr("已售罄","Sold out"));return;}
-        if(!purchase){purchase=true;Play("选中");return;}
-        if(s.Buy(selection,goal)){
-            DealSound(free);
-            if(g.browsing!=null){g.browsing.taken=true;CloseStore();}
-            Alert(free?Tr("已换装","Gear equipped"):Tr("购买成功","Purchase complete"));goal=0;
-        }else{Play("不可购买");Alert(Tr("请检查余额、生命与已有装备","Check your coins, health and equipment"));}
+        var problem=s.Check(selection,goal);
+        if(problem!=Store.Refusal.None){
+            purchase=false;Play("不可购买");Alert(ShopReason(problem));return;
+        }
+        if(!purchase){purchase=true;noticeTime=0;Play("选中");return;}
         purchase=false;
+        if(!s.Buy(selection,goal)){Play("不可购买");Alert(ShopReason(s.Check(selection,goal)));return;}
+        DealSound(s.free);goal=0;
+        if(g.browsing!=null){g.browsing.taken=true;CloseStore();}
+        Alert(s.free?Tr("已换装","Gear equipped"):Tr("购买成功","Purchase complete"));
+    }
+    void CycleSet(bool reverse){
+        SelectGoods(3+selection%3);
+        goal=(goal+(reverse?5:1))%6;
     }
     void PageInput(){
         if(g.page==Page.Guide){GuideInput();return;}

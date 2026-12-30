@@ -268,9 +268,9 @@ namespace Paws
             }
             // The plate checks the foot centre with a 0.18 margin on both sides.
             bool plate=g.L==4&&d.key=="electric";
-            bool press=d.key=="press"&&(g.L==3||g.L==4);
+            bool press=d.pressBlock!=null;
             float footprint=plate||press?2*d.HitHalfWidth:w;
-            if(press&&warn)h=Max(d.h,d.a.y-y);
+            if(press&&warn)h=Device.PressHeight;
             if(warn||hot&&!press)Zone(x,y,footprint,h,hot,locked);
             if(press&&hot)color=Mint;
             switch(d.key){
@@ -279,7 +279,10 @@ namespace Paws
                     float head=d.a.y;
                     if(hot)head=y;
                     else if(d.phase==3)head=Lerp(y,d.a.y,a-d.active<=0?0:(a-d.active)/d.reset);
-                    else if(warn)head-=.07f*(1+Sin(t*32));
+                    else if(warn){
+                        float drop=Clamp01((d.t-d.safe-d.warn+.12f)/.12f);
+                        head=Lerp(head-.07f*(1+Sin(t*32)),y,drop*drop);
+                    }
                     float headX=hot?x:d.phase==3?Lerp(x,d.a.x,(a-d.active)/d.reset):d.a.x;
                     RectAt(d.a.x,d.a.y+.9f,w*.8f,.15f,Ink);
                     Line(d.a.x,d.a.y+.91f,headX,head+.46f,.23f,C(0x8699AF));
@@ -397,7 +400,7 @@ namespace Paws
         {
             float x=d.x,y=d.y;
             if(d.used&&d.key!="rope")return;
-            if(d.key=="bell"&&Seen(d.a.bx,d.a.by))Chime(d.a.bx,d.a.by,Max(0,d.cd)/(g.L==3||g.L==4?Game.BellSeconds:1));
+            if(d.key=="bell"&&Seen(d.a.bx,d.a.by))Chime(d.a.bx,d.a.by,Max(0,d.cd)/Game.BellSeconds);
             if(!Seen(x,y,Max(4,d.a.h))&&!(d.key=="barrel"&&Seen(d.a.x,d.a.y)))return;
             if(d.Period>0){Trap(d);return;}
             string label=null;
@@ -581,7 +584,7 @@ namespace Paws
                 if(g.L==4)NeonRewards();
                 if(!g.ShowingRewards)return;
                 float rx=g.RewardX;
-                if(g.trialTime>0)ArtAt(g.L==4?"E17":"E01",rx+1.7f,0,.9f,0,t,-1,A(Ice,.5f),true);
+                if(g.trialTime>0&&g.showTrialTarget)ArtAt(g.L==4?"E17":"E01",g.trialX,g.trialY,.9f,0,t,g.trialFace,A(Ice,.5f),true);
                 if(!g.healed){
                     Pickup("mintBig",g.HealX,g.HealY,Mint,.74f);
                     Tag(g.HealX,g.HealY+1.24f,"回复",Mint);

@@ -62,6 +62,10 @@ public sealed partial class Adventure {
         if(up||!held)pressedId=null;
         if(mode=="game"&&g.page==Page.Play)HudPointer(target.id,down,activate);
         if(!activate)return;
+        if(mode=="game"&&g.page==Page.Store&&target.index>=0){
+            SelectGoods(target.index);
+            return;
+        }
         if(target.index>=0)selection=target.index;
         if(target.id=="titleSound")ToggleSound();
         else if(target.id=="titleArt"){stillWater=!stillWater;Play("选中");}

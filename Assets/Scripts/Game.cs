@@ -118,7 +118,7 @@ public sealed partial class Game {
         }
         map=atlas.maps[(L-1)*2+(boss?1:0)];b=boss?new Battle(L,map):null;
         if(b!=null){b.cue=Fx;b.sound=Sfx;b.encounterSeed=r.seed;b.helperDefeated=()=>Sfx("敌人败退");}
-        won=tried=false;CoreTicks=0;trialTime=DropAge=0;Layout();
+        won=tried=showTrialTarget=false;trialFloor=null;CoreTicks=0;trialTime=DropAge=0;Layout();
         shots.Clear();foes.Clear();devices.Clear();vines.Clear();drops.Clear();
         Array.Clear(crews,0,crews.Length);
         p=new Motor();transitionReset();
@@ -129,8 +129,7 @@ public sealed partial class Game {
                 if(a.official||a.tutorial)foes.Add(new Foe{data=a,x=a.x,y=a.y,hp=a.tutorial?3:Health[L-1,a.type],max=a.tutorial?3:Health[L-1,a.type]});
             }else{
                 var d=new Device(a);
-                // Once down, only the visible metal head deals contact damage.
-                if(RefinementMap&&d.key=="press"){
+                if(d.key=="press"){
                     d.h=Device.PressHeight;
                     d.pressBlock=new Tile{id=a.id,x=d.x-d.w*.5f,x2=d.x+d.w*.5f,y=d.y+d.h,h=d.h,noDrop=true};
                 }
@@ -148,6 +147,10 @@ public sealed partial class Game {
         }
         introGuide=boss?null:devices.Find(d=>d.key=="guide");
         if(!boss&&L==1)achievement?.Invoke("夜市初遇");
+    }
+    public void ClearShopInput(){
+        useBuffer=nextClaw=wuPushBuffer=p.buffer=0;
+        shopBuffer=gateBuffer=false;
     }
     void transitionReset(){
         useBuffer=0;invul=1;act="";combo=0;stun=warp=ending=actTime=glide=rollCD=pushCD=boost=sceneTime=toast=attackGap=0;
@@ -167,25 +170,90 @@ public sealed partial class Game {
     public bool CanWakeCore=>CoreReady&&page==Page.Play&&ending<=0&&r.hp>0&&HasMap&&Near(RewardX,0);
     public bool tried;
     public float trialTime;
-    Motor savedMotor;
-    float savedPower;
+    float savedPower,savedInvul,trialSafeX;
     int savedEnergy;
     float[] savedCd;
+    Tile trialFloor;
+    public bool showTrialTarget;
+    public float trialX,trialY;
+    public int trialFace;
+
+    // Keep a location for falls, never a reference to the live motor.
+    bool FindTrialFloor(){
+        trialFloor=null;
+        float best=float.PositiveInfinity;
+        foreach(var t in tiles){
+            if(t.x2-t.x<2*Radius||t.y>p.y+.04f)continue;
+            float x=Motor.Clamp(p.x,t.x+Radius,t.x2-Radius);
+            float distance=Abs(x-p.x)+Abs(t.y-p.y);
+            if(distance>=best||!Clear(tiles,x,t.y))continue;
+            trialFloor=t;trialSafeX=x;best=distance;
+        }
+        return trialFloor!=null;
+    }
+    void PlaceTrialTarget(){
+        showTrialTarget=false;
+        // Prefer the facing side. Only use a ledge with space for the full sprite.
+        for(int side=0;side<2;side++){
+            int face=side==0?p.face:-p.face;
+            if(side==1&&L==1)break;
+            for(int n=0;n<8;n++){
+                float x=p.x+face*(1.7f-.15f*n);
+                foreach(var t in tiles){
+                    if(x<t.x+.32f||x>t.x2-.32f||Abs(t.y-p.y)>(L==2?1.75f:1f))continue;
+                    if(!Clear(tiles,x,t.y,.32f,.9f)||!Sight(p.x,p.y+.34f,x,t.y+.34f))continue;
+                    trialX=x;trialY=t.y;trialFace=-face;showTrialTarget=true;return;
+                }
+            }
+        }
+    }
     void StartTrial(){
-        tried=true;trialTime=L==3?3:.95f;savedMotor=p;
-        savedEnergy=r.energy;savedCd=r.cd;savedPower=r.power;
+        if(act!=""||stun>0||glide>0||p.vine!=null||r.unlocked<L||
+            L==1&&p.airDash&&p.floor==null||L==3&&p.airGlide&&p.floor==null){
+            Tell("当前姿态无法施放");return;
+        }
+        if(L==2&&(p.floor==null||!tiles.Contains(p.floor))){
+            Tell("请落地后再试招");return;
+        }
+        if(!FindTrialFloor()){Tell("当前姿态无法施放");return;}
+        PlaceTrialTarget();
+        nextClaw=wuPushBuffer=useBuffer=p.buffer=0;
+        if(L==3&&p.floor!=null){
+            Player(new Keys{jump=true});
+            if(!p.Jumped||p.floor!=null||p.vy<=0){showTrialTarget=false;Tell("上方空间不足");return;}
+        }
+        savedEnergy=r.energy;savedCd=r.cd;savedPower=r.power;savedInvul=invul;
         r.cd=new float[4];r.energy=100;r.power=0;
-        p=new Motor();p.Place(RewardX,L==3?2.7f:0,L==3?null:Ground(tiles,RewardX,0));
-        act="";nextClaw=0;glide=0;Cast(L);
+        if(!Cast(L)){
+            RestoreTrialStats();showTrialTarget=false;return;
+        }
+        tried=true;trialTime=L==3?3:.95f;
+    }
+    void RestoreTrialStats(){
+        r.energy=savedEnergy;r.cd=savedCd;r.power=savedPower;invul=savedInvul;savedCd=null;
+    }
+    bool InvalidPosition()=>float.IsNaN(p.x)||float.IsNaN(p.y)||float.IsInfinity(p.x)||float.IsInfinity(p.y);
+    bool OutsideRoom()=>p.y<bottom-2.7f||p.x<left-1||p.x>right+1;
+    void RecoverAfterWin(){
+        if(tried&&trialFloor!=null&&tiles.Contains(trialFloor)&&Clear(tiles,trialSafeX,trialFloor.y))
+            p.Place(trialSafeX,trialFloor.y,trialFloor);
+        else p.Place(RewardX,0,Ground(tiles,RewardX,0));
     }
     void Practice(Keys k){
         trialTime-=Dt;
-        Player(new Keys{dx=k.dx,dy=k.dy,skill=L==3&&k.skill==3?3:0});
-        if(trialTime<=.0001f||k.use||p.y<bottom-2){
-            trialTime=0;act="";glide=0;nextClaw=0;p=savedMotor;
-            r.energy=savedEnergy;r.cd=savedCd;r.power=savedPower;invul=0;
-            Tell("试招结束，已恢复状态");
+        if(!InvalidPosition()&&!OutsideRoom()){
+            Player(new Keys{dx=k.dx,dy=k.dy,skill=L==3&&k.skill==3?3:0});
+            if(L==3)p.x=Motor.Clamp(p.x,left+.38f,right-.38f);
         }
+        bool lost=InvalidPosition()||OutsideRoom()||p.y<bottom-2||!Clear(tiles,p.x,p.y);
+        if(!lost&&!k.use&&trialTime>.0001f)return;
+        if(lost)RecoverAfterWin();
+        if(act=="dash"||glide>0)p.vx=0;
+        if(glide>0)p.vy=0;
+        trialTime=actTime=remaining=glide=nextClaw=comboTimer=slide=useBuffer=0;
+        act="";struck.Clear();combo=claws=0;showTrialTarget=false;
+        RestoreTrialStats();
+        Tell("试招结束，已恢复状态");
     }
     public void Tick(Keys k){
         if(page!=Page.Play||r.hp<=0)return;
@@ -242,8 +310,8 @@ public sealed partial class Game {
             if(p.x<minX){p.x=minX;p.vx=Max(0,p.vx);}
             if(p.x>maxX){p.x=maxX;p.vx=Min(0,p.vx);}
         }
-        if(p.y<bottom-2.7f||p.x<left-1||p.x>right+1){
-            if(won)p.Place(RewardX,0,Ground(tiles,RewardX,0));
+        if(OutsideRoom()||InvalidPosition()){
+            if(won)RecoverAfterWin();
             else Hurt("坠落",true);
         }
         if(r.hp<=0)return;
@@ -292,10 +360,22 @@ public sealed partial class Game {
         if(energyBefore<100&&r.energy>=100)Fx("full",p.x,p.y);
         if(!readyBefore&&Ready)Fx("gate",p.x,p.y);
         if(r.hp<=0||transit!=null)return;
-        if(p.floor!=null&&p.x>p.floor.x+1&&p.x<p.floor.x2-1&&!Danger(p.x,p.y,1)&&p.floor.x2-p.floor.x>2.3f&&(!RefinementMap||tiles.Contains(p.floor))){
+        if(p.floor!=null&&tiles.Contains(p.floor)&&p.floor.x2-p.floor.x>2.3f&&
+            p.x>p.floor.x+1&&p.x<p.floor.x2-1&&Abs(p.y-p.floor.y)<.001f&&
+            Clear(tiles,p.x,p.y)&&SafeCheckpoint(p.x,p.y)){
             ax=p.x;ay=p.y;
         }
         foreach(var d in drops) if(!d.taken&&d.shop==null&&Near(d.x,d.y,.78f)&&r.hp<9){r.hp++;d.taken=true;Sfx("回复");Fx("heal",d.x,d.y+.4f);}
+    }
+    bool SafeCheckpoint(float x,float y){
+        // A moving gear may be at the other end of its track when we save.
+        foreach(var d in devices){
+            if(d.Period<=0||d.used)continue;
+            if(d.Covers(x,y))return false;
+            if(d.key=="gear"&&y<d.y+d.h&&y+.5f>d.y&&
+                Abs(x-d.a.x)<d.HitHalfWidth+(d.a.travel>0?d.a.travel:3))return false;
+        }
+        return true;
     }
     Node Prize(string name)=>map.actors.FirstOrDefault(a=>a.name==name);
     public float RewardX=>L==2?5.5f:L==3?(Prize("出口")?.x??24.6f):0;
