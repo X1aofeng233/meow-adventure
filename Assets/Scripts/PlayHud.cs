@@ -68,7 +68,7 @@ public sealed partial class Adventure {
         if(g.L==1&&p.x>61&&p.x<76.45f)return Tr("从左侧黄棚助跑二段跳，向右按 Shift 翻滚","Run off the left awning. Double jump, then Shift to roll.");
         if(g.L==1&&p.x>76.45f&&!g.Ready)return Tr("回程从右墙顶向左二段跳，接 Shift 翻滚","Return from the right wall with a double jump and left roll.");
         if(g.L==3&&g.BPipeCrossed&&p.y<5&&p.x>53&&p.x<67&&g.HasMap)return Tr("沿井底往右，按 E 乘 B 管返回","Go right. Press E at pipe B to return.");
-        if(g.L==4&&p.x>162.7f&&p.floor!=null&&!g.Ready)return Tr("商店下方是深坑，向左跳可返回","Pit below. Jump left to go back.");
+        if(g.L==4&&p.x>162.7f&&p.floor!=null&&!g.Ready)return Tr("下方是深坑，到左侧 D 管按 E 返回","Pit below. Press E at pipe D to return.");
         if(g.L==5&&p.x>164.65f&&!g.Ready)return Tr("在墙边向左二段跳，回去补足击杀","Double jump left beside the wall to return.");
         if(g.Ready)return Tr("首领门已开启，抵达后按 G","Gate open · Press G at the gate");
         if(g.L==1&&p.x<28){
@@ -335,6 +335,8 @@ public sealed partial class Adventure {
             "这只桶已落下"=>"This bucket has already dropped",
             "落桶！离开标记区"=>"Bucket falling! Leave the marked area",
             "备用线路已接通"=>"Backup circuit connected",
+            "铃响 4 秒 · 可推入敌人"=>"Bell active for 4s · Push enemies into range",
+            "铃声吸引最多 4 秒"=>"Bell lure lasts up to 4s",
             "铃响了 · 目标抵达后停留 5 秒"=>"Bell rung · Targets wait 5s after arrival",
             "空铃 · 踏钮可走备用线路"=>"No target · Backup circuit available",
             "地图碎片"=>"Map shard  +1",

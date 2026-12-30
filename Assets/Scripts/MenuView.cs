@@ -105,6 +105,7 @@ public sealed partial class Adventure {
             else Ui("notch",690,394+40*i,16,15,.55f);
             Text(Equipment(i),728,382+40*i,288,35,18,set>0?Aqua:Grey);
         }
+        if(g.r.Suit>0)Text(Tr("套装 · ","Set · ")+SetEffect(g.r.Suit),650,499,384,24,15,Gold);
         Text(Tr("F11    切换全屏","F11    Fullscreen"),654,535,375,36,18,Grey,-1);
     }
 

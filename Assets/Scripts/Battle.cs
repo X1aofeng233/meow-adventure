@@ -341,7 +341,7 @@ namespace Paws
             if (state == State.Open && window > 0 && Within(px, py, face, reach, x, y, .68f))
             {
                 if (level == 2) damage = 1;
-                hp = Math.Max(second ? 0 : split[level], hp - damage);
+                hp = Math.Max(level == 4 ? neonFloor : second ? 0 : split[level], hp - damage);
                 countered = true;
                 if (hp <= 0)
                 {

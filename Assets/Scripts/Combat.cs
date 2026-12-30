@@ -65,7 +65,13 @@ public sealed partial class Game {
         p.landTime=.08f*(1-.25f*r.Mod(2,2));
         var lastVine=p.vine;var platform=p.ignored;float prevY=p.y,prevX=p.x;
         bool grounded=p.floor!=null;
-        p.Step(tiles,k,vines,forced,glide>0,autoGrabVines:L==2);
+        // Add lowered heads only for player movement. They cannot become
+        // permanent platforms or alter enemy sight and projectile paths.
+        int terrainCount=tiles.Count;
+        if(RefinementMap&&b==null)foreach(var d in devices)
+            if(d.pressBlock!=null&&d.phase==2&&!d.used)tiles.Add(d.pressBlock);
+        try{p.Step(tiles,k,vines,forced,glide>0,autoGrabVines:L==2);}
+        finally{if(tiles.Count>terrainCount)tiles.RemoveRange(terrainCount,tiles.Count-terrainCount);}
         // Preserve the full airtime of the double jump between upper decks.
         float ceiling=glide>0?Max(6.35f,prevY-.04f):7.65f;
         if(L==4&&b!=null&&p.y>ceiling){

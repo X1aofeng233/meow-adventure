@@ -266,7 +266,13 @@ namespace Paws
                 ArtAt("gear",x,y,h,w,hot?a:0,1,hot?Color.white:color);
                 return;
             }
-            if(hot||warn)Zone(x,y,w,h,hot,locked);
+            // The plate checks the foot centre with a 0.18 margin on both sides.
+            bool plate=g.L==4&&d.key=="electric";
+            bool press=d.key=="press"&&(g.L==3||g.L==4);
+            float footprint=plate||press?2*d.HitHalfWidth:w;
+            if(press&&warn)h=Max(d.h,d.a.y-y);
+            if(warn||hot&&!press)Zone(x,y,footprint,h,hot,locked);
+            if(press&&hot)color=Mint;
             switch(d.key){
                 case "press":
                     ArtAt("dropStripe",x,y+.02f,.11f,w);
@@ -278,7 +284,7 @@ namespace Paws
                     RectAt(d.a.x,d.a.y+.9f,w*.8f,.15f,Ink);
                     Line(d.a.x,d.a.y+.91f,headX,head+.46f,.23f,C(0x8699AF));
                     Line(d.a.x-.045f,d.a.y+.91f,headX-.045f,head+.46f,.065f,Cream);
-                    ArtAt("press"+g.L,headX,head,.72f,w);
+                    ArtAt("press"+g.L,headX,head,Device.PressHeight,w);
                     RectAt(headX,head+.53f,.38f,.09f,color);
                     break;
                 case "laser":
@@ -300,6 +306,15 @@ namespace Paws
                             RectAt(k,y+.085f,.12f,.063f,color);
                     }
                     break;
+            }
+            if(plate&&(warn||hot)){
+                // Neighbouring plates can be half a cycle apart. Give each its own clock.
+                float progress=warn?Clamp01((d.t-d.safe)/d.warn):1-Clamp01(a/d.active);
+                float barY=y+.69f;
+                RectAt(x,barY,w,.105f,Ink);
+                if(progress>.001f)RectAt(x-.5f*w*(1-progress),barY,w*progress,.075f,color);
+                for(int side=-1;side<=1;side+=2)
+                    RectAt(x+side*d.HitHalfWidth,y+.25f,.055f,.5f,color);
             }
             if(warn&&Abs(p.x-x)<5)Tag(x,y+h+.23f,d.a.name,Gold);
         }
@@ -382,7 +397,7 @@ namespace Paws
         {
             float x=d.x,y=d.y;
             if(d.used&&d.key!="rope")return;
-            if(d.key=="bell"&&Seen(d.a.bx,d.a.by))Chime(d.a.bx,d.a.by,Max(0,d.cd));
+            if(d.key=="bell"&&Seen(d.a.bx,d.a.by))Chime(d.a.bx,d.a.by,Max(0,d.cd)/(g.L==3||g.L==4?Game.BellSeconds:1));
             if(!Seen(x,y,Max(4,d.a.h))&&!(d.key=="barrel"&&Seen(d.a.x,d.a.y)))return;
             if(d.Period>0){Trap(d);return;}
             string label=null;
@@ -472,7 +487,7 @@ namespace Paws
                     if(tp)Strip("fx/paired",x,y+.78f,1.64f,1.84f,t,1,col);
                     else Pipe(x,y,.84f,.83f,ok,col);
                     if(!powered)ArtAt("lock",x,y+.32f,.36f);
-                    label=tp?n:((char)('A'+index))+" 管"+(powered?g.L==4?d.a.exitOnly?" · 出":" · 入":" ↔":g.L==4?" · 先取片":" · 断电");
+                    label=tp?n:((char)('A'+index))+" 管"+(powered?" ↔":g.L==4?" · 先取片":" · 断电");
                     tagY=y+(tp?1.89f:1.13f);
                     break;
                 case "shard":

@@ -23,6 +23,7 @@ public sealed partial class Game {
     public Dictionary<string,Store> stores=new Dictionary<string,Store>();
     public Page page;
     public int guideLine;
+    Device introGuide;
     public int kills,terrain,hurts,round,gearDrops,room,version;
     public bool pushed,spiked,steam,press,pair,electric,pulse,token,healed,wormhole,won,landed;
     float useBuffer; bool shopBuffer,gateBuffer;
@@ -127,7 +128,13 @@ public sealed partial class Game {
             if(a.kind=="敌人"){
                 if(a.official||a.tutorial)foes.Add(new Foe{data=a,x=a.x,y=a.y,hp=a.tutorial?3:Health[L-1,a.type],max=a.tutorial?3:Health[L-1,a.type]});
             }else{
-                var d=new Device(a);devices.Add(d);
+                var d=new Device(a);
+                // Once down, only the visible metal head deals contact damage.
+                if(RefinementMap&&d.key=="press"){
+                    d.h=Device.PressHeight;
+                    d.pressBlock=new Tile{id=a.id,x=d.x-d.w*.5f,x2=d.x+d.w*.5f,y=d.y+d.h,h=d.h,noDrop=true};
+                }
+                devices.Add(d);
                 if(d.key=="vine")vines.Add(a);
                 if(d.key=="shop")stores[a.id]=new Store(r,r.seed+L*73+(a.stop=="mid"?1:2));
             }
@@ -139,6 +146,7 @@ public sealed partial class Game {
             if(p.floor!=null)x=Min(x,p.floor.x2-.60f);
             devices.Add(new Device(new Node{id="guide-"+L,kind="角色",name="哈基米德",x=x,y=p.y}));
         }
+        introGuide=boss?null:devices.Find(d=>d.key=="guide");
         if(!boss&&L==1)achievement?.Invoke("夜市初遇");
     }
     void transitionReset(){
@@ -188,6 +196,10 @@ public sealed partial class Game {
             if(GateElapsed>=GateDuration-.0001f)Arrive();
             return;
         }
+        // Initial approach only. Leaving or initiating combat ends protection
+        // for this visit, so retreating here cannot reset enemy awareness.
+        if(introGuide!=null&&(p.x>introGuide.x+1.21f||Abs(p.y-introGuide.y)>1||
+            k.claw||k.push||k.skill!=0||k.super))introGuide=null;
         visualTime+=Dt;
         if(L==5&&won&&CoreTicks<CoreOpenTicks){CoreTicks++;k.use=false;}
         if(won)AdvanceShard();
@@ -280,7 +292,7 @@ public sealed partial class Game {
         if(energyBefore<100&&r.energy>=100)Fx("full",p.x,p.y);
         if(!readyBefore&&Ready)Fx("gate",p.x,p.y);
         if(r.hp<=0||transit!=null)return;
-        if(p.floor!=null&&p.x>p.floor.x+1&&p.x<p.floor.x2-1&&!Danger(p.x,p.y,1)&&p.floor.x2-p.floor.x>2.3f){
+        if(p.floor!=null&&p.x>p.floor.x+1&&p.x<p.floor.x2-1&&!Danger(p.x,p.y,1)&&p.floor.x2-p.floor.x>2.3f&&(!RefinementMap||tiles.Contains(p.floor))){
             ax=p.x;ay=p.y;
         }
         foreach(var d in drops) if(!d.taken&&d.shop==null&&Near(d.x,d.y,.78f)&&r.hp<9){r.hp++;d.taken=true;Sfx("回复");Fx("heal",d.x,d.y+.4f);}

@@ -23,10 +23,58 @@ public sealed partial class Game {
         // impacts and shield resets outside the player's audible range.
         if(Abs(p.x-x)<=9.6f&&Abs(p.y-y)<=5.4f)Sfx(cue);
     }
+    bool RefinementMap=>L==3||L==4;
+    bool TrapAt(float x,float y){
+        foreach(var d in devices)if(d.Period>0&&!d.used&&d.Covers(x,y))return true;
+        return false;
+    }
+    // Projectiles and their warning rays pass through shops, but not solid tiles.
+    internal bool ShotBlocked(float x,float y)=>!Clear(tiles,x,y,.07f,.08f);
+    bool ShopBlocks(Foe f,float next)=>ShopBlocks(f.x,f.y,next);
+    internal bool ShopBlocks(float current,float y,float next){
+        foreach(var d in devices)if(d.key=="shop"&&Abs(y-d.y)<1&&Abs(next-d.x)<1.8f&&
+            Abs(next-d.x)<Abs(current-d.x))return true;
+        return false;
+    }
+    // Search both ways along continuous ground. A dormant hazard is not a refuge.
+    void Retreat(Foe f){
+        f.wind=f.charge=f.lure=0;
+        f.heardBell=null;
+        f.avoidTraps=true;
+        f.escaping=false;
+        bool leftOpen=true,rightOpen=true;
+        float ledge=float.NaN;
+        for(int n=1;n<=100&&(leftOpen||rightOpen);n++){
+            for(int side=-1;side<=1;side+=2){
+                if(side<0?!leftOpen:!rightOpen)continue;
+                float x=f.x+side*n*.10f;
+                if(Ground(tiles,x,f.y,.03f)==null||!Clear(tiles,x,f.y,.29f,.72f)||ShopBlocks(f,x)){
+                    if(float.IsNaN(ledge)&&Ground(tiles,x,f.y,.03f)==null&&SafeLanding(x,f.y))ledge=x;
+                    if(side<0)leftOpen=false;else rightOpen=false;
+                    continue;
+                }
+                if(TrapAt(x,f.y)||TrapAt(x-.15f,f.y)||TrapAt(x+.15f,f.y))continue;
+                f.refuge=x;f.escaping=true;return;
+            }
+        }
+        if(!float.IsNaN(ledge)){f.refuge=ledge;f.escaping=true;}
+    }
+    // Only walk off a fully trapped platform if the first floor underneath
+    // supports the whole body and the vertical route is unobstructed.
+    bool SafeLanding(float x,float y){
+        Tile floor=null;
+        foreach(var t in tiles)if(x>t.x&&x<t.x2&&t.y<y&&(floor==null||t.y>floor.y))floor=t;
+        if(floor==null||x-floor.x<.29f||floor.x2-x<.29f||y-floor.y>5)return false;
+        for(float h=y;h>floor.y;h-=.1f)
+            if(!Clear(tiles,x,h,.29f,.72f))return false;
+        return Clear(tiles,x,floor.y,.29f,.72f)&&!TrapAt(x,floor.y);
+    }
     bool Walk(Foe f,float dx,bool canFall=false){
         float next=f.x+dx;
         if(!Clear(tiles,next,f.y,.29f,.72f))return false;
-        foreach(var d in devices)if(d.key=="shop"&&Abs(f.y-d.y)<1&&Abs(next-d.x)<1.8f)return false;
+        // As in V4, forced displacement may cross the merchant in either direction.
+        if(!canFall&&ShopBlocks(f,next))return false;
+        if(f.avoidTraps&&!canFall&&!f.escaping&&f.lure<=0&&TrapAt(next,f.y)&&!TrapAt(f.x,f.y))return false;
         if(Ground(tiles,next,f.y,.03f)==null&&(!canFall||f.Elite))return false;
         f.x=next;f.moving=true;return true;
     }
@@ -34,8 +82,7 @@ public sealed partial class Game {
         int attackers=0;foreach(var f in foes)if(!f.Dead&&(f.wind>0||f.charge>0))attackers++;
         for(int i=shots.Count-1;i>=0;i--){
             var s=shots[i];s.x+=s.dx*Dt;s.y+=s.dy*Dt;s.life-=Dt;s.age+=Dt;
-            bool remove=s.life<=0||!Clear(tiles,s.x,s.y,.07f,.08f);
-            foreach(var d in devices)if(d.key=="shop"&&Abs(d.y-s.y)<1.1f&&Abs(s.x-d.x)<1.85f)remove=true;
+            bool remove=s.life<=0||ShotBlocked(s.x,s.y);
             bool obstacle=remove;
             if(!remove&&Abs(s.x-p.x)<.37f&&Abs(s.y-p.y-.27f)<.35f){Hurt("飞弹");remove=true;}
             if(remove){
@@ -46,8 +93,13 @@ public sealed partial class Game {
         }
         foreach(var f in foes){
             if(f.Dead){
-                if(f.respawn>0&&(f.respawn-=Dt)<=0){f.x=f.data.x;f.y=f.data.y;f.hp=f.max;f.tagged=false;f.vy=f.push=0;}
+                if(f.respawn>0&&(f.respawn-=Dt)<=0){f.x=f.data.x;f.y=f.data.y;f.hp=f.max;f.tagged=f.escaping=f.avoidTraps=false;f.heardBell=null;f.lure=f.lureCooldown=0;f.vy=f.push=0;}
                 continue;
+            }
+            if(RefinementMap){
+                f.lureCooldown=Max(0,f.lureCooldown-Dt);
+                f.lure=Max(0,f.lure-Dt);
+                if(f.lure<.0001f)f.lure=0;
             }
             f.moving=false;f.danger-=Dt;f.flash-=Dt;f.stun-=Dt;f.rest-=Dt;
             float dist=p.x-f.x,dy=p.y-f.y;
@@ -59,14 +111,26 @@ public sealed partial class Game {
             if(Ground(tiles,f.x,f.y,.03f,.008f)==null){
                 f.vy-=29.43f*Dt;float ny=f.y+f.vy*Dt;
                 foreach(var t in tiles)if(f.x>t.x&&f.x<t.x2&&f.y>=t.y&&ny<=t.y){ny=t.y;f.vy=0;}
-                f.y=ny;f.wind=f.charge=f.lure=0;
+                f.escaping=false;f.y=ny;f.wind=f.charge=f.lure=0;
                 if(ny<bottom-1.9f){
                     if(f.pushed&&!f.Elite)Defeat(f,"pit",f.fromSuper);
                     else {f.x=f.data.x;f.y=f.data.y;f.vy=0;}
                 }
                 continue;
             }
-            if(f.data.tutorial||f.stun>0||Abs(f.push)>.001f)continue;
+            if(Abs(f.push)>.001f)continue;
+            if(f.escaping){
+                float dx=Motor.Clamp(f.refuge-f.x,-.10f,.10f);
+                f.face=Sign(dx);
+                bool stepOff=Ground(tiles,f.x+dx,f.y,.03f)==null&&SafeLanding(f.x+dx,f.y);
+                if(!Walk(f,dx,stepOff)||Abs(f.x-f.refuge)<.001f){
+                    f.escaping=false;
+                    if(!stepOff&&TrapAt(f.x,f.y))Retreat(f);
+                    else f.rest=Max(f.rest,.35f);
+                }
+                continue;
+            }
+            if(f.data.tutorial||f.stun>0)continue;
             if(f.charge>0){
                 f.charge-=Dt;
                 if(!Walk(f,f.face*.20f))f.charge=0;
@@ -103,11 +167,12 @@ public sealed partial class Game {
                 continue;
             }
             if(f.lure>0){
-                f.lure-=Dt;float dx=f.wait-f.x;
+                if(!RefinementMap)f.lure-=Dt;
+                float dx=f.wait-f.x;
                 if(Abs(dx)>.055f){f.face=Sign(dx);if(!Walk(f,Sign(dx)*.06f))f.lure=0;}
                 continue;
             }
-            if(f.rest>0)continue;
+            if(f.rest>0||introGuide!=null)continue;
             bool ranged=type==1||type==2&&(Abs(dist)>=2.2f||Abs(dy)>.7f||Abs(dist)>1.6f&&f.shooting);
             float range=(ranged?8:type==3?5:6)*(f.Elite?1.2f:1);
             if(Abs(dist)>range||Abs(dy)>(ranged?(L>=4?2.45f:3.2f):.65f)||!Sight(f.x,f.y+.4f,p.x,p.y+.3f)){

@@ -9,7 +9,10 @@ public sealed partial class Adventure {
     void RoutePanel(){
         if(g.b==null){
             if(routeSheet==null)routeSheet=new RouteSheet();
-            if(routeSheet.Paint(this))return;
+            if(routeSheet.Paint(this)){
+                if(g.L==4)Text(Tr("按 E 双向穿管 · 取片后接通 C 管","E: travel both ways · Shard unlocks C"),254,155,495,30,17,Aqua);
+                return;
+            }
         }
         OriginalRoutePanel();
     }
@@ -366,11 +369,11 @@ public sealed partial class Adventure {
         RectFill(px-2,py-14,4,13,Aqua);
         Text(Tr("红点  存活敌人      数字  配对门      字母  管道      黄台  可下穿","Red   Enemies     Numbers   Portals     Letters   Pipes     Gold   Drop through"),90,505,1100,36,17,Grey,-1);
         Rule(80,551,1122);
-        string[] hint={"","从街尾白墙跳上黄棚，向右登顶取片。过广场前从低棚二段跳，接 Shift 翻滚。","从箱子左侧按 K，避开黄台尖刺。松开方向键按 W 抓藤，在藤 2 左侧取片。","拉 1、4 号铃接通 A、B 管。用 B 管往返碎片井。C 管连接西廊和仓顶。","货舱齿轮右侧有薄荷。沿双塔连廊右端下穿，取片后 C 管才会开放。","按 E 穿同号门。先放 3 号桶削弱精英，经 TP6 登岛，再从 TP7 去终点。"};
+        string[] hint={"","从街尾白墙跳上黄棚，向右登顶取片。过广场前从低棚二段跳，接 Shift 翻滚。","从箱子左侧按 K，避开黄台尖刺。松开方向键按 W 抓藤，在藤 2 左侧取片。","拉 1、4 号铃接通 A、B 管。用 B 管往返碎片井。C 管连接西廊和仓顶。","齿轮右侧有薄荷。按 E 双向穿管。双塔右端下穿取片后，C 管两端开放。","按 E 穿同号门。先放 3 号桶削弱精英，经 TP6 登岛，再从 TP7 去终点。"};
         string[] guide={"","Climb the awnings to the roof. Double jump and roll from the low awning before the plaza.",
             "Push from the left with K. Watch for spikes on gold platforms. The shard is left of vine 2.",
             "Bells 1 and 4 power pipes A and B. Use B both ways for the shard. C links the west hall to the roof.",
-            "Find catnip past the gear. Drop on the right of the towers. The shard opens pipe C.",
+            "E: travel both ways. Drop right of the towers for the shard to unlock C. Catnip is past the gear.",
             "Drop bucket 3 before taking TP6 to face the elite. Use TP7 to cross the last wall."};
         Text(Tr(hint[g.L],guide[g.L]),78,561,1120,56,20,Aqua,-1);
     }
