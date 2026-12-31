@@ -12,6 +12,7 @@ public sealed partial class Adventure {
     internal System.Action<string> soundProbe;
 #endif
     void Play(string key){
+        if(key=="管道"&&g!=null&&g.RidingPipe)return;
         switch(key){
             case "敌人败退":RequestMeow(DefeatKind.Normal);break;
             case "精英败退":RequestMeow(DefeatKind.Elite);break;
@@ -105,12 +106,13 @@ public sealed partial class Adventure {
         if(silent!=audioMuted){
             audioMuted=silent;
             if(silent){
+                ResetPipeSound();
                 StopMeows();
                 StopVoices(sceneVoices);StopVoices(uiVoices);lastSound.Clear();
             }else Play("选中");
         }
         if(mode=="menu"){
-            if(!audioMenu){StopVoices(sceneVoices);StopMeows();}
+            if(!audioMenu){ResetPipeSound();StopVoices(sceneVoices);StopMeows();}
             SyncMusic(silent);
             audioMenu=true;worldPaused=false;return;
         }
@@ -118,7 +120,7 @@ public sealed partial class Adventure {
         bool paused=demoPaused||mode=="pause"||mode=="route"||mode=="giveup"||
             mode=="controls"&&previous=="pause"||mode=="game"&&(g.page==Page.Store||g.page==Page.Guide);
         SyncMusic(silent||paused);
-        if(!silent)SyncMeows(paused);
+        if(!silent){SyncPipeSound(paused);SyncMeows(paused);}
         if(paused!=worldPaused){
             worldPaused=paused;
             foreach(var v in sceneVoices)if(v){
@@ -146,6 +148,8 @@ public sealed partial class Adventure {
         return mask;
     }
     void ResetSound(){
+        ResetPipeSound();
+        if(!mute&&!replaying&&g.pipes.Count>0)LoadPipeSound();
         PrepareMeows();
         StopMeows();
         wuShieldSound=false;
@@ -164,6 +168,9 @@ public sealed partial class Adventure {
     // Snapshot changes are observed even while muted, so unmuting cannot replay old cues.
     void SampleSound(){
         if(soundMap!=g.map||soundBattle!=g.b)ResetSound();
+        SamplePipeSound();
+        // Cabin patterns freeze during transit. Do not retrigger a fixed warning beat.
+        if(g.RidingPipe&&g.b!=null)return;
         var p=g.p;var r=g.r;
         bool practicing=g.trialTime>0,powered=r.power>0,full=r.energy>=100;
         int cd=Cooling();

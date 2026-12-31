@@ -19,8 +19,7 @@ public sealed partial class Adventure {
     void PawHud(){
         if(paw==null)paw=new PawMasks();
         var r=g.r;
-        var feet=world.Cam.WorldToViewportPoint(new Vector3(g.p.x,g.p.y,0));
-        float hx=640+(feet.x-.5f)*layer.Width,hy=360-(feet.y-.5f)*layer.Height-layer.OffsetY;
+        float hx=heroScreen.x,hy=heroScreen.y-layer.OffsetY;
         float now=g.visualTime;
         bool fresh=paw.run!=r||now<paw.time;
         bool powered=r.power>0,charged=powered||r.energy>=100;

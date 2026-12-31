@@ -46,7 +46,13 @@ public sealed partial class WorldView {
             }
             StarCore(b,false);
         }
-        if(b.room==2){
+        if(b.room==2&&g.pipes.Count>0){
+            Pipes();
+            if(!g.RidingPipe){
+                Tag(b.PipeX(true)+1.04f,b.PipeY(true)+.92f,"E  管道",Mint);
+                Tag(b.PipeX(false),b.PipeY(false)+1.11f,"E  返回",Mint);
+            }
+        }else if(b.room==2){
             piece="L5-cabins-v2-v21";
             Pipe(b.PipeX(true),b.PipeY(true),.74f,.74f,true,Mint);
             piece="L5-cabins-v2-v22";

@@ -100,7 +100,7 @@ public sealed partial class Adventure:MonoBehaviour {
         StartRun(new Run{seed=seed},true);
         if(opening)StartComic(0);
     }
-    void Switch(string next){previous=mode;mode=next;selection=goal=0;noticeTime=dealFlash=0;purchase=false;accumulator=0;held=default;}
+    void Switch(string next){CancelScope();previous=mode;mode=next;selection=goal=0;noticeTime=dealFlash=0;purchase=false;accumulator=0;held=default;}
     void Alert(string s){notice=s;noticeTime=2;}
     bool Down(KeyCode k){
 #if PAWS_REPLAY
@@ -130,8 +130,9 @@ public sealed partial class Adventure:MonoBehaviour {
         if(mode=="route"){if(Down(KeyCode.M)||Down(KeyCode.Escape)||Click){Play("选中");Switch("game");}}
         else if(mode!="game")MenuInput();
         else if(g.page!=Page.Play)PageInput();
-        else if(Down(KeyCode.M)&&g.b==null&&!g.Crossing){Play("选中");Switch("route");}
+        else if(Down(KeyCode.M)&&g.b==null&&!g.Crossing&&!g.RidingPipe){Play("选中");Switch("route");}
         else if(Down(KeyCode.Escape)&&g.ending<=0){Play("选中");Switch("pause");}
+        else if(ReadScope()){RenderWorld();return;}
         else{
             if(Down(KeyCode.T))details=!details;
             held.dx=(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow)?1:0)-(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow)?1:0);
@@ -148,9 +149,9 @@ public sealed partial class Adventure:MonoBehaviour {
                 accumulator-=.02f;
                 var key=held;
                 held=new Keys{dx=key.dx,dy=key.dy,up=key.up,claw=clawHeld&&!waitForClawRelease};
-                bool crossing=g.Crossing;
+                bool crossing=g.Crossing||g.RidingPipe;
                 g.Tick(key);SampleSound();
-                if(crossing||g.Crossing)held=default;
+                if(crossing||g.Crossing||g.RidingPipe)held=default;
                 if(g.page!=Page.Play){
                     selection=g.browsing!=null?g.browsing.slot+3:g.page==Page.Store&&g.Closest()?.a.stop=="end"?3:0;
                     purchase=false;goal=0;held=default;accumulator=0;

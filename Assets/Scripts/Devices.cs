@@ -36,6 +36,7 @@ public sealed partial class Game {
         return true;
     }
     public void Use(bool shop=false,bool gate=false){
+        if(RidingPipe)return;
         var d=Closest(shop,gate);
         browsing=null;
         if(!gate&&!shop){
@@ -68,7 +69,8 @@ public sealed partial class Game {
                 }
                 transit=d;warp=tp?.15f:.85f;act="";p.vine=null;
                 foreach(var other in devices)if(other.a.id==a.link||other==d)other.cd=tp?1.5f:.88f;
-                Fx(tp?"depart":"enter",p.x,p.y,p.face);Sfx(tp?"传送门":"管道");break;
+                if(tp||!BeginPipe(a))Fx(tp?"depart":"enter",p.x,p.y,p.face);
+                Sfx(tp?"传送门":"管道");break;
             case "bell":Ring(d);break;
             case "rope":
                 var bucket=devices.Find(v=>v.key=="barrel"&&v.a.id==a.link);
