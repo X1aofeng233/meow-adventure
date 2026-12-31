@@ -83,6 +83,7 @@ namespace Paws
         }
         void OnDestroy()
         {
+            DisposePipes();
             ReleaseGate();
             ReleaseCombatInk();
             ReleaseWarnings();
@@ -159,6 +160,7 @@ namespace Paws
             float aspect=Max(.5f,Cam.aspect),dt=Min(.06f,Time.unscaledDeltaTime);
             hh=arena?Max(5.45f,(g.right-g.left+1.2f)/(2*aspect)):Max(5.4f,6.1f/aspect);
             hw=hh*aspect;
+            if(UpdateScopeCamera())return;
             float x,y;
             if(arena){
                 x=(g.left+g.right)*.5f;
@@ -184,6 +186,7 @@ namespace Paws
             }
             Cam.backgroundColor=C(0x222A38);
             if(g.L==5&&arena){hh=Max(6.2f,10.15f/aspect);hw=hh*aspect;cy=g.bottom+3.58f;Cam.backgroundColor=C(0x11192A);}
+            PipeCamera();
             Cam.orthographicSize=hh;
             Cam.transform.position=new Vector3(cx,cy,-10);
         }
@@ -482,12 +485,17 @@ namespace Paws
                     if(Abs(p.x-x)<1.5f&&p.vine==null){label="W  抓藤";tagY=y+.28f;}
                     break;
                 case "portal":case "pipe":
+                    if(d.key=="pipe"&&g.PipeAt(d.a)!=null)return;
                     bool tp=d.key=="portal",powered=g.Powered(d),ok=powered&&d.cd<=0;
                     int index=tp?n[n.Length-1]-'1':(n[0]>='A'&&n[0]<='G'?n[0]:n[n.Length-1])-'A';
                     col=Doors[Clamp(index,0,6)];
                     if(!ok)col=C(0xA7A7AE);
                     Halo(x,y+.7f,2,A(col,.55f));
-                    if(tp)Strip("fx/paired",x,y+.78f,1.64f,1.84f,t,1,col);
+                    if(tp&&g.L==5&&index>=0&&index<Doors.Length){
+                        Strip(ScopeGates[index],x,y+.78f,1.64f,1.84f,t+scopeClock,1,ok?Color.white:col);
+                        DrawScope(d,Doors[index]);
+                    }
+                    else if(tp)Strip("fx/paired",x,y+.78f,1.64f,1.84f,t,1,col);
                     else Pipe(x,y,.84f,.83f,ok,col);
                     if(!powered)ArtAt("lock",x,y+.32f,.36f);
                     label=tp?n:((char)('A'+index))+" 管"+(powered?" ↔":g.L==4?" · 先取片":" · 断电");
@@ -514,6 +522,7 @@ namespace Paws
         void Exploration()
         {
             Device near=g.Closest();
+            Pipes(near);
             foreach(var a in g.tiles)RouteMarks(a);
             foreach(var d in g.devices){piece=d.a.id;DeviceView(d,d==near);}
             piece=null;
@@ -619,6 +628,7 @@ namespace Paws
         }
         public void Draw(Game game,bool snap,bool effects,bool title=false)
         {
+            ResetPipeDraw();
             if(game==null)return;
             gateFront=null;
             if(game!=g||game.sceneTime<lastTime)gateOpenedAt=-1;
@@ -645,7 +655,8 @@ namespace Paws
             if(neon)for(int i=0;i<2;i++)NeonBoard(g.b,i);
             if(g.b==null)Exploration();else Arena();
             PeaceBehindPlayer();
-            if(g.Crossing&&gateFront)DrawGateHero();else Player();
+            if(g.RidingPipe)PipeHero();
+            else if(g.Crossing&&gateFront)DrawGateHero();else Player();
             if(gateFront)Paint(gateFront,gateX,gateY,GateSize,GateSize,effects?Color.white:A(Color.white,.55f));
             if(neon&&!g.won)NeonForeground(g.b);
             Sparks();

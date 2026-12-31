@@ -66,6 +66,8 @@ public sealed partial class Adventure {
                 "Last stop, Hajimi! If you're surrounded,","press [4] to use Hiss and push enemies away."),
             new Lesson("按 [E] 穿过传送门，相同编号的门彼此相通。","遇到第一堵高墙，就往上找三号门。",
                 "Press [E] to travel between matching numbered portals.","At the first wall, climb up to Portal 3."),
+            new Lesson("在门旁的猫眼望远镜前长按 [E]，就能看到同色的门。","松开 [E] 回到哈基米身边，走到门前再按 [E] 传送。",
+                "Hold [E] at the cat-eye scope to see the matching portal.","Release [E] to look back, then press [E] at the portal to travel."),
             new Lesson("等激光熄了再跑，脉冲圈一亮就跳出去！","别忘了用三号吊桶砸右岛的精英猫。",
                 "Wait out the lasers and jump clear of pulse rings!","Drop Bucket 3 on the elite on the right island."),
             new Lesson("进了星舰，先打碎中央水晶。","从亮起的星门进舱，逐个击碎供能水晶！",

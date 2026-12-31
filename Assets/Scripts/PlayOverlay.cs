@@ -16,7 +16,10 @@ public sealed partial class Adventure {
             return;
         }
         hudInset=Round((layer.Height-720)/2);
-        var feet=world.Cam.WorldToViewportPoint(new Vector3(g.p.x,g.p.y,0));
+        // In transit the physics body stays at the entrance. Fade the HUD around the moving paw.
+        var pos=new Vector3(g.p.x,g.p.y,0);
+        if(g.RidingPipe)g.trip.path.Sample(g.trip.Distance,out pos.x,out pos.y,out _,out _);
+        var feet=world.Cam.WorldToViewportPoint(pos);
         heroScreen=new Vector2(640+(feet.x-.5f)*layer.Width,360-(feet.y-.5f)*layer.Height);
         UpdateHudFocus();
         layer.OffsetY=-hudInset;
@@ -131,6 +134,8 @@ public sealed partial class Adventure {
     }
     void PlayContext(){
         if(g.b!=null||g.transit!=null||g.Crossing)return;
+        var scope=NearbyScope();
+        if(scope!=null){ScopePrompt(scope);return;}
         var d=g.Closest();
         foreach(var item in g.drops){
             if(!item.taken&&item.shop!=null&&g.Near(item.x,item.y,1)&&(d==null||Abs(item.x-g.p.x)<Abs(d.x-g.p.x))){

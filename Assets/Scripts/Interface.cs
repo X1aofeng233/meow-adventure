@@ -76,6 +76,7 @@ public sealed partial class Adventure {
         if(mode=="route")RoutePanel();
         else if(mode!="game")Menu();
         else if(g.page==Page.Guide)GuidePanel();
+        else if(g.page==Page.Play&&ScopeAway){ScopeView();layer.End();return;}
         else if(g.page==Page.Play){
             layer.ReserveHero(world.Cam.WorldToViewportPoint(new Vector3(g.p.x,g.p.y,0)));
             world.Labels(layer);

@@ -1,0 +1,10 @@
+猫咪大冒险 · 空管长喵
+
+Art/Sound/Pipe 下八条 WAV 为 48 kHz 单声道。
+
+B_Go 与 B_Back 分别从 ghostlung 的 Cat Meow 取 0.040–1.080 秒和 1.306–2.464 秒。对录音进行裁切、滤波、音调处理和管壁反射混音。
+https://freesound.org/people/ghostlung/sounds/381783/
+录音授权 CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+原始录音同本工程《击败猫叫来源》中的 381783.mp3。
+
+B_Hop、B_In、B_Air、B_Bend、B_Out、B_Land 为本次合成，分别用于起跳、钻入、气流、转角、出管和落地。

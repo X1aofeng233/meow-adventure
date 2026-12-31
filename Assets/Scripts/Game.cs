@@ -145,6 +145,7 @@ public sealed partial class Game {
             if(p.floor!=null)x=Min(x,p.floor.x2-.60f);
             devices.Add(new Device(new Node{id="guide-"+L,kind="角色",name="哈基米德",x=x,y=p.y}));
         }
+        BindPipes();
         introGuide=boss?null:devices.Find(d=>d.key=="guide");
         if(!boss&&L==1)achievement?.Invoke("夜市初遇");
     }
@@ -257,6 +258,11 @@ public sealed partial class Game {
     }
     public void Tick(Keys k){
         if(page!=Page.Play||r.hp<=0)return;
+        bool pipeTick=RidingPipe;
+        if(pipeTick){
+            k=default;
+            if(AdvancePipe())return;
+        }
         // Keep the old room for the entry frames. Do not advance the run
         // clock, enemies, cooldowns or the next encounter during the cut.
         if(Crossing){
@@ -291,7 +297,7 @@ public sealed partial class Game {
                 var a=transit.a;
                 if(Clear(tiles,a.tx,a.ty)&&Ground(tiles,a.tx,a.ty,.22f,.14f)!=null){
                     p.Place(a.tx,a.ty,Ground(tiles,a.tx,a.ty));invul=transit.key=="portal"?.3f:.25f;version++;
-                    Fx(transit.key=="portal"?"arrive":"exit",p.x,p.y,p.face);
+                    if(!pipeTick)Fx(transit.key=="portal"?"arrive":"exit",p.x,p.y,p.face);
                     if(L==3&&transit.key=="pipe"&&a.name=="管道B"&&!BPipeCrossed){
                         BPipeCrossed=true;
                         Tell("B 管已通过，碎片已解锁");
@@ -332,6 +338,15 @@ public sealed partial class Game {
                 }
                 if(b.warp){
                     if(L==5){nextClaw=comboTimer=stun=0;combo=0;}
+                    if(L==5&&oldRoom==2&&room==2&&pipes.Count>0){
+                        var path=pipes[0];
+                        bool toLeft=Abs(b.warpX-path.left.x)<.01f&&Abs(b.warpY-path.left.y)<.01f;
+                        var entry=toLeft?path.right:path.left;
+                        if(BeginPipe(entry)){
+                            act="";glide=0;Sfx("管道");
+                            return;
+                        }
+                    }
                     p.Place(b.warpX,b.warpY,Ground(tiles,b.warpX,b.warpY));ax=p.x;ay=p.y;
                     invul=Max(invul,b.protection);act="";glide=0;
                     bool pipe=oldRoom==room&&!(L==5&&room==0);
