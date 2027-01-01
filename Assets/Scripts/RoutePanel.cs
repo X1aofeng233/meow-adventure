@@ -367,7 +367,8 @@ public sealed partial class Adventure {
         float px=X(g.p.x),py=Y(g.p.y);
         Panel(px-16,py-46,32,32,Night,Aqua);Wardrobe.Preview(layer,g.r,px-13,py-44,26,28);
         RectFill(px-2,py-14,4,13,Aqua);
-        Text(Tr("红点  存活敌人      数字  配对门      字母  管道      黄台  可下穿","Red   Enemies     Numbers   Portals     Letters   Pipes     Gold   Drop through"),90,505,1100,36,17,Grey,-1);
+        Text(g.L==5&&g.b==null?Tr("红点  存活敌人      数字  配对门      黄台  可下穿","Red   Enemies     Numbers   Portals     Gold   Drop through"):
+            Tr("红点  存活敌人      数字  配对门      字母  管道      黄台  可下穿","Red   Enemies     Numbers   Portals     Letters   Pipes     Gold   Drop through"),90,505,1100,36,17,Grey,-1);
         Rule(80,551,1122);
         string[] hint={"","从街尾白墙跳上黄棚，向右登顶取片。过广场前从低棚二段跳，接 Shift 翻滚。","从箱子左侧按 K，避开黄台尖刺。松开方向键按 W 抓藤，在藤 2 左侧取片。","拉 1、4 号铃接通 A、B 管。用 B 管往返碎片井。C 管连接西廊和仓顶。","齿轮右侧有薄荷。按 E 双向穿管。双塔右端下穿取片后，C 管两端开放。","按 E 穿同号门。先放 3 号桶削弱精英，经 TP6 登岛，再从 TP7 去终点。"};
         string[] guide={"","Climb the awnings to the roof. Double jump and roll from the low awning before the plaza.",

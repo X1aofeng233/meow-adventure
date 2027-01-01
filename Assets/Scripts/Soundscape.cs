@@ -206,7 +206,10 @@ public sealed partial class Adventure {
             if(ready&&!exitOpen)Play("出口解锁");
             exitOpen=ready;
             DeviceSounds();
-        }else if(!g.won)BattleSounds(g.b);
+        }else if(!g.won){
+            if(g.L==5&&g.devices.Count>0)DeviceSounds();
+            BattleSounds(g.b);
+        }
     }
 
     static string TrapSound(string key){
@@ -329,7 +332,7 @@ public sealed partial class Adventure {
                 case "Ambush":Play("重击");break;
                 case "Swoop":Play("展翼俯冲");break;
                 case "Door":
-                    if(b.locks%2==0)Emit("青菱形舱",.48f,-.5f);
+                    if(b.GateX(b.ActiveCabinIndex)<0)Emit("青菱形舱",.48f,-.5f);
                     else Emit("琥珀圆环舱",.40f,.5f);
                     break;
             }

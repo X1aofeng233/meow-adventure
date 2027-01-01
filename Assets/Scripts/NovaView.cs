@@ -29,7 +29,7 @@ public sealed partial class WorldView {
         if(b.room==0){
             for(int i=0;i<4;i++){
                 float x=b.GateX(i),y=b.GateY(i);
-                bool go=b.Unlocked&&i==b.locks,done=i<b.locks;
+                bool go=b.Unlocked&&i==b.ActiveCabinIndex,done=b.Crystals[i]==0;
                 Color c=Spectrum[i];
                 if(go)Halo(x,y+.55f,3.15f,A(c,.94f));
                 piece="L5-boss-v2-v"+(4+i*2);
@@ -61,6 +61,8 @@ public sealed partial class WorldView {
             Tag(b.PipeX(true)+1.04f,b.PipeY(true)+.92f,"E  管道",Mint);
             Tag(b.PipeX(false),b.PipeY(false)+1.11f,"E  返回",Mint);
         }
+        foreach(var d in g.devices){piece=d.a.id;DeviceView(d,false);}
+        piece=null;
         foreach(var a in b.Fields)if(a.key!="orb")DrawNovaTell(b,a);
         // The second eight lanes have no Field until the first orb appears.
         // They sit between the first wave's rays, 19 simulation ticks later.
@@ -75,7 +77,7 @@ public sealed partial class WorldView {
         DrawShots();
         if(!b.Unlocked){
             float x=b.TargetCX,y=b.TargetCY;
-            Color c=Spectrum[b.locks];
+            Color c=Spectrum[b.ActiveCabinIndex];
             Halo(x,y+.62f,2.76f,A(c,.42f+.11f*Sin(4*t)));
             RectAt(x,y+.05f,1.13f,.10f,Ink);
             RectAt(x,y+.077f,.88f,.049f,c);
@@ -114,23 +116,11 @@ public sealed partial class WorldView {
             WarnNovaLane(b,w,h,false);
             return;
         }
-        if(a.key=="trip"){
-            // Timed lasers use a local frame offset. During their safe phase
-            // leave only the two hardware tips and a faint standby filament.
-            bool idle=a.visualFrame<0||a.visualFrame>=71;
-            for(int i=-1;i<=1;i+=2){
-                float ex=x+i*w*.5f;
-                RectAt(ex,y,.18f,.61f,Ink);RectAt(ex,y,.12f,.53f,C(0x69829D));
-                RectAt(ex-i*.058f,y,.065f,.38f,idle?Mint:a.live?Fire:Gold);
-            }
-            if(idle){Line(x-w*.5f,y,x+w*.5f,y,.034f,A(Mint,.31f),true);return;}
-        }
         // Keep the authored filaments behind the readable charge boundary.
         // Live effects retain their original impact, intersection and fade cels.
         if(effects&&!a.live){
             bool vert=h>w;
             if(a.key=="blast")Vfx(528,a.visualFrame*Motor.Dt,x,y,1,w/Battle.BlastRadius,w/Battle.BlastRadius,0,.48f);
-            else if(a.key=="trip")Vfx(526,a.visualFrame*Motor.Dt,x,y,1,w/3.96f,1,0,.48f);
             else if(a.key=="grid")Vfx(vert?525:524,b.Beat*Motor.Dt,x,y,1,vert?h/7.8f:w/18,1,vert?90:0,.48f);
         }
         if(a.key=="blast")WarnCircle(x,y,w,a.progress,a.progress>=.72f,a.live);

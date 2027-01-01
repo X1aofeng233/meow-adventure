@@ -66,7 +66,7 @@ public sealed partial class Adventure {
         bool crystal=boss&&g.L==5&&!b.landed;
         bool open=boss&&b.window>0;
         bool shield=boss?b.Shielded||b.WuShield:hudFoe.Shield;
-        int part=crystal?(b.room>0?b.room:b.Unlocked?b.locks+1:-1):0;
+        int part=crystal?(b.room>0?b.room:b.Unlocked?b.ActiveCabinIndex+1:-1):0;
         float life=crystal?b.Integrity:boss?b.hp:hudFoe.hp;
         float maxLife=crystal?6:boss?b.maxHp:hudFoe.max;
         int segments=crystal||!boss||g.L==2?RoundToInt(maxLife):g.L==4?7:RoundToInt(maxLife/3);
@@ -106,7 +106,7 @@ public sealed partial class Adventure {
             title=Tr(g.map.name.Replace("首领房","").Trim(),HudGuardians[g.L]);
             phase=b.second?Tr("阶段 Ⅱ","Phase II"):Tr("阶段 Ⅰ","Phase I");
             if(crystal){
-                title=b.room==0&&!b.Unlocked?Tr("中央水晶","Central crystal"):Sector(b.locks)+Tr("水晶"," crystal");
+                title=b.room==0&&!b.Unlocked?Tr("中央水晶","Central crystal"):Sector(b.ActiveCabinIndex)+Tr("水晶"," crystal");
                 phase=b.room==0?Tr("已破 ","Broken ")+b.locks+"/4":Tr("命中 ","Hits ")+b.Visit+"/3";
             }
         }else{
@@ -177,13 +177,14 @@ public sealed partial class Adventure {
     string CrystalCue(Battle b,ref string symbol){
         int beat=Max(0,b.Beat);
         bool tell=beat<Battle.FireAt;
-        bool live=b.Fields.Exists(f=>f.live&&f.key!="trip");
+        bool live=b.Fields.Exists(f=>f.live);
         if(!tell&&!live){
             symbol="gem";
             string next=b.Pattern==0?"格栅激光":b.Pattern==1?"区域爆炸":"全屏散弹";
             string task;
-            if(b.Unlocked)task=Tr("E 进入","E  Enter ")+Sector(b.locks)+Tr("门"," gate");
+            if(b.Unlocked)task=Tr("E 进入","E  Enter ")+Sector(b.ActiveCabinIndex)+Tr("门"," gate");
             else if(b.room==0)task=Tr("J 攻击中央水晶","J  Hit central crystal");
+            else if(b.room==2&&b.hint.StartsWith("按 E 返回"))task=Tr("E 返回高台","E  Return to upper pipe");
             else if(b.room==2&&b.hint.StartsWith("登上高台"))task=Tr("E 穿过高台管道","E  Use upper pipe");
             else task=Tr("J 攻击舱内水晶","J  Hit pod crystal");
             return task+"  ·  "+PlayText(next)+"  "+CueTime((Battle.Interval-beat)*Motor.Dt);
@@ -228,8 +229,10 @@ public sealed partial class Adventure {
             _=>crystal?Goal():Tr("躲避连招，等血条变成青色后按 J。","Dodge the combo. Hold J when the bar turns teal.")
         };
         FloatingLabel(tip,421,120,438,42,16,Paper,-1);
-        if(crystal)for(int i=0;i<4;i++)
-            FloatingLabel(Sector(i)+" "+g.b.Crystals[i]+"/6",422+i*110,158,106,30,14,sectorColors[i],-1);
+        if(crystal)for(int step=0;step<4;step++){
+            int i=Battle.CabinAt(step);
+            FloatingLabel(Sector(i)+" "+g.b.Crystals[i]+"/6",422+step*110,158,106,30,14,sectorColors[i],-1);
+        }
     }
 }
 }

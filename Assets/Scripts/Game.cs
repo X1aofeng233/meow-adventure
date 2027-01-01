@@ -353,7 +353,10 @@ public sealed partial class Game {
                     Sfx(pipe?"管道":"传送门");Fx(pipe?"exit":"arrive",p.x,p.y,p.face);version++;
                 }
                 if(b.hurt)Hurt(L==3||L==4||L==5&&!landed?b.Source:"首领攻击");
-                if(L==5&&room>0&&!b.warp&&r.hp>0)Enemies();
+                if(L==5&&room>0&&!b.warp&&r.hp>0){
+                    Enemies();
+                    if(r.hp>0&&devices.Count>0)Devices();
+                }
                 if(r.hp<=0)return;
                 if(b.energy>0)r.Gain(b.energy);
                 if(energyBefore<100&&r.energy>=100)Fx("full",p.x,p.y);

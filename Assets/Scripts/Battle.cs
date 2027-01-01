@@ -84,7 +84,7 @@ namespace Paws
         Anchor pipeA, pipeB, minionA, minionB;
         Anchor[] portals, entries, latches;
         Anchor Lock => latches[room - 1];
-        Anchor Door => portals[locks];
+        Anchor Door => portals[ActiveCabinIndex];
 
         void BindLayout(Map layout)
         {
@@ -154,7 +154,7 @@ namespace Paws
                         At("L5-cabins-v2-v28",6.2f,-7.1f), At("L5-cabins-v2-v38",27.2f,-6.86f)
                     };
                     pipeA = At("L5-cabins-v2-v21",21.92f,5.71f); pipeB = At("L5-cabins-v2-v22",25.95f);
-                    BindLasers(layout);
+                    BindBulkhead(layout);
                     break;
             }
         }

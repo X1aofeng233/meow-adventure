@@ -4,6 +4,18 @@ using static System.Math;
 namespace Paws {
 public sealed partial class Battle {
     public static readonly string[] Sectors={"青菱","琥珀","翡翠","紫晶"};
+    // Progress counts finished pods. Layout arrays stay in physical room order.
+    static readonly int[] CabinOrder={0,2,3,1};
+    public static int CabinAt(int step)=>CabinOrder[step];
+    public int ActiveCabinIndex=>locks>=0&&locks<CabinOrder.Length?CabinAt(locks):-1;
+    public string GateDirection(bool english){
+        if(!Unlocked)return "";
+        bool left=Door.x<Center;
+        float low=Door.y,high=Door.y;
+        foreach(var gate in portals){low=Min(low,gate.y);high=Max(high,gate.y);}
+        bool upper=Door.y>(low+high)*.5f;
+        return english?(upper?"upper ":"lower ")+(left?"left":"right"):(left?"左":"右")+(upper?"上":"下");
+    }
     public string CabinName=>room>0?Sectors[room-1]+"舱":"主舱";
     float gateWarn,bulkheadRight=24.84f;
     public float GateX(int i)=>portals[i].x;
@@ -12,18 +24,15 @@ public sealed partial class Battle {
     public float PipeY(bool upper)=>upper?pipeA.y:pipeB.y;
     static readonly int[] crystalIds={5,14,28,38};
     public string CrystalNode=>room==0?"nova-central":"L5-cabins-v2-v"+crystalIds[room-1];
-    readonly List<Node> lasers=new List<Node>(3);
-    void BindLasers(Map layout){
+    void BindBulkhead(Map layout){
         if(layout?.tiles!=null)foreach(var tile in layout.tiles)
             if(tile.room==2&&tile.label=="管道隔墙")bulkheadRight=tile.x2;
-        if(layout?.actors==null)return;
-        foreach(var node in layout.actors)if(node.kind=="陷阱"&&node.name=="定时激光")lasers.Add(node);
     }
     public readonly int[] Crystals={6,6,6,6};
     public int Barrier{get;private set;}=6;
     public int Visit{get;private set;}
     public bool Unlocked=>state==State.Door;
-    public int Integrity=>room>0?Crystals[room-1]:Unlocked?Crystals[locks]:Barrier;
+    public int Integrity=>room>0?Crystals[room-1]:Unlocked?Crystals[ActiveCabinIndex]:Barrier;
     public float TargetCX=>room==0?shieldFoot.x:Lock.x;
     public float TargetCY=>room==0?shieldFoot.y:Lock.y;
     public float Center=>room==2||room==4?20.8f:0;
@@ -42,7 +51,7 @@ public sealed partial class Battle {
         public int visualFrame; // Same step as the hit test, independent for each emitter.
     }
     public readonly List<Field> Fields=new List<Field>(40);
-    bool counted,sendBack;
+    bool counted,sendBack,usedUpperPipe;
     int firstPattern;
     float aimX,aimY;
     void ResetVolley(int start){
@@ -58,7 +67,7 @@ public sealed partial class Battle {
     public void NewSwing(){counted=false;}
     public bool HitNova(float ax,float ay,int face,float reach){
         if(counted||sendBack||landed||won||!(state==State.Shield||state==State.Cabin))return false;
-        if(room==2&&ax<bulkheadRight)return false;
+        if(room==2&&(ax<bulkheadRight||!usedUpperPipe))return false;
         if(Abs(ay-TargetCY)>1.05f||!Within(ax,ay,face,reach,TargetCX,TargetCY,.38f))return false;
         counted=true;Flash=.16f;
         cue?.Invoke("hit",TargetCX,TargetCY+.52f,face==0?1:face,1);
@@ -71,13 +80,13 @@ public sealed partial class Battle {
         return true;
     }
     void EnterCabin(){
-        room=locks+1;Set(State.Cabin);
-        ResetVolley((locks+(Crystals[locks]<=3?1:0))%3);
-        Warp(entries[locks],1);hint="击中水晶 3 次后自动返航";
+        usedUpperPipe=false;room=ActiveCabinIndex+1;Set(State.Cabin);
+        ResetVolley((ActiveCabinIndex+(Crystals[ActiveCabinIndex]<=3?1:0))%3);
+        Warp(entries[ActiveCabinIndex],1);hint="击中水晶 3 次后自动返航";
     }
     void LeaveCabin(){
         Warp(Door.x<0?-5:5,0,1.25f);room=0;
-        if(Crystals[locks]>0){
+        if(Crystals[ActiveCabinIndex]>0){
             Set(State.Door);ResetVolley((locks+2)%3);
             hint="耐久已保留，返回原门再进一次";
         }else if(++locks<4)StartShield();
@@ -91,19 +100,20 @@ public sealed partial class Battle {
         if(sendBack){LeaveCabin();return;}
         gateWarn-=dt;pipeCD-=dt;Flash-=dt;
         if(state==State.Door){
-            string dir=locks==0?"左下":locks==1?"右下":locks==2?"左上":"右上";
-            hint=(gateWarn>0?"站稳再按 E  ·  ":"二段跳至")+dir+Sectors[locks]+"门"+(gateWarn>0?"":"，按 E 进入");
+            string dir=GateDirection(false);
+            hint=(gateWarn>0?"站稳再按 E  ·  ":"二段跳至")+dir+Sectors[ActiveCabinIndex]+"门"+(gateWarn>0?"":"，按 E 进入");
             if(interact){
                 if(Near(Door)&&Abs(py-Door.y)<.11f){EnterCabin();return;}
                 gateWarn=1;
             }
-        }else if(room==0)hint="攻击中央水晶，开启"+Sectors[locks]+"门";
+        }else if(room==0)hint="攻击中央水晶，开启"+Sectors[ActiveCabinIndex]+"门";
+        else if(room==2&&!usedUpperPipe&&px>=bulkheadRight)hint="按 E 返回高台，再从上方管道进入";
         else if(room==2&&px<bulkheadRight)hint="登上高台，在管道口按 E 穿过隔墙";
         else hint="击中水晶 3 次后自动返航";
         if(room==2&&interact&&pipeCD<=0){
             bool upper=Near(pipeA)&&Abs(py-pipeA.y)<.3f;
             if(upper||Near(pipeB)&&Abs(py-pipeB.y)<.3f){
-                Warp(upper?pipeB:pipeA,.8f);pipeCD=.55f;
+                usedUpperPipe=upper;Warp(upper?pipeB:pipeA,.8f);pipeCD=.55f;
             }
         }
         VolleyFrame++;
@@ -116,7 +126,6 @@ public sealed partial class Battle {
         if(Pattern==0)Scatter();
         else if(Pattern==1)Grid();
         else Bursts();
-        foreach(var laser in lasers)if(laser.room==room)Trip(laser);
     }
     void Add(string key,float fx,float fy,float w,float h,bool live,float progress,string source,int visualFrame=0){
         Fields.Add(new Field{key=key,x=fx,y=fy,w=w,h=h,live=live,visualFrame=visualFrame,progress=Clamp(progress,0,1)});
@@ -150,7 +159,7 @@ public sealed partial class Battle {
         if(Beat>=FireAt+16)return;
         bool active=Beat>=FireAt;
         float q=Beat/(float)FireAt;
-        bool odd=((VolleyFrame/(3*Interval)+room+locks+firstPattern)&1)==1;
+        bool odd=((VolleyFrame/(3*Interval)+room+(room>0?room-1:locks)+firstPattern)&1)==1;
         for(int i=0;i<6;i++)
             Add("grid",Center-7.5f+i*3+(odd?.57f:-.57f),Deck+3.9f,.14f,7.8f,active,q,AttackName);
         for(int i=0;i<3;i++)
@@ -166,16 +175,16 @@ public sealed partial class Battle {
             Add("blast",fx,fy,BlastRadius,0,age>=FireAt,age/(float)FireAt,AttackName,age);
         }
     }
-    void Trip(Node laser){
-        int frame=(VolleyFrame+(int)Round(laser.offset/Motor.Dt))%155;
-        Add("trip",laser.x,laser.y+.30f,laser.w,laser.h,frame>=100&&frame<132,(frame-61)/39f,"定时激光",frame-61);
-    }
 }
 public sealed partial class Game {
     readonly List<Foe>[] crews=new List<Foe>[5];
     void Crew(){
         shots.Clear();foes.Clear();attackGap=0;
+        // Each cabin visit starts fresh traps on the exploration clock.
+        devices.Clear();
         if(room==0)return;
+        foreach(var n in map.actors)
+            if(n.room==room&&n.kind=="陷阱"&&n.name=="定时激光")devices.Add(new Device(n));
         if(crews[room]==null){
             crews[room]=new List<Foe>();
             foreach(var n in map.actors)if(n.room==room&&n.kind=="敌人"){

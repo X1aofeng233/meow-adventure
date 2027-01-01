@@ -54,11 +54,6 @@ public static class SceneActors {
                 Art("starCrystal",.98f,y:.14f);
                 for(int i=0;i<6;i++)Bar("耐久",(i-2.5f)*.243f,1.32f,.20f,.115f,Ice);
                 return;
-            case "定时激光":
-                Bar("定时光束",0,.30f,n.w,n.h,C(0xFF614A));
-                Bar("光芯",0,.30f,n.w,.11f,C(0xFFF4D3),17);
-                foreach(int side in new[]{-1,1})Bar("发射端",side*n.w*.5f,.3f,.18f,.61f,Steel,18);
-                return;
             case "九命核心":Art("matching",1.10f);return;
             case "青菱门":case "琥珀门":case "翡翠门":case "紫晶门":
                 Art("portal",1.14f,1.2f,tint:n.y>5?(n.x<0?Mint:Links[4]):(n.x<0?Ice:Gold));

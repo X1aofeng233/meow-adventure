@@ -79,14 +79,6 @@ public sealed partial class WorldView {
                 }
                 return true;
             }
-            case "trip":{
-                int n=f.visualFrame;
-                if(n<0||n>=71)return false;
-                for(int s=-1;s<=1;s+=2)RectAt(f.x+s*f.w*.5f,f.y,.18f,.61f,Ink);
-                RectAt(f.x,f.y,f.w,f.h,A(Shock,f.live?.41f:.13f*f.progress));
-                if(f.live)KeepNovaAfter(526,n,71,f,f.w/3.96f);
-                return Vfx(526,n*.02f,f.x,f.y,1,f.w/3.96f);
-            }
             case "blast":{
                 int n=f.visualFrame;
                 if(f.live)KeepNovaAfter(528,n,68,f,f.w/Battle.BlastRadius);
