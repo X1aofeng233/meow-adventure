@@ -133,7 +133,7 @@ public sealed partial class Adventure {
         if(g.L==5&&g.b!=null){
             if(s=="返回")return "Return";
             if(s=="水晶")return "Crystal";
-            for(int i=0;i<4;i++)if(s.StartsWith(Battle.Sectors[i]))return Sector(i)+(s.EndsWith("门")?" gate":s.EndsWith("舱")?" pod":" · Clear");
+            for(int i=0;i<4;i++)if(s.StartsWith(Battle.Sectors[i]))return Sector(i)+(s.EndsWith("门")?" gate":s.EndsWith("舱")?" Pod":" · Clear");
         }
         if(s.StartsWith("拉铃 "))return "Bell "+s.Substring(3);
         if(s.StartsWith("放桶 "))return "Drop "+s.Substring(3);
@@ -221,9 +221,9 @@ public sealed partial class Adventure {
         if(s=="已拾取守护者碎片")return "Guardian shard collected";
         if(s=="精英已削弱，继续攻击！")return "Elite weakened. Keep attacking!";
         if(g.L==5&&g.b!=null){
-            if(s.StartsWith("攻击中央水晶"))return "Break the central crystal for the "+Sector(g.b.locks)+" gate";
+            if(s.StartsWith("攻击中央水晶"))return "Break the central crystal for the "+Sector(g.b.ActiveCabinIndex)+" gate";
             if(s.StartsWith("站稳再按")||s.StartsWith("二段跳至"))
-                return "Stand at the "+new[]{"lower left","lower right","upper left","upper right"}[g.b.locks]+" gate and press E";
+                return "Stand at the "+g.b.GateDirection(true)+" gate and press E";
             if(s.StartsWith("强制返航")||s.Contains("水晶已碎")&&!s.Contains("四颗")){
                 int heal=s.IndexOf('+');
                 string msg=s.StartsWith("强制返航")?"Ejected at 3/6. Use the same gate.":"Crystal shattered!";
@@ -308,6 +308,7 @@ public sealed partial class Adventure {
             "避开桶下的跳压"=>"Dodge the slam below the bucket",
             "全屏散弹"=>"Scatter shot","格栅激光"=>"Laser grid","区域爆炸"=>"Blast zone",
             "靠近中央水晶，按住 J 连击"=>"Approach the central crystal and hold J",
+            "按 E 返回高台，再从上方管道进入"=>"Press E to return, then use the upper pipe",
             "登上高台，在管道口按 E 穿过隔墙"=>"Climb to the upper pipe and press E",
             "击中水晶 3 次后自动返航"=>"Hit the crystal 3 times to return",
             "耐久已保留，返回原门再进一次"=>"Use the same gate to finish the crystal",
