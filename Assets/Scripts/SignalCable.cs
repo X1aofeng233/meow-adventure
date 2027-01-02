@@ -61,7 +61,16 @@ public sealed class SignalCable:MonoBehaviour {
         bool show=false;
         if(control&&device&&!game.won&&game.room==control.room&&control.isActiveAndEnabled&&device.gameObject.activeInHierarchy){
             if(game.b==null){
-                foreach(var d in game.IsPractice?game.inactiveDevices:game.devices)if(d.a.id==control.id){show=!d.used;break;}
+                foreach(var d in game.IsPractice?game.inactiveDevices:game.devices)if(d.a.id==control.id){
+                    // A spent city release still connects to the fixed hook.
+                    bool spent=game.L==4&&!bell&&d.key=="rope"&&d.used;
+                    show=!d.used||spent;
+                    if(game.L==4&&!bell&&parts!=null){
+                        var tint=spent?new Color(.72f,.79f,.85f,.78f):Color.white;
+                        foreach(var part in parts)if(part&&part.color!=tint)part.color=tint;
+                    }
+                    break;
+                }
             }else{
                 var p=control.transform.position;
                 float foot=p.y-(bell&&game.L==5?.48f:0);
