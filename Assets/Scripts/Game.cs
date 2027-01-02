@@ -329,7 +329,7 @@ public sealed partial class Game {
                     if(!pipeTick)Fx(transit.key=="portal"?"arrive":"exit",p.x,p.y,p.face);
                     if(L==3&&transit.key=="pipe"&&a.name=="管道B"&&!BPipeCrossed){
                         BPipeCrossed=true;
-                        Tell("B 管已通过，碎片已解锁");
+                        Tell("B 管已通过，可双向返回");
                     }
                 }else Tell("出口被挡，已退回入口");
                 transit=null;

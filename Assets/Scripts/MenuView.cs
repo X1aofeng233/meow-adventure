@@ -96,7 +96,7 @@ public sealed partial class Adventure {
     void Controls(){
         Frame(Tr("操作说明","Controls"),123,94,1034,506);
         Tool("back","mini_close",1072,124,KeyCode.Escape);
-        string[] keys={"A / D","Space","S","W / S / ↓","J / K","Shift","1 – 4","F","E / B / G","Tab / R","M / T","Esc"};
+        string[] keys={"A / D","Space","S","W / S / ↓","J / K","Shift","1 – 4","F","E","Tab / R","M / T","Esc"};
         string[] tips=english?new[]{
             "Move left or right","Jump again near the apex","Drop through a gold platform","Forest auto-grab; W up, S down; Space leap","Hold to slash / push on ground","Dodge in the facing direction",
             "Dash, slam, glide, hiss","Transform at full energy","Interact / shop / boss gate","Pick a set / refresh stock","Route map / hints","Pause or go back"

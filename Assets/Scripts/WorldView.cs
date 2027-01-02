@@ -399,6 +399,27 @@ namespace Paws
             }
             ArtAt("barrel"+g.L,x,y,h,1.43f,0,1,falling?C(0xFFBA90):Color.white);
         }
+        // The practice rig is created by SetupWorks, outside the authored StageLayout.
+        void LessonCable(Node a)
+        {
+            var wire=Art.Get("bellWire");
+            if(!wire)return;
+            float start=a.y+1.05f,end=a.by+.67f,top=end+.88f;
+            void Span(float x,float y,float length,float angle){
+                int count=Max(1,CeilToInt(length*56/32));
+                float step=length/count;
+                for(int i=0;i<count;i++){
+                    float offset=(i+.5f)*step;
+                    Paint(wire,x+(angle==0?offset:0),y+(angle==0?0:offset),
+                        (step+.006f)/wire.bounds.size.x,8f/56/wire.bounds.size.y,Color.white,false,angle);
+                }
+            }
+            Span(a.x,start,top-start,90);
+            Span(a.x,top,a.bx-a.x,0);
+            Span(a.bx,end,top-end,90);
+            ArtAt("bellPlug",a.x,start-.14f,.28f);
+            ArtAt("bellPlug",a.bx,end-.14f,.28f);
+        }
         void BellSwitch(float x,float y,bool pressed)
         {
             ArtAt("cord"+g.L,x,y+.61f,.44f,.085f);
@@ -460,6 +481,12 @@ namespace Paws
         {
             float x=d.x,y=d.y;
             if(d.used&&d.key!="rope")return;
+            if(g.L==4&&d.key=="rope"&&d.used){
+                var bucket=g.devices.Find(v=>v.a.id==d.a.link&&v.key=="barrel");
+                if(bucket!=null&&Seen(bucket.a.x,bucket.a.y))
+                    ArtAt("hook4",bucket.a.x,bucket.a.y+1.23f,.36f);
+            }
+            if(d.a.id=="lesson-cord"&&Seen(x,y,5))LessonCable(d.a);
             if(d.key=="bell"&&Seen(d.a.bx,d.a.by))Chime(d.a.bx,d.a.by,Max(0,d.cd)/Game.BellSeconds);
             if(!Seen(x,y,Max(4,d.a.h))&&!(d.key=="barrel"&&Seen(d.a.x,d.a.y)))return;
             if(d.Period>0){Trap(d);return;}
@@ -478,7 +505,7 @@ namespace Paws
                     ArtAt(d.a.merchantId,x,y+.27f,1.03f,0,t,-1,null,true);
                     ArtAt("shop",x,y,.52f,1.92f);
                     col=nearest?Mint:Gold;
-                    label=(nearest?"B  ":"")+n;tagY=y+2.12f;
+                    label=(nearest?"E  ":"")+n;tagY=y+2.12f;
                     break;
                 case "flag":
                     if(g.L==5&&d.a.zone>0){
@@ -494,7 +521,7 @@ namespace Paws
                     Gate(x,y,g.Ready);tagY=y+2.65f;
                     if(g.Crossing)return;
                     col=g.Ready?Mint:Gold;
-                    label=g.Ready?"G  首领门":!g.HasMap?"缺少碎片":"还差 "+g.RemainingTotal+" 只";
+                    label=g.Ready?(nearest?"E  首领门":"首领门"):!g.HasMap?"缺少碎片":"还差 "+g.RemainingTotal+" 只";
                     break;
                 case "bell":
                     BellSwitch(x,y,d.cd>0);

@@ -153,8 +153,8 @@ public sealed partial class Adventure {
         }
         if(d==null)return;
         switch(d.key){
-            case "shop": PlayPrompt("shop",KeyCode.B,Tr("补给商店","Shop"),g.L==2&&d.a.stop=="end"?d:null);return;
-            case "door": PlayPrompt("gate",KeyCode.G,Tr("首领门","Boss gate"),d);return;
+            case "shop": PlayPrompt("shop",KeyCode.E,Tr("补给商店","Shop"),g.L==2&&d.a.stop=="end"?d:null);return;
+            case "door": PlayPrompt("gate",KeyCode.E,Tr("首领门","Boss gate"),d);return;
         }
         string text=d.key switch {
             "bell"=>Tr("拉铃","Ring bell"),
@@ -177,8 +177,8 @@ public sealed partial class Adventure {
         else foreach(char c in text)body+=c>127?17:c==' '?5:9;
         // Keep the original generous clickable region around the compact glyphs.
         float w=letter+gap+body+18;
-        // The last forest merchant shares a ledge with the gate. Keep both
-        // clickable prompts above their own roof as the player walks past.
+        // The last forest merchant shares a ledge with the gate. Anchor the nearest
+        // interaction above its own roof.
         float center=heroScreen.x,top=heroScreen.y-119;
         if(anchor!=null){
             var point=world.Cam.WorldToViewportPoint(new Vector3(anchor.x,anchor.y+2.65f,0));

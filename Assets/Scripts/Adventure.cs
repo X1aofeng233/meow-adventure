@@ -156,7 +156,7 @@ public sealed partial class Adventure:MonoBehaviour {
             if(!clawHeld)waitForClawRelease=false;
             held.claw|=clawHeld&&!waitForClawRelease;held.push|=Down(KeyCode.K);
             for(int i=1;i<=4;i++)if(Down(KeyCode.Alpha0+i))held.skill=i;
-            held.super|=Down(KeyCode.F);held.use|=Down(KeyCode.E);held.shop|=Down(KeyCode.B);held.gate|=Down(KeyCode.G);
+            held.super|=Down(KeyCode.F);held.use|=Down(KeyCode.E);
             accumulator+=Mathf.Min(.12f,Time.unscaledDeltaTime);
             while(accumulator>=.02f&&g.page==Page.Play){
                 accumulator-=.02f;

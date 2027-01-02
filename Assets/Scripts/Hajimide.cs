@@ -46,8 +46,8 @@ public sealed partial class Adventure {
                 "Press [E] to ring a bell and lure enemies onto a switch.","When it lights up, press [E] at the pipe to travel."),
             new Lesson("蒸汽烫爪，压板夹尾巴。","把敌人引过去，自己先躲开！",
                 "Steam burns paws and presses squash tails.","Lure enemies into them and get clear!"),
-            new Lesson("先拉一号铃接通 A 管，再找四号铃。","穿过 B 管，往左就能找到碎片！",
-                "Ring Bell 1 for Pipe A, then Bell 4 for Pipe B.","Go through Pipe B and head left for the shard!")
+            new Lesson("先拉一号铃接通 A 管，再找四号铃。","也能从左侧跳进井里，碎片在右上方！",
+                "Ring Bell 1 for Pipe A, then Bell 4 for Pipe B.","Or jump in from the left. The shard is on the upper right!")
         },
         new[]{
             new Lesson("哈基米，你也能飞啦！","空中按 [3] 滑翔，再按一次收翅。",

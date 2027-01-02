@@ -68,10 +68,15 @@ public sealed partial class Adventure {
             return Tr("青台可从下方跳上，按 S 不会下穿","Jump onto teal platforms. S will not drop you.");
         if(g.L==1&&p.x>61&&p.x<76.45f)return Tr("从左侧条纹棚助跑二段跳，向右按 Shift 翻滚","Run off the left awning. Double jump, then Shift to roll.");
         if(g.L==1&&p.x>76.45f&&!g.Ready)return Tr("回程从右墙顶向左二段跳，接 Shift 翻滚","Return from the right wall with a double jump and left roll.");
+        if(g.L==3&&g.b==null&&p.y<5.8f&&p.x>50&&p.x<67){
+            if(!g.HasMap)return Tr("避开蒸汽，从中间跳到右上方拿碎片","Dodge the steam. Jump from the middle to the upper right.");
+            if(!g.BPipeCrossed&&!g.devices.Exists(d=>d.key=="pipe"&&d.a.name=="管道B"&&g.Powered(d)))
+                return Tr("B 管未通，向左跳回西廊","Pipe B is off. Jump back to the left.");
+        }
         if(g.L==3&&g.BPipeCrossed&&p.y<5&&p.x>53&&p.x<67&&g.HasMap)return Tr("沿井底往右，按 E 乘 B 管返回","Go right. Press E at pipe B to return.");
         if(g.L==4&&p.x>162.7f&&p.floor!=null&&!g.Ready)return Tr("下方是深坑，到左侧 D 管按 E 返回","Pit below. Press E at pipe D to return.");
         if(g.L==5&&p.x>164.65f&&!g.Ready)return Tr("在墙边向左二段跳，回去补足击杀","Double jump left beside the wall to return.");
-        if(g.Ready)return Tr("首领门已开启，抵达后按 G","Gate open · Press G at the gate");
+        if(g.Ready)return Tr("首领门已开启，抵达后按 E","Gate open · Press E at the gate");
         if(!g.HasLesson&&g.L==1&&p.x<28){
             if(p.x<6)return Tr("空格跳跃，最高点再跳一次","Press Space to jump, then again at the apex");
             if(p.x<13)return Tr("从条纹棚向右二段跳，翻过高墙","Double jump right from the awning over the wall.");
@@ -86,8 +91,8 @@ public sealed partial class Adventure {
         if(g.L==3&&!g.BPipeCrossed){
             var pipe=g.devices.Find(d=>d.a.id=="L3-main-v2-v69");
             if(pipe!=null&&g.Powered(pipe))
-                return Tr("B 管已通，按 E 穿管解锁碎片","Pipe B is on. Press E there to unlock the shard.");
-            return Tr("拉 4 号铃点亮踏钮，再穿 B 管解锁碎片","Ring bell 4, then use pipe B to unlock the shard.");
+                return Tr("B 管已通，穿管后跳上右侧高台","Take pipe B and jump up to the right ledge.");
+            return Tr("从井左侧跳过尖刺，或拉 4 号铃接通 B 管","Jump past the west spikes or ring bell 4 for pipe B.");
         }
         if(g.L==4&&p.floor?.id=="L4-main-v2-v67")
             return Tr("避开橙色压板区，在右端按 S 下穿","Avoid the orange press area. Drop on the right.");
@@ -104,7 +109,7 @@ public sealed partial class Adventure {
         // The click target already shows E. Keep the separate bucket count.
         if(s.StartsWith("E  放桶 "))s=s.Substring(3);
         // The focused action already has one clickable prompt by the player.
-        if(g.b==null&&g.transit==null&&(s.StartsWith("E  ")||s.StartsWith("B  ")||s.StartsWith("G  ")&&g.Closest()?.key=="door"))return null;
+        if(g.b==null&&g.transit==null&&s.StartsWith("E  "))return null;
         if(!details){
             if(g.b==null&&(s=="毛线球"||s=="九命碎片"||s=="精英"||s.StartsWith("TP")))return null;
             if(g.b!=null&&g.b.window>0&&s.StartsWith("J  ")&&s.EndsWith(" s"))return null;
@@ -121,7 +126,7 @@ public sealed partial class Adventure {
             if(s.Length>4&&s[3]==' '&&s[0]>='A'&&s[0]<='C')
                 return s.Substring(0,4)+PlayText(s.Substring(4));
         }
-        if(s.Length>3&&s[1]==' '&&s[2]==' '&&(s[0]=='E'||s[0]=='B'||s[0]=='G'||s[0]=='J'||s[0]=='K'||s[0]=='W'||s[0]=='S'))
+        if(s.Length>3&&s[1]==' '&&s[2]==' '&&(s[0]=='E'||s[0]=='J'||s[0]=='K'||s[0]=='W'||s[0]=='S'))
             return s.Substring(0,3)+WorldLabel(s.Substring(3));
         if(s=="管道")return "Pipe";
         if(s=="先通过 B 管")return "Use pipe B first";
@@ -334,7 +339,7 @@ public sealed partial class Adventure {
             "先找齐地图碎片，再回到这里"=>"Find the map shard and come back",
             "先在同层按 E 拉铃，让工帽猫踩稳踏钮"=>"Ring the bell here to lure a worker onto the pad",
             "先经过 B 管，再回来取碎片"=>"Use pipe B, then come back for the shard.",
-            "B 管已通过，碎片已解锁"=>"Pipe B crossed. The shard is unlocked.",
+            "B 管已通过，可双向返回"=>"Pipe B works in both directions.",
             "先取双塔下层的碎片，再用 C 管"=>"Get the shard below the towers to use pipe C.",
             "已取碎片，C 管已接通"=>"Shard collected. Pipe C is open.",
             "附近没有可引来的敌人"=>"No enemies within earshot.",
@@ -370,7 +375,7 @@ public sealed partial class Adventure {
                 bonus=Tr("用伸缩刺终结盾兵","Use spikes to finish shield guards.");
                 break;
             case 3:
-                route=Tr("拉 4 号铃接通 B 管，穿管解锁碎片","Ring bell 4. Use pipe B to unlock the shard.");
+                route=Tr("从左侧跳到井内右上台，或走 B 管","Jump in from the left or take pipe B. Climb to the right.");
                 bonus=Tr("拉铃，引敌人走过蒸汽口和压板","Lure enemies through steam and presses.");
                 break;
             case 4:
