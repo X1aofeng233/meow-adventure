@@ -33,7 +33,7 @@ public sealed partial class Adventure {
         return art;
     }
     void ReleasePlayHud(){
-        ReleasePawHud();
+        ReleasePawHud();ReleaseMoonHud();
         foreach(var image in playImages.Values)image.Release();
         playImages.Clear();
     }
@@ -41,10 +41,6 @@ public sealed partial class Adventure {
         var image=HudSprite(id);
         layer.Stamp(image.Prefix(image.Width),x+w/2,y+h/2,w/image.Width,h/image.Height,
             new Color(1,1,1,opacity),false,flip);
-    }
-    void HudShadow(string id,float x,float y,float w,float h,float alpha=.62f){
-        var image=HudSprite(id);
-        layer.Stamp(image.Prefix(image.Width),x+w/2,y+h/2+2,w/image.Width,h/image.Height,Col(0x040c1c,alpha));
     }
     // Crop at a pixel boundary: a changing value never stretches the artwork.
     void HudBar(string id,float x,float y,float width,float height,float fraction,float opacity=1){

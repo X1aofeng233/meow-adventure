@@ -5,100 +5,236 @@ namespace Paws {
 public sealed partial class Adventure {
     // The menu can keep playing while the voices for the frozen scene are paused.
     // Sources belong to this Adventure only. Never touch the global listener volume.
-    readonly AudioSource[] sceneVoices=new AudioSource[10],uiVoices=new AudioSource[3];
+    // Two extra channels let a saturated scene fade its lowest-priority tail.
+    const int SceneLimit=10,UiLimit=3;
+    readonly AudioSource[] sceneVoices=new AudioSource[SceneLimit+2],uiVoices=new AudioSource[UiLimit+1];
+    readonly EchoMixFilter[] sceneMix=new EchoMixFilter[SceneLimit+2],uiMix=new EchoMixFilter[UiLimit+1];
     readonly Dictionary<string,float> lastSound=new Dictionary<string,float>();
     bool audioMuted,worldPaused,demoPaused,audioMenu;
+    int soundSequence;
+    double scenePulse=-10,musicPulse=-10;
+    EchoMixFilter musicMix;
+    static readonly string[] entryCues={
+        "首领登场_长颈猫","首领登场_老吴猫","首领登场_夜枭","首领登场_圆头猫","首领登场_外星小猫"
+    };
+    static readonly Dictionary<string,float> echoLevels=new Dictionary<string,float>{
+        {"J1_挥爪",.272f},{"J2_挑爪",.284f},{"J3_扑爪",.318f},{"夜市追抓",.16f},
+        {"轻击_01",.31f},{"轻击_02",.293f},{"重击",.414f},{"追击",.15f},{"擦击",.148f},{"晶触",.237f},
+        {"技能触击",.177f},{"受击",.435f},{"推动",.274f},{"推中",.315f},{"格挡",.337f},{"破绽开放",.386f},
+        {"鱼干币",.189f},{"能量满格",.25f},{"发现目标",.325f},{"通用预警",.25f},{"锁定方向",.27f},
+        {"轻步跳起",.222f},{"二段跳",.237f},{"落地",.216f},{"闪避",.252f},{"收翼",.192f},
+        {"探爪冲刺",.325f},{"掌心蓄力",.30f},{"老吴撼地掌",.408f},{"震地气浪",.301f},{"转阶段",.39f},
+        {"超级变身",.372f},{"九命碎片",.33f},{"回复",.29f},{"供能锁断开",.358f},
+        {"选中",.236f},{"对话",.23f},{"敌方远射",.265f},{"弹体消散",.199f},{"激光发射",.25f},
+        {"蒸汽喷出",.22f},{"尖刺弹出",.235f},{"管道",.236f},{"坠崖",.36f},{"铃铛引诱",.303f}
+    };
+    // Boss tells reuse the palm sample, but own a separate voice and cooldown.
+    // A player slam must neither trigger a warning nor fade an enemy's tell.
+    const string BossCharge="首领蓄力";
+    static bool WarningCue(string key)=>key=="通用预警"||key=="激光预警"||
+        key=="锁定方向"||key=="发现目标"||key=="双星追点"||key==BossCharge;
+    static int CueRank(string key,bool step,bool entry){
+        if(step)return 1;
+        if(entry||WarningCue(key))return 4;
+        switch(key){
+            case "受击":case "破绽开放":case "供能锁断开":case "转阶段":case "坠崖":return 4;
+            case "重击":case "格挡":case "老吴撼地掌":case "推中":case "超级变身":
+            case "出口解锁":case "九命碎片":return 3;
+            case "鱼干币":case "弹体消散":case "追击":case "技能触击":case "擦击":return 1;
+            default:return 2;
+        }
+    }
+    static bool StepCue(string key)=>key.StartsWith("木栈桥_")||key.StartsWith("林叶_")||
+        key.StartsWith("钢板_")||key.StartsWith("玻璃_")||key.StartsWith("星晶_");
 #if PAWS_REPLAY
     internal System.Action<string> soundProbe;
 #endif
     void Play(string key){
         if(key=="管道"&&g!=null&&g.RidingPipe)return;
         switch(key){
+            case "waterFall":FallVoice(true);break;
+            case "cliffFall":FallVoice(false);break;
+            case "waterSplash":WaterImpact();break;
             case "敌人败退":RequestMeow(DefeatKind.Normal);break;
             case "精英败退":RequestMeow(DefeatKind.Elite);break;
             case "首领败退":RequestMeow(DefeatKind.Boss);break;
-            case "地形击败":Emit(key,.42f);RequestMeow(DefeatKind.Normal);break;
-            case "选中":Emit(key,.33f,ui:true);break;
-            case "购买成功":case "不可购买":Emit(key,.40f,ui:true);break;
-            case "对话":Emit(key,.55f,ui:true);break;
-            case "发现目标":Emit(key,.85f);break;
-            case "通用预警":case "锁定方向":case "弹体消散":
-            case "轻击_01":case "轻击_02":case "鱼干币":Emit(key,.29f);break;
-            case "铃铛引诱":case "能量满格":case "共享":case "坠崖":Emit(key,.55f);break;
+            case "地形击败":
+                // A lesson crate is a prop. The crate cue comes from DeviceSounds.
+                if(g!=null&&g.IsPractice&&g.L==2&&g.ForestCrushed)return;
+                Emit(key,.42f);RequestMeow(DefeatKind.Normal);break;
+            case "购买成功":case "不可购买":case "选中":case "装备穿戴":case "对话":
+                Emit(key,.42f,ui:true);break;
             default:Emit(key,.42f);break;
         }
     }
-    void Emit(string key,float volume,float pan=0,bool ui=false){
+    AudioSource MixSource(string title,out EchoMixFilter filter){
+        var child=new GameObject(title);
+        child.transform.SetParent(transform,false);
+        var source=child.AddComponent<AudioSource>();
+        source.playOnAwake=false;source.spatialBlend=0;
+        filter=child.AddComponent<EchoMixFilter>();
+        return source;
+    }
+    void FadeCue(string key,float level=0,float seconds=.016f){
+        for(int i=0;i<sceneVoices.Length;i++)
+            if(sceneVoices[i]&&sceneMix[i].key==key)sceneMix[i].Fade(level,seconds);
+    }
+    void SetMusicPulse(double at){
+        musicPulse=at;
+        if(musicMix)musicMix.Pulse(at);
+        if(outgoingMix)outgoingMix.Pulse(at);
+    }
+    // A new Battle owns the entire entrance, including the initial F06 cue.
+    // Room, phase, pause and language changes must not restart that cue.
+    bool entrancePlaying;
+    float entranceClock;
+    int entranceStartOrder;
+    void FadeEntrance(float seconds){
+        for(int i=0;i<sceneVoices.Length;i++){
+            var voice=sceneVoices[i];
+            var voiceMix=sceneMix[i];
+            if(!voice||voiceMix.order<=entranceStartOrder&&voiceMix.key!="传送门")continue;
+            if(worldPaused)voice.Stop();
+            else if(voice.isPlaying)voiceMix.Fade(0,seconds);
+        }
+    }
+    void EndEntranceAudio(bool skipped){
+        if(!entrancePlaying)return;
+        entrancePlaying=false;
+        FadeEntrance(skipped?.027f:.045f);
+        SetMusicPulse(-10);
+    }
+    // Kept for the standalone audio checks that exercise an immediate skip.
+    internal void SkipEntranceSound()=>EndEntranceAudio(true);
+
+    void SampleEntranceAudio(){
+        if(!g.Introducing||g.b==null)return;
+        if(soundMap!=g.map||soundBattle!=g.b)ResetSound();
+        float now=g.IntroTime;
+        if(!entrancePlaying||now<=entranceClock)return;
+        float hit=g.IntroDuration-1.82f,weak=hit-.91f;
+        // The Moonshadow animation uses local time after the 0.72 s door shot.
+        // Only play accents at their crossing. A stalled frame must never dump
+        // several seconds of old attacks into the mix or repeat them on resume.
+        bool At(float at)=>entranceClock<at&&now>=at;
+        void Accent(float at,string key,float volume,float pan=0,float pitch=1){
+            if(At(at)&&now-at<.15f)Emit(key,volume,pan,pitch:pitch);
+        }
+        if(now<hit-.17f){
+            switch(g.L){
+                case 1:
+                    Accent(.61f,"长颈探扑",.235f,.17f);
+                    Accent(1.015f,"落地",.37f,-.36f);
+                    Accent(weak,"木栈桥_02",.32f,-.30f,.76f);
+                    Accent(weak+.43f,"木栈桥_03",.29f,.10f);
+                    break;
+                case 2:
+                    Accent(.17f,"林叶_02",.30f,.32f);
+                    Accent(.725f,"推动",.23f,-.23f);
+                    Accent(weak-.39f,"推中",.25f,.14f);
+                    Accent(weak,"格挡",.28f,.51f,1.32f);
+                    break;
+                case 3:
+                    Accent(.495f,"收翼",.19f,-.25f);
+                    Accent(.79f,"展翼俯冲",.25f,-.11f);
+                    Accent(weak-.085f,"蒸汽喷出",.36f,.32f,1.55f);
+                    break;
+                case 4:
+                    // The left/right headphone check is already in the F06 clip.
+                    Accent(.625f,"轻步跳起",.27f);
+                    Accent(.97f,"圆身跳压",.275f);
+                    Accent(weak,"圆头哈气",.28f,0,1.62f);
+                    if(At(weak+.15f))FadeCue("圆头哈气",0,.015f);
+                    break;
+                case 5:
+                    Accent(.70f,"飞碟星波",.26f,.24f);
+                    Accent(weak,"星晶_01",.445f,.23f,1.25f);
+                    Accent(weak+.095f,"星晶_02",.37f,-.17f);
+                    Accent(weak+.19f,"星晶_03",.325f,-.44f,.8f);
+                    break;
+            }
+        }
+        // Leave 150 ms of space in the action track, then land a single
+        // title impact. The preview's premixed track is never played.
+        if(At(hit-.17f))FadeEntrance(.02f);
+        if(At(hit)&&now-hit<.32f)Emit("重击",.405f,pitch:entrancePitch[g.L-1]);
+        entranceClock=now;
+    }
+    static readonly float[] entrancePitch={1.04f,.92f,1.16f,.84f,1.08f};
+    void EchoResponse(string key,bool entry){
+        if(entry||key=="转阶段"||entrancePlaying&&key=="重击")SetMusicPulse(AudioSettings.dspTime);
+        if(key=="受击"||WarningCue(key)){
+            scenePulse=EchoMixFilter.ScenePulse(scenePulse,AudioSettings.dspTime);
+            foreach(var mix in sceneMix)if(mix)mix.Pulse(scenePulse);
+        }
+        bool cancel=key=="受击"||key=="闪避"||key=="坠崖";
+        if(cancel||key=="重击"||key=="格挡"){
+            FadeCue("擦击",0,.009f);
+            FadeCue("J3_扑爪",cancel?0:.63f,cancel?.024f:.012f);
+        }
+        if(cancel){
+            FadeCue("掌心蓄力",0,.014f);FadeCue("夜枭滑翔");FadeCue("探爪冲刺");FadeCue("圆头哈气");
+        }else if(key=="收翼")FadeCue("夜枭滑翔");
+    }
+    void Emit(string key,float volume,float pan=0,bool ui=false,float pitch=0){
         if(key=="变身")key="超级变身";
+        string sample=key==BossCharge?"掌心蓄力":key;
 #if PAWS_REPLAY
-        // A replay can run hundreds of simulation steps in a single render frame.
-        // Verify resources at the event boundary without playing or throttling them.
-        if(soundProbe!=null){if(Art.Sound(key))soundProbe(key);return;}
+        if(soundProbe!=null){if(Art.Sound(sample))soundProbe(sample);return;}
 #endif
         if(replaying||mute||(!ui&&worldPaused))return;
+        if(key=="受击")pan=(g?.HurtSide??0)*.13f;
+        if(key=="弹体消散"&&g!=null&&g.HurtAge<.1f)volume*=.55f;
         float now=Time.unscaledTime;
-        // Each enemy gates its own discovery. Don't mute or restart another enemy's cue.
-        bool discovery=key=="发现目标";
-        float gap=key=="通用预警"?.21f:
-            key=="鱼干币"||key=="弹体消散"||key=="锁定方向"?.12f:.055f;
-        if(!discovery&&lastSound.TryGetValue(key,out float last)&&now-last<gap)return;
-        var clip=Art.Sound(key);
+        bool discovery=key=="发现目标",entry=key.StartsWith("首领登场_"),step=StepCue(key);
+        float gap=key=="通用预警"?.18f:
+            key=="鱼干币"||key=="弹体消散"||key=="锁定方向"?.115f:.05f;
+        if(!entry&&!discovery&&lastSound.TryGetValue(key,out float last)&&now-last<gap)return;
+        var clip=Art.Sound(sample);
         if(!clip)return;
+        bool terrain=key.StartsWith("Falls/",System.StringComparison.Ordinal);
+        int rank=terrain?3:CueRank(key,step,entry);
+        if(!ui)EchoResponse(key,entry);
+
         var bank=ui?uiVoices:sceneVoices;
-        AudioSource voice=null;
+        var mix=ui?uiMix:sceneMix;
+        int free=-1,old=-1,fading=-1,count=0;
+        float scale=1;
         for(int i=0;i<bank.Length;i++){
-            if(!bank[i]){
-                if(voice&&!voice.isPlaying)break;
-                bank[i]=gameObject.AddComponent<AudioSource>();bank[i].playOnAwake=false;
-            }
-            var v=bank[i];
-            if(v.clip==clip){
-                if(!discovery||!v.isPlaying){voice=v;break;}
-                volume*=.55f; // Leave headroom for simultaneous locks.
-            }
-            if(!v.isPlaying||!voice||(voice.isPlaying&&v.volume<voice.volume))voice=v;
+            if(!bank[i]||!bank[i].isPlaying){if(free<0)free=i;continue;}
+            var m=mix[i];
+            if(m.retiring){if(fading<0||m.order<mix[fading].order)fading=i;continue;}
+            count++;
+            if(discovery&&m.key==key)scale*=.59f;
+            if(old<0||m.rank<mix[old].rank||m.rank==mix[old].rank&&m.order<mix[old].order)old=i;
         }
-        if(voice.isPlaying&&voice.clip!=clip&&voice.volume>volume)return;
-        voice.Stop();
-        voice.clip=clip;voice.volume=volume;voice.panStereo=pan;
-        voice.Play();lastSound[key]=now;
+        if(count>=(ui?UiLimit:SceneLimit)){
+            if(!ui&&mix[old].rank>rank)return;
+            mix[old].Fade(0,.012f);
+        }
+        if(free<0)free=fading>=0?fading:old;
+        if(!bank[free])bank[free]=MixSource(ui?"UI cue":"World cue",out mix[free]);
+        var voice=bank[free];
+        if(voice.isPlaying)voice.Stop();
+        mix[free].StartVoice(key,rank,++soundSequence,false,!ui&&(rank<=2||key=="重击"),scenePulse);
+        float gain=echoLevels.TryGetValue(sample,out float value)?value:entry?.375f:step?.156f:.29f;
+        if(terrain)gain=key=="Falls/splash"?.345f:.385f;
+        if(key=="格挡"&&g!=null&&g.HeavyCount>0&&g.CurrentContacts)gain*=.5f;
+        // Preserve the trap distance and pan calculated by the simulation.
+        voice.volume=gain*Mathf.Min(volume/.42f,1.3f)*scale;
+        voice.clip=clip;voice.priority=170-rank*30;voice.panStereo=Mathf.Clamp(pan,-1,1);
+        bool varied=step||key.StartsWith("J")||key.StartsWith("轻击")||key=="落地"||
+            key=="推中"||key=="重击"||key=="闪避"||key=="轻步跳起";
+        voice.pitch=pitch>0?pitch:varied?1+.026f*Mathf.Sin(soundSequence*2.4f):1;
+        if(key=="重击"&&!entry&&g!=null&&g.CurrentContacts&&g.HeavyCount>0&&g.impacts[0].gold&&g.impacts[0].at==g.visualTime)
+            voice.pitch*=.97f;
+        if(key=="鱼干币")voice.PlayDelayed(.055f);
+        else if(terrain&&key!="Falls/splash")voice.PlayDelayed(.01f);
+        else voice.Play();
+        lastSound[key]=now;
     }
     static void StopVoices(AudioSource[] bank){
         foreach(var v in bank)if(v)v.Stop();
-    }
-    // The five stages share one scene. Boss rooms keep the current track.
-    static readonly string[] musicTracks={
-        "01_鱼灯照夜","02_树梢上的曼波","03_生锈的发条","04_午夜猫步","05_九命星轨"
-    };
-    AudioSource music;
-    int musicLevel;
-    bool musicPaused;
-    void SyncMusic(bool hold){
-        if(hold){
-            if(music&&!musicPaused){music.Pause();musicPaused=true;}
-            return;
-        }
-        bool title=mode=="menu"||mode=="resumeConfirm"||mode=="awards"||
-            mode=="controls"&&previous=="menu";
-        int level=title?1:g.L;
-        if(musicLevel==level&&music){
-            if(musicPaused){music.UnPause();musicPaused=false;}
-            return;
-        }
-        if(!music){
-            music=gameObject.AddComponent<AudioSource>();
-            music.playOnAwake=false;
-            music.loop=true;
-            music.spatialBlend=0;
-            music.volume=.20f;
-        }
-        musicLevel=level;
-        musicPaused=false;
-        music.Stop();
-        var path="Music/"+musicTracks[level-1];
-        music.clip=Resources.Load<AudioClip>(path);
-        if(music.clip)music.Play();
-        else Debug.LogError("Missing level music: "+path);
     }
     void SetWorldPause(bool hold){demoPaused=hold;SyncSound();}
     void SyncSound(){
@@ -106,20 +242,21 @@ public sealed partial class Adventure {
         if(silent!=audioMuted){
             audioMuted=silent;
             if(silent){
-                ResetPipeSound();
+                ResetPipeSound();SetMusicPulse(-10);scenePulse=-10;
                 StopMeows();
                 StopVoices(sceneVoices);StopVoices(uiVoices);lastSound.Clear();
             }else Play("选中");
         }
         if(mode=="menu"){
-            if(!audioMenu){ResetPipeSound();StopVoices(sceneVoices);StopMeows();}
+            if(!audioMenu){ResetPipeSound();StopVoices(sceneVoices);StopMeows();SetMusicPulse(-10);scenePulse=-10;}
             SyncMusic(silent);
             audioMenu=true;worldPaused=false;return;
         }
         audioMenu=false;
         bool paused=demoPaused||mode=="pause"||mode=="route"||mode=="giveup"||
             mode=="controls"&&previous=="pause"||mode=="game"&&(g.page==Page.Store||g.page==Page.Guide);
-        SyncMusic(silent||paused);
+        // A visit to the shop or the guide lowers the score without losing its place.
+        SyncMusic(silent||demoPaused||mode=="pause"||mode=="giveup"||mode=="controls"&&previous=="pause");
         if(!silent){SyncPipeSound(paused);SyncMeows(paused);}
         if(paused!=worldPaused){
             worldPaused=paused;
@@ -148,6 +285,13 @@ public sealed partial class Adventure {
         return mask;
     }
     void ResetSound(){
+        // Gate crossing creates one Battle. New phases and cabin warps reuse it.
+        bool entering=g.b!=null&&g.b!=soundBattle;
+        if(soundBattle!=g.b){
+            entrancePlaying=entering&&g.Introducing;
+            entranceClock=-1;
+            entranceStartOrder=soundSequence;
+        }
         ResetPipeSound();
         if(!mute&&!replaying&&g.pipes.Count>0)LoadPipeSound();
         PrepareMeows();
@@ -155,7 +299,8 @@ public sealed partial class Adventure {
         wuShieldSound=false;
         if(soundMap!=null&&soundMap!=g.map){
             // The gate plays its entry sound immediately before Game.Load.
-            foreach(var v in sceneVoices)if(v&&v.isPlaying&&v.clip!=Art.Sound("传送门"))v.Stop();
+            foreach(var v in sceneVoices)if(v&&v.clip!=Art.Sound("传送门"))v.Stop();
+            scenePulse=-10;SetMusicPulse(-10);
         }
         soundMap=g.map;soundBattle=g.b;
         heldVine=null;heardStore=null;stride=0;lastFootX=g.p.x;
@@ -163,11 +308,13 @@ public sealed partial class Adventure {
         cooling=Cooling();fullEnergy=g.r.energy>=100;exitOpen=g.Ready;
         deviceState.Clear();
         battleStep=null;marksHeard=0;locksHeard=0;
+        if(entering)Play(entryCues[g.L-1]);
     }
     // Read each 20 ms simulation step, including intermediate ticks on a slow frame.
     // Snapshot changes are observed even while muted, so unmuting cannot replay old cues.
     void SampleSound(){
         if(soundMap!=g.map||soundBattle!=g.b)ResetSound();
+        if(g.Introducing)return;
         SamplePipeSound();
         // Cabin patterns freeze during transit. Do not retrigger a fixed warning beat.
         if(g.RidingPipe&&g.b!=null)return;
@@ -186,16 +333,18 @@ public sealed partial class Adventure {
         trial=practicing;hadPower=powered;fullEnergy=full;cooling=cd;
         if(p.vine!=null&&p.vine!=heldVine)Play("抓藤");
         heldVine=p.vine;
-        if(hadWings&&g.glide<=0)Play("收翼");
+        if(hadWings&&g.glide<=0&&g.stun<=0)Play("收翼");
         hadWings=g.glide>0;
         bool slam=g.act=="slam"&&g.actTime>=.25f;
-        if(slam&&!palmDown)Play("老吴撼地掌");
+        if(slam&&!palmDown){FadeCue("掌心蓄力");Play("老吴撼地掌");}
+        if(g.act!="slam"&&g.b==null)FadeCue("掌心蓄力");
         palmDown=slam;
         float dx=Mathf.Abs(p.x-lastFootX);lastFootX=p.x;
         if(p.floor==null||p.Landed||p.landing>0||g.act!=""||g.stun>0||g.transit!=null||
+            g.glide>0||p.vine!=null||g.RidingPipe||g.Crossing||g.PracticeReset>0||
             g.ending>0||dx<.01f||dx>.2f)stride=0;
         else if((stride+=dx)>=1f){
-            stride-=1;Emit(steps[g.L-1,foot],.21f);foot=(foot+1)%3;
+            stride-=1;Play(steps[g.L-1,foot]);foot=(foot+1)%3;
         }
         if(g.page==Page.Store&&g.store!=heardStore)Play(g.store.free?"选中":"对话");
         heardStore=g.store;
@@ -238,7 +387,7 @@ public sealed partial class Adventure {
             if(Mathf.Abs(x)>9||Mathf.Abs(y)>6)continue;
             string key=null;
             if(d.key=="barrel"){if(phase==2)key="吊桶松绳";}
-            else if(d.key=="box")key="重击";
+            else if(d.key=="box")key="碎箱";
             else if(phase==1)key=d.key=="laser"?"激光预警":"通用预警";
             else if(phase==2)key=TrapSound(d.key);
             else if(phase==3&&d.key=="laser")key="激光复位";
@@ -268,10 +417,9 @@ public sealed partial class Adventure {
         if(state!=battleStep){
             if(state=="Shift")Play("转阶段");
             if(state=="Breath"||state=="Aim")Play("通用预警");
-            if(state=="Breath"&&b.second)Emit("掌心蓄力",.26f);
+            if(state=="Breath"&&b.second)Emit(BossCharge,.26f);
             if(state=="Ready"&&battleStep!="Breath")Emit("技能就绪",.34f);
             if(state=="Recover"&&battleStep=="Leap")Play("圆身跳压");
-            if(state=="Open"&&b.second)Emit("重击",.44f,b.x*.05f);
             battleStep=state;
         }
         if(state=="Breath"){
@@ -292,7 +440,9 @@ public sealed partial class Adventure {
     bool wuShieldSound;
     void BattleSounds(Battle b){
         if(b.level==2){
-            if(b.WuShield&&!wuShieldSound)Play("技能就绪");
+            // The first shield rises on the phase cue. Only later recharges
+            // need a separate ready chime.
+            if(b.WuShield&&!wuShieldSound&&b.step!="Shift")Play("技能就绪");
             wuShieldSound=b.WuShield;
         }
         if(b.level==4){NeonSounds(b);return;}
@@ -305,12 +455,13 @@ public sealed partial class Adventure {
         if(b.level==3){
             if(b.Age==0)Emit("踏钮触发",.34f);
             if(b.Age==15)Emit("蒸汽喷出",.52f);
-            if(b.Feather&&b.SteamFrame==20)Play("通用预警");
-            if(b.FanWarning&&b.SteamFrame==Battle.FanTell)Emit("掌心蓄力",.20f);
+            if(b.Feather&&b.SteamFrame==1)Play("通用预警");
+            if(b.Feather&&b.SteamFrame==Battle.FeatherLock)Emit("锁定方向",.46f);
+            if(b.FanWarning&&b.SteamFrame==Battle.FanTell)Emit(BossCharge,.20f);
             if(b.FanLive&&b.SteamFrame==Battle.FanLaunch){
                 Emit("收翼",.48f);Emit("敌方远射",.4f);
             }
-            if(b.Feather&&b.SteamFrame==65)Play("敌方远射");
+            if(b.Feather&&b.SteamFrame==Battle.FeatherDrop)Play("敌方远射");
             if(b.Locked&&b.SteamFrame==12)Emit("展翼俯冲",.28f);
             if(b.Locked&&b.SteamFrame==50)Emit("重击",.34f);
         }
@@ -324,7 +475,7 @@ public sealed partial class Adventure {
                     Play("通用预警");break;
                 case "Jump":Play("长颈探扑");break;
                 case "Swipe":case "VineSwipe":case "RushMove":Play("推动");break;
-                case "TrackA":case "TrackB":Emit("掌心蓄力",.30f);break;
+                case "TrackA":case "TrackB":Emit(BossCharge,.30f);break;
                 case "PalmA":Play("推动");break;
                 case "PalmB":case "ImpactHold":Play("老吴撼地掌");break;
                 case "Wave":Play("震地气浪");break;

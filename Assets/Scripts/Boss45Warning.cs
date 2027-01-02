@@ -27,7 +27,7 @@ public sealed partial class WorldView {
         if(!locked||neonLastWind[i]<22||neonLastWind[i]>wind)
             neonDistance[i]=Clamp((p.x-x)*dx+(p.y+.30f-y)*dy,0,Sqrt((ex-x)*(ex-x)+(ey-y)*(ey-y)));
         neonLastWind[i]=wind;
-        WarnRay(x,y,ex,ey,wind/35f,locked,neonDistance[i]);
+        WarnRay(x,y,ex,ey,wind/35f,locked,neonDistance[i],"guard");
     }
 
     // Scatter uses a discrete range and culls each wave separately. A cabin

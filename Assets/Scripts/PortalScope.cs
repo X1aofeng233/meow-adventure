@@ -8,6 +8,8 @@ internal static class PortalScope {
     internal static int Index(Device gate)=>gate.a.name[2]-'1';
     internal static bool Left(Device gate)=>gate.x<gate.a.tx;
     internal static float X(Device gate){
+        if(gate.a.id=="lesson-blue1")return gate.x-1.03f;
+        if(gate.a.id=="lesson-gold1")return gate.x-1.18f;
         // X offsets from each footprint. Leave space for the rim, switches,
         // short ledges and the wall above the third gate.
         switch(Index(gate)){
@@ -33,10 +35,16 @@ public sealed partial class Adventure {
         if(mode!="game"||g.L!=5||g.b!=null||g.page!=Page.Play||g.Crossing||g.RidingPipe||
             g.transit!=null||g.p.floor==null||g.stun>0||g.glide>0||g.ending>0||
             g.act!=""||g.r.hp<=0)return null;
+        if(g.IsPractice){
+            var portal=g.PlanetPortal();
+            if(portal==null||!PortalScope.Left(portal))return null;
+            float dx=Abs(g.p.x-PortalScope.X(portal));
+            return dx<.53f&&dx<Abs(g.p.x-portal.x)?portal:null;
+        }
         Device nearest=null;
         float distance=.86f;
         foreach(var d in g.devices){
-            if(d.key!="portal"||Abs(d.y-g.p.y)>.24f)continue;
+            if(d.key!="portal"||g.LessonGate(d)||Abs(d.y-g.p.y)>.24f)continue;
             float dx=Abs(g.p.x-PortalScope.X(d));
             if(dx>=distance||dx>=Abs(g.p.x-d.x))continue;
             nearest=d;distance=dx;
@@ -77,7 +85,12 @@ public sealed partial class Adventure {
             scopeDuration=Clamp(.43f+distance*.016f,.54f,1.12f);
         }
         if(!returning&&!heldE){
-            if(world.ScopePan<=.0001f){CancelScope();return true;}
+            if(world.ScopePan<=.0001f){
+                // A quick release beside a training scope is still a gate tap.
+                // Once observation starts, release only restores the camera.
+                if(g.IsPractice&&scopeAge<ScopeDelay&&g.PlanetPortal()==scopeSource)held.use=true;
+                CancelScope();return true;
+            }
             returning=true;
             scopeReturnTime=0;scopeReturnFrom=world.ScopePan;
             scopeReturnDuration=Max(.12f,scopeDuration*.68f*Sqrt(scopeReturnFrom));
@@ -87,8 +100,11 @@ public sealed partial class Adventure {
             world.ScopePan=SmoothStep(scopeReturnFrom,0,scopeReturnTime/scopeReturnDuration);
             if(scopeReturnTime>=scopeReturnDuration)CancelScope();
         }else{
+            bool focusing=scopeAge<ScopeDelay+scopeDuration;
             scopeAge+=dt;
             world.ScopePan=SmoothStep(0,1,(scopeAge-ScopeDelay)/scopeDuration);
+            if(focusing&&scopeAge>=ScopeDelay+scopeDuration)
+                g.ObservedGate(scopeSource,scopeDestination);
         }
         world.scopeClock+=dt;
         return true;
@@ -122,7 +138,8 @@ public sealed partial class Adventure {
         Hit("scopeHold",x,y,198,44,KeyCode.None);
         Ui(lit?"key_focus":"key_idle",x,y,42,42);
         Text("E",x,y-3,42,42,21,lit?BrassInk:Paper,-1,true);
-        FloatingLabel(Tr("长按查看另一端","Hold to look"),x+49,y-4,156,42,19,ScopeInk(gate));
+        FloatingLabel(g.IsPractice?Tr("长按观察 · 点按穿门","Hold to see · Tap to warp"):
+            Tr("长按查看另一端","Hold to look"),x+49,y-4,156,42,g.IsPractice?15:19,ScopeInk(gate));
         if(lit)HudBar("gold",x+49,y+32,124,4,scopeAge/ScopeDelay);
     }
     void ScopeView(){
@@ -172,6 +189,7 @@ public sealed partial class WorldView {
     static readonly string[] ScopeIdle={"scope1Ready","scope2Ready","scope3Ready","scope4Ready","scope5Ready","scope6Ready","scope7Ready"};
     static readonly string[] ScopeLit={"scope1Focus","scope2Focus","scope3Focus","scope4Focus","scope5Focus","scope6Focus","scope7Focus"};
     void DrawScope(Device d,Color color){
+        if(g.LessonGate(d)&&!PortalScope.Left(d))return;
         float x=PortalScope.X(d),y=d.y;
         bool lit=d==scopeFrom||d==scopeTo&&ScopePan>.72f;
         const float pixel=.03f; // 28x36 -> 56x72 at the 1280x720 camera size

@@ -4,8 +4,6 @@ using static UnityEngine.Mathf;
 namespace Paws {
 public sealed partial class Adventure {
     static readonly string[] titleBadges={"badge_paw","badge_resume","badge_book","badge_trophy","badge_exit"};
-    static readonly string[] titleZh={"开始新局","继续游戏","操作说明","成就","退出游戏"};
-    static readonly string[] titleEn={"New Game","Continue","Controls","Achievements","Exit Game"};
 
     void Menu(){
         if(mode=="menu"){TitleScreen();return;}
@@ -15,7 +13,7 @@ public sealed partial class Adventure {
         switch(mode){
             case "pause": PauseScreen();break;
             case "controls": Controls();break;
-            case "awards": Awards();break;
+            case "awards": Awards();return;
             default:
                 bool abandon=mode=="giveup";
                 ConfirmBox(abandon?Tr("放弃本局？","Abandon run?"):Tr("开始新的冒险？","Start a new game?"),
@@ -28,18 +26,7 @@ public sealed partial class Adventure {
     }
 
     void TitleScreen(){
-        Backdrop(stillWater?"StillWater":"StarRiver");
-        float t=Time.unscaledTime;
-        if(!lowFX){
-            for(int n=0;n<30;n++){
-                float a=Sin(t*(.66f+n%8*.11f)+n);
-                if(a>.6f)Ui("spark",412+n*133%845,8+n*117%310,8+n%4*3,8+n%4*3,Pow(a,7)*.8f);
-            }
-            float z=26+8*Sin(t*2);
-            float scale=Max(layer.Width/1280,layer.Height/720);
-            Ui("spark",640+(stillWater?222:228)*scale-z/2,360-63*scale-z/2,z,z,.8f);
-        }
-
+        MoonArtBackdrop(stillWater?"StillWater":"StarRiver");
         Hit("titleLanguage",26,24,98,50,KeyCode.L);
         string lang=State("titleLanguage");
         Ui("tool_"+lang,26,24,98,50);
@@ -57,9 +44,7 @@ public sealed partial class Adventure {
             Ui("slot_blue",313,26,198,42);
             Text(help,322,26,180,42,17,Paper,-1,true);
         }
-        float titleY=english?92:86;
-        if(!PawprintType.Draw(layer,PawprintType.Title(english),222,titleY+80,384,160))
-            Ui(english?"title_en":"title_zh",30,titleY,384,160);
+        Ui(english?"wordmark_en":"wordmark_zh",0,72,444,184);
         for(int i=0;i<5;i++){
             string id="front"+i;
             bool inactive=i==1&&resume==null;
@@ -68,13 +53,9 @@ public sealed partial class Adventure {
             bool selected=hoverId!=null&&hoverId.StartsWith("front")?hoverId==id:selection==i;
             string state=State(id,selected,inactive);
             float w=selected?328:314,x=222-w/2,top=y+(state=="down"?3:0);
-            Ui("main_"+state,x,y,w,68);
-            Ui("coin_"+state,x,y,64,66);
-            Ui(titleBadges[i],x+9,top+8,44,44,inactive?.45f:1);
-            Text((english?titleEn:titleZh)[i],x+67,top,w-126,62,english?26:28,inactive?Grey:selected?BrassInk:Paper,-1,true);
-            if(!selected)continue;
-            Ui("koi_pointer",x-43+(lowFX?0:Cos(t*4)*2),y+12,46,40);
-            if(!inactive)Ui("glint",x+w-38,y-2,22,22,lowFX?.8f:.8f+.2f*Cos(t*4));
+            // A keyboard cursor can still reach Continue without a checkpoint.
+            Ui(selected&&inactive?"main_focus":"main_"+state,x,y,w,68,inactive?.52f:1);
+            MoonMenuRow(i,x,top,w,selected,inactive);
         }
         if((hoverId=="front1"||hoverId==null&&selection==1)&&resume!=null){
             Ui("slot_blue",398,350,280,48);
@@ -91,11 +72,14 @@ public sealed partial class Adventure {
         Tool("back","mini_close",1028,109,KeyCode.Escape);
         string[] list={Tr("继续冒险","Resume"),Tr("操作说明","Controls"),Tr("语言    中文","Language    English"),
             Tr("音效","Sound")+(mute?"    OFF":"    ON"),Tr("动态光效","Lighting")+(lowFX?"    OFF":"    ON"),
+            Tr("打击震动","Impact shake")+(world.impactShake?"    ON":"    OFF"),
             Tr("返回主菜单并保留存档","Menu · Keep checkpoint"),Tr("放弃本局","Abandon run")};
-        string[] icons={"badge_play","badge_book","mini_globe",mute?"mini_mute":"mini_sound","mini_eye","badge_home","badge_exit"};
-        for(int i=0;i<list.Length;i++)Option(i,list[i],229,138+i*63,375,57,icons[i]);
+        string[] icons={"badge_play","badge_book","mini_globe",mute?"mini_mute":"mini_sound","mini_eye","badge_play","badge_home","badge_exit"};
+        for(int i=0;i<list.Length;i++)Option(i,list[i],229,138+i*55,375,51,icons[i]);
         Ui("slot_blue",641,168,401,358);
         Text("0"+g.L+"    "+Tr(g.map.name,HudAreas[g.L]),660,181,363,44,24,Gold,-1,true);
+        MoonHalo(841,284,152,72,0x4ea693,.21f);
+        MoonHalo(841,311,121,10,0x020919,.67f);
         Wardrobe.Preview(layer,g.r,755,228,172,100);
         Text(Tr("本关用时    ","Stage time    ")+Clock(g.time),660,331,363,32,19,Grey,-1,true);
         Rule(680,372,323);
@@ -130,28 +114,9 @@ public sealed partial class Adventure {
         Text(Tr("E 或回车确认      L 切换语言      F11 切换全屏","E or Enter to select      L for language      F11 for fullscreen"),181,530,918,36,20,Gold,-1,true);
     }
 
-    void Awards(){
-        Frame(Tr("旅程成就","Achievements"),188,80,904,538);
-        Tool("back","mini_close",1008,110,KeyCode.Escape);
-        string[] icons={"badge_paw","mini_repeat","mini_heart","mini_flag","mini_gem"};
-        string[] names={"First steps","Two in one","Untouched","Entrust","Share"};
-        string[] tips=english?new[]{"Start a run at the night market","Defeat two enemies with one bucket","Clear a stage without taking a hit","Give the eight shards to Roundhead","Share the power of nine lives"}:
-            new[]{"在罐头夜市开始一局冒险","用同一个吊桶击败两只敌人","在一关中全程未受伤","将八枚碎片交给圆头猫","与外星小猫共享九命之力"};
-        int count=0;
-        for(int i=0;i<5;i++){
-            bool ok=PlayerPrefs.GetInt("award-"+trophies[i])>0;
-            if(ok)count++;
-            int y=177+i*78;
-            Ui(ok?"slot_gold":"slot_blue",236,y,808,69);
-            Ui(ok?icons[i]:"mini_lock",258,y+15,39,39);
-            Text(Tr(trophies[i],names[i]),322,y,185,69,23,ok?Gold:Paper,0,true);
-            Text(tips[i],515,y,498,69,20,ok?Paper:Grey);
-        }
-        Text(Tr("已解锁    ","Unlocked    ")+count+" / 5",252,115,275,40,21,Gold,0,true);
-    }
-
     void ConfirmBox(string title,string message){
         Frame(title,298,202,684,321);
+        MoonHalo(640,276,80,51,0xf59b45,.2f);
         Ui("badge_paw",610,245,60,60);
         Text(message,341,322,598,48,22,Paper,-1);
         Option(0,Tr("取消","Cancel"),368,402,248,64);

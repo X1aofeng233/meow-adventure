@@ -74,7 +74,8 @@ public sealed partial class WorldView {
         if(b.WuShield){
             float flash=Clamp01(b.WuBlock/.24f);
             float s=1+.01f*beat+.055f*Sin(PI*flash);
-            Paint(wuShell,x,y,s,s,A(Color.white,.88f+.12f*beat));
+            if(effects)LightAt(GlowKey.KWuShield,x,y,.91f+.09f*beat,1,s,s);
+            else Paint(wuShell,x,y,s,s,A(Color.white,.88f+.12f*beat));
             for(int side=-1;side<=1;side+=2){
                 float a=.39f+.28f*Sin(t*2.3f+side*1.8f);
                 float px=x+side*1.54f*s*Cos(a),py=y+1.28f*s*Sin(a);
@@ -98,18 +99,10 @@ public sealed partial class WorldView {
             return;
         }
         if(b.WuBreak>0){
-            float u=1-Clamp01(b.WuBreak/.5f),fade=1-u*u;
-            if(u<.32f)Paint(wuShell,x,y,1+u,1+u,A(Color.white,1-u/.32f));
-            // The high-effects pass anchors the shell fragments at the
-            // interception point while the vulnerable actor falls away.
-            if(!effects)for(int i=0;i<14;i++){
-                float a=(i+.5f)*PI/7,r=1.32f+u*(1.22f+.31f*(i%3));
-                float px=x+r*Cos(a),py=y+.77f*r*Sin(a)+u*(1.57f-2.03f*u);
-                if(py<b.y+.03f)continue;
-                float size=(i%2==0?.25f:.18f)*fade,angle=a*Rad2Deg+u*213;
-                RectAt(px,py,size,.52f*size,WuBlue,angle);
-                RectAt(px,py,size*.72f,.23f*size,WuFrost,angle);
-            }
+            // Withdraw the blocking silhouette on the very first vulnerable
+            // tick. Only a faint rim remains under the two opening seams.
+            float u=Clamp01((.5f-b.WuBreak)/.1f);
+            if(u<1)Paint(wuShell,x,y,1+.16f*u,1+.16f*u,A(Color.white,.27f*(1-u)));
         }
         if(b.WuSeconds<=0)return;
         float remain=Clamp01(b.WuSeconds/Battle.WuBreakDuration),crest=b.y+1.94f;

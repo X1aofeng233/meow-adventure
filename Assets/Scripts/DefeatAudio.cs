@@ -43,6 +43,26 @@ public sealed partial class Adventure {
 
     // The sound RNG never affects a run's loot, encounters or save state.
     readonly System.Random meowRandom = new System.Random();
+    // Water and cliff takes are two edits of each performance. Share the bag
+    // across locations so the same voice cannot repeat on a new map.
+    readonly MeowBag fallVoices = new MeowBag("1","2","3","4","5","6");
+    static readonly string[] fallWater = { "Falls/water1","Falls/water2","Falls/water3","Falls/water4","Falls/water5","Falls/water6" };
+    static readonly string[] fallCliff = { "Falls/cliff1","Falls/cliff2","Falls/cliff3","Falls/cliff4","Falls/cliff5","Falls/cliff6" };
+    void FallVoice(bool water) {
+#if PAWS_REPLAY
+        if (soundProbe==null)
+#endif
+        if (mute||replaying||worldPaused) return;
+        var key=(water?fallWater:fallCliff)[fallVoices.Take(meowRandom)[0]-'1'];
+        Emit(key,.42f,g?.fallPan??0);
+    }
+
+    void WaterImpact() {
+        // The actual threshold is reached earlier from a low pier. Duck only
+        // water takes, never the pitched canyon tail or other combat sounds.
+        foreach(var voice in fallWater)FadeCue(voice,0,.045f);
+        Emit("Falls/splash",.42f,g?.fallPan??0);
+    }
     readonly MeowBag[] meows = {
         null,
         new MeowBag("Defeats/N1","Defeats/N2","Defeats/N3","Defeats/N4"),
@@ -57,6 +77,9 @@ public sealed partial class Adventure {
     void PrepareMeows() {
         if (meowVoice) return;
         for (int i=1; i<meows.Length; ++i) meows[i].Preload();
+        foreach(string key in fallWater)Art.Sound(key);
+        foreach(string key in fallCliff)Art.Sound(key);
+        Art.Sound("Falls/splash");
         var child = new GameObject("Defeat voice");
         child.transform.SetParent(transform,false);
         meowVoice = child.AddComponent<AudioSource>();

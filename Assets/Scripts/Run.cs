@@ -77,6 +77,13 @@ public class Store {
     }
 }
 public class Foe {
+    internal bool naturalOpening,kickFlight,kickFall;
+    internal int rushHurts=-1,bucketChain;
+    internal bool lostToPit;
+    // Contact pose and skid samples never influence the motor or the shield rule.
+    internal float pushedAt=-10,pushOrigin,firstHurt=-10,lastContact=-10;
+    internal int hitSide,bodyYield;
+    internal bool metalSkid;
     public Node data;
     // A presentation sample only. The firing direction is still given by aim.
     public float lockX,lockY;

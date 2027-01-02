@@ -328,7 +328,7 @@ public sealed partial class WorldView {
         }
         if(b.Shielded){
             Halo(x,y+.97f,4.38f,C(0x2C92FF,.75f));
-            ArtAt("fx/barrier",x,y-.19f,2.56f,2.56f,t);
+            if(!effects)ArtAt("fx/barrier",x,y-.19f,2.56f,2.56f,t);
             float u=g.Since("neonBlock")/.21f;
             if(u<1)Halo(x,y+.96f,3.9f+u*.62f,A(Ice,.84f*(1-u)));
         }
@@ -338,10 +338,15 @@ public sealed partial class WorldView {
         if(fan&&!downward)NeonFan(b);
         ArtAt(key,x,y,1.77f,0,anim,face,g.Since("bossHit")<.09f?C(0xFFAE90):Color.white,true);
         if(downward)NeonFan(b);
-        if(effects&&state=="Open"&&b.second&&b.Breaks>0&&b.NeonFrame<23)
-            Vfx(506,seconds,x,y+.25f);
+        if(effects&&state=="Open"&&b.second&&b.Breaks>0&&b.NeonFrame<23){
+            // Contract the electric flash to the floor so the prone body
+            // and the first usable frame of the counter remain visible.
+            float release=Clamp01((seconds-.06f)/.11f);
+            Vfx(506,seconds,x,y+.15f,sy:.48f,alpha:Lerp(.65f,.18f,release));
+        }
         if(b.Shielded){
-            for(int j=0;j<4;j++){
+            if(effects)LightAt(GlowKey.KNeonShield,x,y+1.09f,.94f+.06f*Sin(t*7),angle:t*6);
+            else for(int j=0;j<4;j++){
                 float a=t*1.35f+j*PI*.5f;
                 RectAt(x+1.25f*Cos(a),y+1.09f+1.25f*Sin(a),.122f,.122f,Ice,45);
             }
@@ -357,16 +362,7 @@ public sealed partial class WorldView {
         if(!b.second)for(int i=0;i<2;i++)NeonGuard(b,i);
         foreach(var cue in g.cues){
             float age=g.visualTime-cue.at;
-            if(!effects&&cue.id=="shock"&&age<.49f){
-                float v=age/.49f;
-                if(age<.4f)Strip("fx/zap",cue.x,.98f,3.13f,3.13f,age);
-                for(int j=0;j<12;j++){
-                    float a=PI*j/6+.12f,rad=1.14f+1.42f*v;
-                    float sy=.90f+rad*Sin(a)+2*v*(1-v);
-                    if(sy<.02f)continue;
-                    RectAt(cue.x+rad*Cos(a),sy,.22f,.081f,A(j%2==0?Ice:Cream,1-v),a*Rad2Deg+v*76);
-                }
-            }
+            // The low-effects pass keeps only the shared directional cracks.
             if(cue.id=="neonOut"&&age<.38f){
                 ArtAt("E17retreat",cue.x,0,1.03f,0,age*1.84f,-cue.dir,A(Color.white,Clamp01(1.4f-age*4)),true);
                 FoeOverlay("foe/vanish",cue.x,cue.y,1.4f,Min(.23f,age));
@@ -424,6 +420,9 @@ public sealed partial class WorldView {
         int frame=b.NeonFrame+(residual?66:0);
         if(fanSource!=b||frame!=fanStamp){
             fanSource=b;fanStamp=frame;fanInked=false;
+            // Antialias the wind-up brush only. Keep the attack and its fading artwork unchanged.
+            bool smoothTell=SmoothBossWarnings && !b.NeonFanLive && !residual;
+            fanLayer.texture.filterMode=smoothTell?FilterMode.Bilinear:FilterMode.Point;
             float dx=Cos(b.FanAngle),dy=Sin(b.FanAngle);
             float sn=Sin(b.FanHalf),cs=Cos(b.FanHalf),range2=b.FanRange*b.FanRange;
             System.Array.Clear(fanPixels,0,fanPixels.Length);
@@ -433,8 +432,14 @@ public sealed partial class WorldView {
                     float x=(i+.5f)/ppu-10-b.NeonFanX;
                     float along=x*dx+y*dy,across=y*dx-x*dy;
                     if(along<0||along*sn<Abs(across)*cs||x*x+y*y>range2)continue;
-                    var ink=VfxSample(509,frame*Motor.Dt,along-6,across);
+                    var ink=b.NeonFanLive||residual?SectorInk(along-6,across):
+                        VfxSample(509,frame*Motor.Dt,along-6,across);
+                    if(residual)ink.a=(byte)(ink.a*Clamp01((78-frame)/12f));
                     if(ink.a==0)continue;
+                    if(smoothTell){
+                        float inside=Min(along*sn-Abs(across)*cs,b.FanRange-Sqrt(x*x+y*y));
+                        ink.a=(byte)RoundToInt(ink.a*SmoothStep(0,1,inside*ppu*.6f));
+                    }
                     fanInked=true;
                     fanPixels[j*w+i]=ink;
                 }

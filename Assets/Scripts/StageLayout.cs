@@ -9,6 +9,9 @@ namespace Paws {
 public sealed class StageLayout:MonoBehaviour {
     [HideInInspector] public int index;
     [HideInInspector] public Transform[] rooms;
+    // Optional decorations anchored to the lesson entrance. Keep them on the
+    // seamless route after practice, but hide them on a direct level start.
+    [HideInInspector] public GameObject lessonScenery;
     public static string Key(int i)=>"StageLayouts/"+(i/2+1).ToString("00")+(i%2==0?"A":"B");
     public static StageLayout Template(int i){
         var go=Resources.Load<GameObject>(Key(i));
@@ -126,11 +129,13 @@ public sealed class StageLayout:MonoBehaviour {
         foreach(var pair in surfaces)pair.Value.gameObject.SetActive(ids.Contains(pair.Key));
     }
     public void Begin(Game game){
+        if(lessonScenery&&lessonScenery.activeSelf!=game.HasLesson)
+            lessonScenery.SetActive(game.HasLesson);
         foreach(var line in cables)line.Sync(game);
         foreach(var sr in last)sr.enabled=false;
         last.Clear();
     }
-    public bool Draw(string id,string key,Sprite sprite,float x,float y,float sx,float sy,Color tint,bool flip,int order){
+    public bool Draw(string id,string key,Sprite sprite,float x,float y,float sx,float sy,Color tint,bool flip,int order,Material material=null){
         if(string.IsNullOrEmpty(id)||!actors.TryGetValue(id,out var parts))return false;
         foreach(var a in parts){
             if(a.target.enabled)continue;
@@ -138,6 +143,7 @@ public sealed class StageLayout:MonoBehaviour {
                 if(!(id==hero&&a.key=="idle"||id==boss&&a.key.StartsWith("B0")&&key.StartsWith("B0")||
                     a.key.StartsWith("E")&&key.StartsWith(a.key)))continue;
             }
+            if(material&&!a.replacement&&a.target.sharedMaterial!=material)a.target.sharedMaterial=material;
             a.Paint(sprite,x,y,sx,sy,tint,flip,order);last.Add(a.target);return true;
         }
         return false;

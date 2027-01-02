@@ -13,6 +13,7 @@ public sealed partial class Adventure {
     static readonly string[] HudSkillsEn = { "Dash", "Slam", "Glide", "Hiss" };
 
     string Goal(){
+        if(g.IsPractice)return g.CourseTip(english);
         if(g.won){
             if(g.L==5){
                 if(!g.CoreReady)return Tr("九命核心正在降落","The core is descending");
@@ -65,15 +66,15 @@ public sealed partial class Adventure {
             return Tr("松手悬停，W 上爬，S 下滑，空格加方向键蹬离","Hang still. W climbs, S slides. Jump left or right to leap off.");
         if(p.floor!=null&&p.floor.noDrop)
             return Tr("青台可从下方跳上，按 S 不会下穿","Jump onto teal platforms. S will not drop you.");
-        if(g.L==1&&p.x>61&&p.x<76.45f)return Tr("从左侧黄棚助跑二段跳，向右按 Shift 翻滚","Run off the left awning. Double jump, then Shift to roll.");
+        if(g.L==1&&p.x>61&&p.x<76.45f)return Tr("从左侧条纹棚助跑二段跳，向右按 Shift 翻滚","Run off the left awning. Double jump, then Shift to roll.");
         if(g.L==1&&p.x>76.45f&&!g.Ready)return Tr("回程从右墙顶向左二段跳，接 Shift 翻滚","Return from the right wall with a double jump and left roll.");
         if(g.L==3&&g.BPipeCrossed&&p.y<5&&p.x>53&&p.x<67&&g.HasMap)return Tr("沿井底往右，按 E 乘 B 管返回","Go right. Press E at pipe B to return.");
         if(g.L==4&&p.x>162.7f&&p.floor!=null&&!g.Ready)return Tr("下方是深坑，到左侧 D 管按 E 返回","Pit below. Press E at pipe D to return.");
         if(g.L==5&&p.x>164.65f&&!g.Ready)return Tr("在墙边向左二段跳，回去补足击杀","Double jump left beside the wall to return.");
         if(g.Ready)return Tr("首领门已开启，抵达后按 G","Gate open · Press G at the gate");
-        if(g.L==1&&p.x<28){
+        if(!g.HasLesson&&g.L==1&&p.x<28){
             if(p.x<6)return Tr("空格跳跃，最高点再跳一次","Press Space to jump, then again at the apex");
-            if(p.x<13)return Tr("从黄台向右二段跳，翻过白墙","Double jump right from the awning over the wall.");
+            if(p.x<13)return Tr("从条纹棚向右二段跳，翻过高墙","Double jump right from the awning over the wall.");
             if(p.x<19)return Tr("按住 J 连抓练习猫","Hold J to slash the practice cat");
             return Tr("站在练习猫左侧按 K 推落","Stand on the left and press K to push");
         }
@@ -81,7 +82,7 @@ public sealed partial class Adventure {
             return Tr("按 E 放下 3 号桶，削弱右岛精英","Press E to drop bucket 3 on the elite.");
         if(g.HasMap)return Tr($"还需击败 {g.RemainingTotal} 只敌人",RemainingHint());
         if(g.L==1&&p.floor?.id=="market-v2-step")
-            return Tr("先从街尾白墙上黄棚，再折返到屋顶取片","Climb from the street wall to the awnings and roof.");
+            return Tr("先从街尾高墙上条纹棚，再折返到屋顶取片","Climb from the street wall to the awnings and roof.");
         if(g.L==3&&!g.BPipeCrossed){
             var pipe=g.devices.Find(d=>d.a.id=="L3-main-v2-v69");
             if(pipe!=null&&g.Powered(pipe))
@@ -176,8 +177,10 @@ public sealed partial class Adventure {
                 "靠近喷口，再按 E"=>"Move next to a vent and press E.",
                 "喷口过热，换到亮起的喷口"=>"Too hot! Try a lit vent.",
                 "本次已经开阀"=>"Already fired this dive.",
-                "等准星出现，再准备开阀"=>"Wait for the reticle to appear.",
-                "离开红色竖带，避开紫色落点"=>"Dodge the red column and purple marks.",
+                "等准星变绿，再按 E 开阀"=>"Press E when the reticle turns green.",
+                "金色准星跟随你，等它锁定"=>"The gold sight follows you. Wait for lock.",
+                "落点已锁定！横移到光柱之间"=>"Locked! Move between the beams.",
+                "避开四道光柱和紫羽"=>"Avoid the four beams and purple feathers.",
                 "羽毛即将散射，避开紫色落点"=>"Feather burst! Avoid the purple marks.",
                 "横移躲开落羽，穿过紫羽间隙"=>"Dodge the column. Slip between feathers.",
                 "从羽毛间隙穿过，靠近亮起的喷口"=>"Go between feathers to a lit vent.",
@@ -188,19 +191,19 @@ public sealed partial class Adventure {
                 "还有一扑！移向可用喷口"=>"One more dive! Find another vent.",
                 "靠近，面向 Meowl 按住 J 连抓"=>"Get close, face Meowl and hold J.",
                 "已开阀，离开喷口"=>"Vent open! Move clear.",
-                "假动作！等实心准星再开阀"=>"Feint! Wait for a solid reticle.",
+                "假动作！等准星变绿再开阀"=>"Feint! Wait for the green lock.",
                 "把空心准星引到亮起的喷口"=>"Lead the hollow reticle to a lit vent.",
-                "继续等，实心准星出现再按 E"=>"Wait for the solid reticle, then press E.",
-                "跟踪中，等准星定住再按 E"=>"Tracking. Press E once it locks.",
+                "继续等，准星变绿再按 E"=>"Wait for green, then press E.",
+                "跟踪中，等准星变绿再按 E"=>"Tracking. Press E when it turns green.",
                 "开阀后向外跑，避开蒸汽"=>"Get clear of the steam!",
                 "现在按 E 开阀，然后向外跑"=>"Press E now, then move clear!",
                 "快离开落点！"=>"Clear the landing zone!",
                 "击落！等它落地再出爪"=>"Down! Wait for Meowl to land.",
                 "把准星引到喷口"=>"Lead the reticle to a vent.",
-                "提前一点开阀"=>"Open the vent a little earlier.",
-                "按早了，等准星定住"=>"Too early. Wait for the lock.",
+                "喷气太晚，下次绿圈时按 E"=>"Too late. Press E on green next time.",
+                "按早了，等准星变绿"=>"Too early. Wait for green.",
                 "换到亮起的喷口"=>"Switch to a lit vent.",
-                "实心准星出现时按 E"=>"Press E on the solid reticle.",
+                "准星变绿时按 E"=>"Press E on the green reticle.",
                 "准备第二扑，换到可用喷口"=>"Next dive! Find another vent.",
                 "喷气"=>"Jet",
                 "蓄压"=>"Charging",
@@ -359,7 +362,7 @@ public sealed partial class Adventure {
         string route,bonus;
         switch(g.L){
             case 1:
-                route=Tr("从街尾白墙跳上黄棚，向右登顶取片","Jump from the street wall to the awnings and roof.");
+                route=Tr("从街尾高墙跳上条纹棚，向右登顶取片","Jump from the street wall to the awnings and roof.");
                 bonus=Tr("靠近平台边缘，按 K 把敌人推下去","Press K to push enemies off ledges.");
                 break;
             case 2:

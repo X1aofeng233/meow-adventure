@@ -10,6 +10,14 @@ namespace Paws
     {
         public Camera Cam { get; private set; }
         readonly List<SpriteRenderer> pool = new List<SpriteRenderer>(400);
+        // A pooled layer can draw unrelated art on the next frame.
+        readonly List<SpriteRenderer> materialOverrides=new List<SpriteRenderer>(8);
+        Material spriteDefault;
+        void UseLayerMaterial(SpriteRenderer layer,Material material){
+            if(!spriteDefault)spriteDefault=layer.sharedMaterial;
+            layer.sharedMaterial=material;
+            materialOverrides.Add(layer);
+        }
         readonly List<Sign> signs = new List<Sign>(24);
         struct Sign { public float x, y; public string text; public Color color; }
 
@@ -18,6 +26,11 @@ namespace Paws
         string piece;
         int drawOrder,shown=-1,roomVersion=-1;
         int used, previous, version = -1;
+        // The four satellite rooms keep their own editable copy of 05B
+        // one order behind the main preview plate. In play each room has
+        // a dedicated full-resolution sky from OrbitWindow.
+        internal static bool IsPreviewBackdrop(SpriteRenderer r,int index)=>
+            r.sortingOrder==-2000||(index==9&&r.sortingOrder==-2001&&r.sprite&&r.sprite.name=="05B");
         void Stage(bool title,bool snap){
             int next=title?-1:2*(g.L-1)+(g.b==null?0:1);
             if(shown!=next){
@@ -34,7 +47,12 @@ namespace Paws
                     }
                     if(stage){
                         stage.gameObject.SetActive(true);
-                        if(!initialized.Contains(stage)){stage.Prepare(g.map);initialized.Add(stage);}
+                        if(!initialized.Contains(stage)){
+                            stage.Prepare(g.map);initialized.Add(stage);
+                            // Only replace DistantViews. Preserve authored buildings and all gameplay layers.
+                            foreach(var r in stage.GetComponentsInChildren<SpriteRenderer>(true))
+                                if(IsPreviewBackdrop(r,next))r.enabled=false;
+                        }
                     }
                 }
             }
@@ -71,6 +89,9 @@ namespace Paws
             Cam.depth=8;
             var tex=Texture2D.whiteTexture;
             white=Sprite.Create(tex,new Rect(0,0,tex.width,tex.height),Vector2.one*.5f,tex.width,0,SpriteMeshType.FullRect);
+            CreateGlow();
+        }
+        void CreateGlow(){
             halo=new Texture2D(64,64,TextureFormat.RGBA32,false);
             halo.wrapMode=TextureWrapMode.Clamp;
             var pixels=new Color32[4096];
@@ -83,9 +104,16 @@ namespace Paws
         }
         void OnDestroy()
         {
+            TrimLight(true);
             DisposePipes();
+            DisposePracticeScenery();
+            DisposeScenery();
+            ReleaseEntranceEffects();
+            ReleaseEntranceArt();
+            DisposeFightGuide();
             ReleaseGate();
             ReleaseCombatInk();
+            ReleaseTerrainFeedback();
             ReleaseWarnings();
             if(white)Destroy(white);
             if(glow)Destroy(glow);
@@ -99,6 +127,12 @@ namespace Paws
         void Paint(Sprite s,float x,float y,float sx,float sy,Color color,bool flip=false,float angle=0)
         {
             if(!s||sx<=0||sy<=0||color.a<=0)return;
+#if UNITY_EDITOR
+            if(lessonPreview!=null){
+                lessonPreview(s,x,y,sx,sy,color,flip,angle);
+                return;
+            }
+#endif
             if(used==pool.Count){
                 var sr=new GameObject("Layer "+used).AddComponent<SpriteRenderer>();
                 sr.transform.SetParent(transform,false);
@@ -140,25 +174,37 @@ namespace Paws
             }
         }
         // x is the centre of the ink rectangle. y is its lower edge.
-        void ArtAt(string key,float x,float y,float h,float w=0,float clock=0,int face=1,Color? tint=null,bool actor=false)
+        void ArtAt(string key,float x,float y,float h,float w=0,float clock=0,int face=1,Color? tint=null,bool actor=false,Material material=null)
         {
             var s=Art.Get(CombatPose(key),clock);
             if(!s)return;
             Rect b=actor?Art.Reference(s):Art.Bounds(s);
             float sy=h/b.height,sx=w>0?w/b.width:sy;
             float ax=x-b.center.x*sx*face,ay=y-b.yMin*sy;
-            if(stage&&stage.Draw(piece,key,s,ax,ay,sx,sy,tint??Color.white,face<0,drawOrder)){drawOrder++;return;}
+            if(actor&&g.Introducing&&entryBlend>0&&key.StartsWith("B0",System.StringComparison.Ordinal)){
+                // Draw this body only once, in the moving portrait layer.
+                var bounds=Art.Bounds(s);
+                var source=CombatPose(key);
+                entryBody=new Portrait(source,Art.IndexAt(source,clock),ax+bounds.center.x*sx*face,
+                    ay+bounds.yMin*sy,bounds.height*sy,face<0);
+                return;
+            }
+            if(stage&&stage.Draw(piece,key,s,ax,ay,sx,sy,tint??Color.white,face<0,drawOrder,material)){drawOrder++;return;}
+            int index=used;
             Paint(s,ax,ay,sx,sy,tint??Color.white,face<0);
+            if(material&&index<used)UseLayerMaterial(pool[index],material);
         }
         void Tag(float x,float y,string text,Color c)
         {
             if(!string.IsNullOrEmpty(text)&&Seen(x,y,0)) signs.Add(new Sign{x=x,y=y,text=text,color=c});
         }
+        // At 1280x720 the forest cutouts use the approved 64 px per unit.
+        float SceneryX(float x)=>Clamp(x,g.left+hw-(g.L==2?2.1f:1.6f),g.right-hw+(g.L==2?2.15f:1.6f));
         void Follow(bool snap)
         {
             bool arena=g.b!=null;
             float aspect=Max(.5f,Cam.aspect),dt=Min(.06f,Time.unscaledDeltaTime);
-            hh=arena?Max(5.45f,(g.right-g.left+1.2f)/(2*aspect)):Max(5.4f,6.1f/aspect);
+            hh=arena?Max(5.45f,(g.right-g.left+1.2f)/(2*aspect)):Max(g.L==2?5.625f:5.4f,6.1f/aspect);
             hw=hh*aspect;
             if(UpdateScopeCamera())return;
             float x,y;
@@ -170,7 +216,7 @@ namespace Paws
                 if(p.floor!=null||p.vine!=null||g.glide>0)focus=p.y;
                 else focus=Clamp(focus,p.y-1.45f,p.y+1.65f);
                 look=Lerp(look,p.face*1.65f,1-Exp(-3.6f*dt));
-                x=Clamp(p.x+look,g.left+hw-1.6f,g.right-hw+1.6f);
+                x=SceneryX(p.x+look);
                 y=Clamp(focus+1.35f,g.bottom+1.1f,g.top+1.5f);
             }
             if(snap||arena||Abs(x-cx)>hw*.85f||Abs(y-cy)>hh){
@@ -299,12 +345,23 @@ namespace Paws
                 case "spikes":
                     Strip("fx/spikes"+g.L,x,y+.44f,w*1.52f,1.26f,d.t);
                     break;
-                default:
-                    if(d.key=="steam"||d.key=="electric"){
-                        float ht=d.key=="steam"?h*1.1f:1.22f;
-                        Strip("fx/"+d.key,x,y+.5f*ht-.1f,w*1.07f,ht,d.t);
+                case "steam":{
+                    // The grille sits in the floor. Only the plume uses the
+                    // trap's hazard dimensions, including in the workshop lesson.
+                    float charge=Clamp01((d.t-d.safe)/d.warn);
+                    float pose=warn?.19f+.40f*charge:hot?.61f:d.phase==3?.73f:.01f;
+                    ArtAt("meowlVent",x,y-.35f,.51f,2.12f,pose);
+                    if(hot){
+                        float age=Clamp01(a/d.active)*(Art.Duration("meowlJet")-.001f);
+                        Strip("meowlJet",x,y+.5f*h+.055f,w*1.09f,h*1.065f,age);
                     }
-                    else if(hot)ArtAt(d.key,x,y,h,w,a);
+                    break;
+                }
+                case "electric":
+                    Strip("fx/electric",x,y+.51f,w*1.07f,1.22f,d.t);
+                    break;
+                default:
+                    if(hot)ArtAt(d.key,x,y,h,w,a);
                     else{
                         RectAt(x,y+.074f,w,.15f,Ink);
                         RectAt(x,y+.085f,w-.05f,.105f,C(0x718296));
@@ -469,7 +526,7 @@ namespace Paws
                     break;
                 case "button":
                     Strip("fx/pad"+g.L,x,y+.17f,1.32f,.57f,d.on?.24f:Min(.209f,d.t*.7f));
-                    col=d.on?Mint:Gold;label=d.on?"已接通":n;tagY=y+.56f;
+                    col=d.on?Mint:Gold;label=d.on?"已接通":n;tagY=y+(g.IsPractice&&d.on?1.63f:.56f);
                     break;
                 case "box":
                     ArtAt("dropStripe",d.a.tx,d.a.ty+.02f,.11f,2);
@@ -525,6 +582,9 @@ namespace Paws
             Pipes(near);
             foreach(var a in g.tiles)RouteMarks(a);
             foreach(var d in g.devices){piece=d.a.id;DeviceView(d,d==near);}
+            foreach(var d in g.inactiveDevices){
+                piece=d.a.id;DeviceView(d,false);
+            }
             piece=null;
             foreach(var d in g.drops)if(!d.taken&&Seen(d.x,d.y)){
                 if(d.shop==null)Pickup("mint",d.x,d.y,Mint);
@@ -534,6 +594,7 @@ namespace Paws
                 }
             }
             foreach(var f in g.foes){piece=f.data.id;Enemy(f);}
+            foreach(var f in g.inactiveFoes){piece=f.data.id;Enemy(f);}
             piece=null;
             DrawShots();
         }
@@ -628,40 +689,58 @@ namespace Paws
         }
         public void Draw(Game game,bool snap,bool effects,bool title=false)
         {
+            foreach(var r in materialOverrides)r.sharedMaterial=spriteDefault;
+            materialOverrides.Clear();
             ResetPipeDraw();
             if(game==null)return;
             gateFront=null;
             if(game!=g||game.sceneTime<lastTime)gateOpenedAt=-1;
-            snap|=game!=g||version!=game.version||game.sceneTime<lastTime;
+            snap|=game!=g||version!=game.version||(!game.HasLesson&&game.sceneTime<lastTime);
             g=game;p=g.p;version=g.version;t=lastTime=g.sceneTime;
             this.effects=effects;accent=Themes[g.L];
             SelectInkRoute();
+            if(effects&&brush.Count==0)ReadBrushes();
             used=0;signs.Clear();discoveries.Clear();
             ResetWarnings();
             Follow(snap);
+            if(!title&&!g.Introducing)ImpactCamera(!snap);
+            if(g.Introducing)EntranceCamera();
             // All arenas use the authored stage. Dynamic attacks and plate warnings render above it.
             bool neon=!title&&g.L==4&&g.b!=null;
             if(neon)Cam.backgroundColor=C(0x0B1024);
             else if(neonSky||fanLayer)ReleaseNeon();
             drawOrder=-100;piece=null;Stage(title,snap);
+            if(!title)DrawScenery();
+            if(!title&&g.Introducing){
+                DrawEntrance();
+                for(int i=used;i<previous;i++)pool[i].enabled=false;
+                previous=used;return;
+            }
             if(title||g.ending>0){
                 if(!title){drawOrder=100;Finale();}
                 for(int i=used;i<previous;i++)pool[i].enabled=false;
                 previous=used;return;
             }
+            PracticeScenery();
             drawOrder=100;
             if(g.L==3&&g.b!=null)SteamArena(g.b);
-            if(!stage)foreach(var a in g.tiles)Platform(a);
+            if(!stage&&!g.IsPractice)foreach(var a in g.tiles)Platform(a);
             if(neon)for(int i=0;i<2;i++)NeonBoard(g.b,i);
             if(g.b==null)Exploration();else Arena();
+            if(g.IsPractice)PracticeLandmarks();
             PeaceBehindPlayer();
+            ShieldBehindPlayer();
             if(g.RidingPipe)PipeHero();
             else if(g.Crossing&&gateFront)DrawGateHero();else Player();
             if(gateFront)Paint(gateFront,gateX,gateY,GateSize,GateSize,effects?Color.white:A(Color.white,.55f));
             if(neon&&!g.won)NeonForeground(g.b);
             Sparks();
+            DrawTerrainFeedback();
+            DrawImpacts();
+            DrawGuardFeedback();
             DrawDrop();
             DrawWarningTargets();
+            if(g.b!=null)DrawFightGuide();
             DrawDiscoveries();
             for(int i=used;i<previous;i++)pool[i].enabled=false;
             previous=used;

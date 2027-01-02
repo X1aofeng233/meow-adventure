@@ -31,8 +31,10 @@ public sealed partial class Adventure {
         readonly List<Vector2Int> hazardLights=new List<Vector2Int>();
         readonly Color32[] pixels=new Color32[W*H];
         Texture2D canvas;
-        Sprite sheet,crop;
+        Sprite sheet,crop,mainOverview;
         RectInt cropRect;
+        Vector2 cropCenter;
+        float mainLeft,mainMid,artScale;
         int cropLevel,level,lastFrame=-100,focus=-1,version;
         float xmin,xmax,mid,floor,top,sx,zoom;
         Vector2? anchor;
@@ -75,6 +77,7 @@ public sealed partial class Adventure {
             DisposeTemporary(sheet);
             DisposeTemporary(canvas);
             DisposeTemporary(crop);
+            DisposeTemporary(mainOverview);
         }
         static void Stamp(Adventure owner,Sprite sprite,int x,int y,float alpha=1){
             if(sprite)owner.layer.Stamp(sprite,x+sprite.rect.width*.5f,y+sprite.rect.height*.5f,1,1,new Color(1,1,1,alpha));
@@ -91,27 +94,36 @@ public sealed partial class Adventure {
             }
             mid=(floor+top)*.5f;
             sx=809/(xmax-xmin);zoom=3*sx;
+            // The art was baked before the left-hand approach was added.
+            // Keep the original projection for its source pixel coordinates.
+            mainLeft=xmin;mainMid=mid;artScale=1;
+            if(game.LessonTiles.Count>0){
+                var authored=game.tiles.Where(t=>!game.LessonTiles.Contains(t)).ToList();
+                mainLeft=authored.Min(t=>t.x);
+                mainMid=(authored.Min(t=>t.y-t.h)+authored.Max(t=>t.y))*.5f;
+                artScale=sx*(xmax-mainLeft)/809;
+            }
             pins.Clear();
             Add("hero",Hero,game.p.x,game.p.y);
             // Same priority and spawn order as the offline preview.
-            foreach(var f in game.foes.Where(v=>!v.Dead&&v.data.official)
+            foreach(var f in game.MapFoes.Where(v=>!v.Dead&&v.data.official)
                     .OrderBy(v=>v.data.x).ThenBy(v=>v.data.y).ThenBy(v=>v.data.id,System.StringComparer.Ordinal))
                 Add("cat"+f.data.type,Enemy,f.x,f.y,f.data.type);
-            foreach(var f in game.foes.Where(v=>!v.Dead&&v.data.tutorial).OrderBy(v=>v.data.x))
+            foreach(var f in game.MapFoes.Where(v=>!v.Dead&&v.data.tutorial).OrderBy(v=>v.data.x))
                 Add("cat5",Practice,f.x,f.y);
-            foreach(var d in game.devices){
+            foreach(var d in game.MapDevices){
                 if(d.used)continue;
                 if(d.key=="door")Add(game.Ready?"open":"door",Door,d.x,d.y);
                 if(d.key=="shop")Add("shop",Shop,d.x,d.y);
                 if(d.key=="shard"&&!game.HasMap)Add("shard",Shard,d.x,d.y,locked:!game.Powered(d));
             }
-            foreach(var d in game.devices){
+            foreach(var d in game.MapDevices){
                 if(d.used||d.a.kind!="传送")continue;
                 foreach(char c in d.a.name)if(c>='A'&&c<='D'||c>='1'&&c<='7'){
                     Add("p"+c,Portal,d.x,d.y,locked:!game.Powered(d));break;
                 }
             }
-            foreach(var d in game.devices){
+            foreach(var d in game.MapDevices){
                 if(d.used)continue;
                 switch(d.key){
                     case "bell":case "rope":case "barrel":case "button":Add(d.key+level,Extra,d.x,d.y);break;
@@ -148,7 +160,7 @@ public sealed partial class Adventure {
                     for(int k=9;w>3&&k<h-3;k+=10)Box(x+1,y+k,w-2,1,edge);
                 }else if(tile.one&&h>=4)for(int k=3;k<w-4;k+=6)Box(x+k,y+1,3,1,edge);
             }
-            foreach(var d in game.devices){
+            foreach(var d in game.MapDevices){
                 if(d.used||d.key!="vine")continue;
                 int x=v.X(d.x),y=v.Y(d.y+d.a.h),h=v.Y(d.y)-y;
                 Box(x-1,y,v.small?2:3,h,0x38CC95);Box(x-1,y,1,h,0x96FBB1);
@@ -178,7 +190,7 @@ public sealed partial class Adventure {
         void Project(Window v){
             Terrain(v);
             taken.Clear();hazards.Clear();
-            foreach(var d in game.devices){
+            foreach(var d in game.MapDevices){
                 if(d.used||d.a.kind!="陷阱")continue;
                 int x=v.X(d.x),y=v.Y(d.y);
                 if(!v.Inside(x,y))continue;
@@ -217,16 +229,43 @@ public sealed partial class Adventure {
                 }
             }
         }
+        void MainOverview(Adventure owner,Sprite backdrop){
+            if(game.LessonTiles.Count==0)return;
+            if(!mainOverview||mainOverview.texture!=backdrop.texture){
+                DisposeTemporary(mainOverview);
+                mainOverview=Sprite.Create(backdrop.texture,new Rect(90,backdrop.texture.height-332,809,167),
+                    Vector2.one*.5f,1,0,SpriteMeshType.FullRect);
+            }
+            // Replace the fixed overview with its projection including the teaching area.
+            owner.Ui("lens",67,159,857,396);
+            float left=90+(mainLeft-xmin)*sx;
+            float middle=262+(mid-mainMid)*sx;
+            owner.layer.Stamp(mainOverview,left+404.5f*artScale,middle-13.5f*artScale,artScale,artScale,Color.white);
+        }
         void Crop(float cx,float cy){
             var detail=Get("detail"+level);
             if(!detail)return;
             var tex=detail.texture;
-            int px=Clamp(R(46+(cx-xmin)*zoom)-420,0,tex.width-840);
-            int py=Clamp(R(390+(cy-mid)*zoom)-87,0,tex.height-174);
-            var next=new RectInt(px,py,840,174);
+            RectInt next;
+            cropCenter=new Vector2(495,465);
+            if(game.LessonTiles.Count==0){
+                int px=Clamp(R(46+(cx-xmin)*zoom)-420,0,tex.width-840);
+                int py=Clamp(R(390+(cy-mid)*zoom)-87,0,tex.height-174);
+                next=new RectInt(px,py,840,174);
+            }else{
+                // Clip instead of clamping the centre, so entering the practice
+                // area never drags the first main building across the gap.
+                float u=46+(cx-mainLeft)*zoom/artScale,v=390+(cy-mainMid)*zoom/artScale;
+                int x0=Max(46,CeilToInt(u-420/artScale)),x1=Min(tex.width,FloorToInt(u+420/artScale));
+                int y0=Max(0,CeilToInt(v-87/artScale)),y1=Min(tex.height,FloorToInt(v+87/artScale));
+                if(x1<=x0||y1<=y0){DisposeTemporary(crop);crop=null;return;}
+                next=new RectInt(x0,y0,x1-x0,y1-y0);
+                cropCenter.x+=((x0+x1)*.5f-u)*artScale;
+                cropCenter.y-=((y0+y1)*.5f-v)*artScale;
+            }
             if(crop&&cropLevel==level&&cropRect.Equals(next))return;
             DisposeTemporary(crop);
-            crop=Sprite.Create(tex,new Rect(px,py,840,174),Vector2.one*.5f,1,0,SpriteMeshType.FullRect);
+            crop=Sprite.Create(tex,new Rect(next.x,next.y,next.width,next.height),Vector2.one*.5f,1,0,SpriteMeshType.FullRect);
             crop.name="Route detail";cropLevel=level;cropRect=next;
         }
         void Refresh(){
@@ -284,7 +323,7 @@ public sealed partial class Adventure {
         public bool Paint(Adventure owner){
             Game g=owner.g;
             string prefix=owner.english?"en_":"";
-            var backdrop=Get(prefix+"base"+g.L);
+            var backdrop=UiArt.Get(prefix+"base"+g.L);
             if(!backdrop||!Get("detail"+g.L))return false;
             int frame=Time.frameCount;
             bool reset=game!=g||level!=g.L||frame>lastFrame+1;
@@ -302,13 +341,33 @@ public sealed partial class Adventure {
             for(int i=0;i<5;i++)owner.Hit("routeRow"+i,963,212+i*59,245,53,KeyCode.None);
 
             owner.Veil(.76f);
+            owner.Frame(null,24,53,1232,604);
+            owner.Rule(57,134,1166);
+            owner.Ui("slot_blue",57,149,877,416);
+            owner.Ui("slot_blue",949,149,274,416);
+            owner.Ui("lens",67,159,857,396);
+            owner.Rule(970,205,233);owner.Rule(970,508,233);
+            for(int i=0;i<5;i++){
+                int y=212+59*i;
+                bool active=focus==i||owner.hoverId=="routeRow"+i;
+                owner.Ui(active?"slot_gold":"slot_blue",963,y,245,53);
+                if(active)owner.MoonHalo(1023,y+25,59,27,0xffe5ab,.09f);
+            }
+            // Localized title, enemy portraits and legend have transparent backgrounds.
             Stamp(owner,backdrop,0,0);
-            Stamp(owner,crop,75,378);
+            string state=owner.State("closeMap");
+            owner.Ui("tool_"+state,1166,80,52,50);
+            owner.Ui("mini_close",1175,state=="down"?88:85,34,34);
+            MainOverview(owner,backdrop);
+            owner.MoonHalo(500,296,430,69,0x65b3d3,.07f);
+            owner.MoonHalo(494,435,408,84,0x7462a7,.10f);
+            if(crop)owner.layer.Stamp(crop,cropCenter.x,cropCenter.y,artScale,artScale,Color.white);
             Stamp(owner,sheet,X0,Y0);
             string pair=null;
             foreach(var a in placed)if(a.kind==Portal&&a.Over(mouse)){pair=a.key;break;}
             foreach(var a in placed){
                 bool chosen=a.kind==Enemy&&a.type==focus;
+                if(a.kind==Hero)owner.MoonHalo(a.rect.center.x,a.rect.center.y,a.rect.width*1.5f,a.rect.height*1.1f,0x89ffed,.4f);
                 Stamp(owner,a.sprite,a.rect.x,a.rect.y,focus>=0&&a.kind==Enemy&&!chosen?.43f:1);
                 if(a.locked)owner.Picture("lock",a.rect.x+(a.rect.width-a.LockSize)/2,a.rect.y-a.LockSize,a.LockSize,a.LockSize);
                 if(chosen)Highlight(owner,a.rect,a.rect.width<=12?1:3);
@@ -317,7 +376,7 @@ public sealed partial class Adventure {
             foreach(var line in hazardLines)owner.RectFill(line.x,line.y,line.width,1,0xFF5946);
             foreach(var tip in hazardLights)owner.RectFill(tip.x,tip.y,1,1,0xFFB575);
             int ruler=R(sx*10);
-            owner.RectFill(73,334,845,1,0x40577A);owner.RectFill(73,335,845,1,0x09142C);
+            owner.RectFill(73,334,845,1,0x64533C);owner.RectFill(73,335,845,1,0x09142C);
             owner.RectFill(858-ruler,176,ruler,1,0xA7BDDA);
             owner.RectFill(858-ruler,172,1,5,0xA7BDDA);owner.RectFill(858,172,1,5,0xA7BDDA);
             void Icon(string key,int x,int y)=>Stamp(owner,Get(prefix+key),x,y);
@@ -346,7 +405,7 @@ public sealed partial class Adventure {
             float height=a.h<=.5f?3:Max(3,Y(a.y-a.h)-Y(a.y));
             RectFill(X(a.x),Y(a.y),Max(1,(a.x2-a.x)*scale),height,a.noDrop?Aqua:a.one?Gold:Paper);
         }
-        foreach(var d in g.devices){
+        foreach(var d in g.MapDevices){
             if(d.used)continue;
             float x=X(d.x),y=Y(d.y);
             if(d.Period>0){RectFill(x-4,y-3,8,3,Red);continue;}
@@ -363,14 +422,14 @@ public sealed partial class Adventure {
                 if(locked)Picture("lock",x-7,y-35,14,14);
             }
         }
-        foreach(var f in g.foes)if(!f.Dead&&f.data.official)RectFill(X(f.x)-3,Y(f.y)-9,6,7,Red);
+        foreach(var f in g.MapFoes)if(!f.Dead&&f.data.official)RectFill(X(f.x)-3,Y(f.y)-9,6,7,Red);
         float px=X(g.p.x),py=Y(g.p.y);
         Panel(px-16,py-46,32,32,Night,Aqua);Wardrobe.Preview(layer,g.r,px-13,py-44,26,28);
         RectFill(px-2,py-14,4,13,Aqua);
         Text(g.L==5&&g.b==null?Tr("红点  存活敌人      数字  配对门      黄台  可下穿","Red   Enemies     Numbers   Portals     Gold   Drop through"):
             Tr("红点  存活敌人      数字  配对门      字母  管道      黄台  可下穿","Red   Enemies     Numbers   Portals     Letters   Pipes     Gold   Drop through"),90,505,1100,36,17,Grey,-1);
         Rule(80,551,1122);
-        string[] hint={"","从街尾白墙跳上黄棚，向右登顶取片。过广场前从低棚二段跳，接 Shift 翻滚。","从箱子左侧按 K，避开黄台尖刺。松开方向键按 W 抓藤，在藤 2 左侧取片。","拉 1、4 号铃接通 A、B 管。用 B 管往返碎片井。C 管连接西廊和仓顶。","齿轮右侧有薄荷。按 E 双向穿管。双塔右端下穿取片后，C 管两端开放。","按 E 穿同号门。先放 3 号桶削弱精英，经 TP6 登岛，再从 TP7 去终点。"};
+        string[] hint={"","从街尾高墙跳上条纹棚，向右登顶取片。过广场前从低棚二段跳，接 Shift 翻滚。","从箱子左侧按 K，避开黄台尖刺。松开方向键按 W 抓藤，在藤 2 左侧取片。","拉 1、4 号铃接通 A、B 管。用 B 管往返碎片井。C 管连接西廊和仓顶。","齿轮右侧有薄荷。按 E 双向穿管。双塔右端下穿取片后，C 管两端开放。","按 E 穿同号门。先放 3 号桶削弱精英，经 TP6 登岛，再从 TP7 去终点。"};
         string[] guide={"","Climb the awnings to the roof. Double jump and roll from the low awning before the plaza.",
             "Push from the left with K. Watch for spikes on gold platforms. The shard is left of vine 2.",
             "Bells 1 and 4 power pipes A and B. Use B both ways for the shard. C links the west hall to the roof.",

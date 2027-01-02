@@ -28,20 +28,17 @@ public sealed partial class WorldView {
             float x=cue.x,y=cue.y,a=g.visualTime-cue.at,w=cue.size;
             switch(cue.id){
                 case "foe/vanish":if(a<.24f)Strip(cue.id,x,y,.84f,.84f,a);break;
-                case "hit":case "bossHit":case "clawContact":case "neonHit":case "neonOut":
-                    if(a<.32f){
-                        int burst=cue.id=="clawContact"?(int)w:cue.id=="bossHit"?38:35;
-                        if(effects)Vfx(burst,MobClock(a),x,y,cue.dir);
-                        else if(cue.id!="neonHit"&&cue.id!="neonOut")Strip("fx/hit",x,y,1.32f,1.32f,a);
+                case "bossHit":
+                    if(w>0&&a<.22f){
+                        if(effects)Vfx(38,MobClock(a),x,y,cue.dir);
+                        else Strip("fx/hit",x,y,1.32f,1.32f,a);
                     }
                     break;
                 case "half":if(a<.45f)Strip("fx/half",x,y,1.18f,1.18f,a);break;
-                case "hurt":if(effects&&a<.32f)Vfx(38,MobClock(a),x,y+.38f,-cue.dir);else if(a<.24f)Strip("fx/hit",x,y+.4f,1.36f,1.36f,a);break;
                 case "energy":if(a<.45f)Strip("fx/nova",x,y+.45f,1.92f,1.37f,a);break;
                 case "heal":if(a<.923f)Strip("fx/heal",x,y+.32f,1.65f,1.65f,a);break;
                 case "equip":if(a<.38f)Strip("fx/deal",x,y+.65f,.9f,.9f,a);break;
                 case "coin":if(a<.563f)Strip("fx/coin",x,y+.25f,1.15f,1.15f,a);break;
-                case "terrain":if(a<.6f)Strip("fx/terrain",x,y,1.84f,1.84f,a);break;
                 case "token":case "shard":
                     if(a<.56f)Strip("fx/token"+g.L,x,y+.86f,1.75f,2.34f,a);break;
                 case "full":if(a<.563f)Strip("fx/full",p.x,p.y+1.11f,1.62f,1.22f,a);break;
@@ -51,7 +48,7 @@ public sealed partial class WorldView {
                     if(a<.555f)Strip("fx/crate",x,y+.39f,1.34f,1.2f,.8f+a,1,A(Color.white,Clamp01((.555f-a)*5)));
                     goto case "impact";
                 case "impact":case "bucket":
-                    if(a<.3f)Strip("fx/dust",x,y+.29f,Max(2,w*1.48f),1.08f,a);
+                    if(cue.id!="bucket"&&a<.3f)Strip("fx/dust",x,y+.29f,Max(2,w*1.48f),1.08f,a);
                     if(cue.id=="bucket"&&a<.32f)Strip("fx/bucket",x,y+.58f,w*1.24f,1.91f,.67f+a);
                     break;
                 case "land":if(effects&&w!=2&&a<.3f)Strip("fx/dust",x,y+.2f,1.72f,.84f,a,cue.dir);break;
@@ -60,7 +57,6 @@ public sealed partial class WorldView {
                     if(a<.664f)Strip("fx/cross",x,y+.7f,1.52f,1.96f,a);
                     if(a<.15f)Strip("fx/warp",x,y+.47f,1.68f,1.22f,a);break;
                 case "enter":case "exit":if(a<.45f)Strip("fx/pipe",x,y+.6f,1.65f,1.16f,a);break;
-                case "transform":if(!effects&&a<.52f)Strip("fx/nova",p.x,p.y+.44f,2.92f,2.1f,a);break;
                 case "peace":
                     if(g.L==5&&a<1.54f){
                         // The last guardian may retreat right on the core's landing spot.
@@ -127,30 +123,49 @@ public sealed partial class WorldView {
         else if(p.landing>0){k="land";clock=g.Since("land")*.312f/p.landTime;}
         else if(Abs(p.vx)>.1f)k="run";
         string clip=power&&k!="transform"?(k=="idle"?"super":"super"+char.ToUpperInvariant(k[0])+k.Substring(1)):k;
-        Color cat=g.hitFlash>0?C(0xFF9680):Color.white;
-        if(g.invul>0&&g.hitFlash<=0){
-            if(((int)(now*13)&1)==1)cat.a=.76f;
+        Color cat=g.hitFlash>0?C(0xFFBEA0):Color.white;
+        if(g.invul>0&&g.hitFlash<=0&&!g.HurtGuard){
             if(!effects||(k!="roll"&&k!="dash"))Strip("fx/guard",x,y+.4f,1.26f,1.26f,1-g.invul,1,A(Color.white,.64f));
         }
         if(k=="tunnel")cat.a=.35f;
         if(p.floor!=null)Paint(glow,x,y,.96f,.14f,A(Ink,.85f));
         if(!power)Halo(x,y+.34f,1.46f,C(0xFFEDAC,.26f));
-        if(power&&!effects)Strip("fx/feet",x,y+.17f,1.47f,1.03f,now);
+        if(power&&!effects)Strip("fx/feet",x,y+.17f,1.47f,1.03f,now,1,A(Color.white,Clamp01(g.r.power/.4f)));
+        if(power&&g.hitFlash<=0){
+            float rise=g.Since("transform")/.22f;
+            if(rise<1){
+                float glowY=y+.07f+rise*.76f;
+                Halo(x,glowY,1.33f,C(0xFFD23E,.44f*(1-rise)));
+                for(int i=-1;i<=1;i+=2){
+                    float edge=x+i*(.33f+.19f*Sin(PI*rise));
+                    RectAt(edge,glowY,.055f,.22f,C(0xFFE470,1-rise*.6f),i*14);
+                    RectAt(edge,glowY+.09f,.095f,.095f,C(0xFFF4AD,1-rise),45);
+                }
+            }
+        }
         if(effects&&g.boost>0&&g.r.Suit==2&&k=="run")Strip("fx/leaf",x-.54f*dir,y+.28f,.48f,.48f,.75f+Repeat(now,1));
         if(!effects&&(k=="roll"||k=="dash")){
             if(clock<.24f)Strip("fx/"+k,x-dir*.56f,y+.32f,1.78f,.93f,clock,dir);
             if(k=="roll"&&g.r.set[2]==4)Halo(x,y+.4f,2,Themes[4]);
         }
-        if(!effects&&k=="hiss")Strip("fx/hiss",x,y+.41f,8.05f,8.05f,clock,dir);
-        if(!effects&&k=="slam"&&clock>=.25f)Strip("fx/shock",x+dir*2,y+.85f,4.05f,1.88f,clock-.25f,dir);
+        if(!effects&&k=="hiss")Strip("fx/hiss",x,y+.41f,8.05f,8.05f,clock,dir,A(Color.white,(nearWarning?.36f:.68f)*(1-InverseLerp(.1f,.3f,clock))));
+        if(!effects&&k=="slam"&&clock>=.25f){
+            var tint=A(Color.white,(nearWarning?.55f:1)*(1-InverseLerp(.36f,.55f,clock)));
+            Strip("fx/shock",x+dir*2,y+.85f,4.05f,1.88f,clock-.25f,dir,tint);
+            if(g.L==4&&g.b!=null)Strip("fx/shock",x-dir*2,y+.85f,4.05f,1.88f,clock-.25f,-dir,tint);
+        }
+        if(k=="glide")SpiritWing(0,dir);
         if(effects)PlayerInk(0,k,dir);
-        DrawDressed(clip,x,y,clock,dir,cat);
+        float bodyX=x,bodyY=y;
+        ContactPose(k,dir,ref clock,ref bodyX,ref bodyY);
+        DrawDressed(clip,bodyX,bodyY,clock,dir,cat);
         if(effects)PlayerInk(1,k,dir);
-        if((!effects&&(k=="j1"||k=="j2"||k=="j3"))||k=="kick"||k=="follow"){
+        if(k=="glide")SpiritWing(1,dir);
+        if((!power&&!effects&&(k=="j1"||k=="j2"||k=="j3"))||k=="follow"){
             float age=clock-(k=="j1"?.1f:k=="j3"?.14f:k=="follow"?0:.12f);
-            float width=k=="kick"?1.65f:1.66f*(1+.12f*g.r.Mod(1,0));
-            if(age>=0&&age<Art.Duration("fx/"+k))
-                Strip("fx/"+k,x+dir*width*.57f,y+.48f,width,1.16f,age,dir);
+            float width=1.66f*(1+.12f*g.r.Mod(1,0));
+            if(age>=0&&age<.16f&&age<Art.Duration("fx/"+k))
+                Strip("fx/"+k,x+dir*width*.57f,y+.48f,width,1.16f,age,dir,A(Color.white,1-InverseLerp(.06f,.16f,age)));
         }
     }
 }

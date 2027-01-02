@@ -15,8 +15,8 @@ public static class SceneActors {
         int l=map.level;
         if(draft)root.name+=" · 草图预留";
         Color Shade(Color c){if(draft)c.a*=.34f;return c;}
-        void Art(string key,float h,float w=0,float y=0,float x=0,int order=20,int face=1,bool actor=false,Color? tint=null) {
-            SceneArt.Put(root,key,x,y,h,w,order,face,actor,Shade(tint??Color.white));
+        SpriteRenderer Art(string key,float h,float w=0,float y=0,float x=0,int order=20,int face=1,bool actor=false,Color? tint=null) {
+            return SceneArt.Put(root,key,x,y,h,w,order,face,actor,Shade(tint??Color.white));
         }
         void Bar(string name,float x,float y,float w,float h,Color color,int order=16,float angle=0) {
             var sr=SceneArt.Rect(root,name,x,y,w,h,order,Shade(color));
@@ -51,8 +51,9 @@ public static class SceneActors {
             case "夜枭羽毛":case "圆头猫信物":Art("token"+l,.84f,y:.16f);return;
             case "虫洞":Art("wormhole",2.09f);return;
             case "中央水晶":case "供能水晶":
-                Art("starCrystal",.98f,y:.14f);
-                for(int i=0;i<6;i++)Bar("耐久",(i-2.5f)*.243f,1.32f,.20f,.115f,Ice);
+                int sector=n.room==0?Battle.CabinAt(0):n.room-1;
+                Art("starCrystal",WorldView.StarCrystalHeight).sharedMaterial=StarCrystals.Finish(sector);
+                for(int i=0;i<6;i++)Bar("耐久",(i-2.5f)*.243f,1.32f,.20f,.115f,C((uint)StarCrystals.RGB(sector)));
                 return;
             case "九命核心":Art("matching",1.10f);return;
             case "青菱门":case "琥珀门":case "翡翠门":case "紫晶门":
@@ -124,7 +125,8 @@ public static class SceneActors {
                 break;
             case "pulse":Art("pulse",1.05f,1.05f,-.525f,tint:Steel);break;
             case "spikes":Art("spikes"+l,.22f,d.w,tint:Steel);break;
-            case "steam":case "electric":
+            case "steam":Art("meowlVent",.51f,2.12f,-.35f);break;
+            case "electric":
                 Bar("底座",0,.075f,d.w,.15f,C(0x111C33));
                 Art(key,d.h,d.w,tint:new Color(1,1,1,.6f));
                 break;

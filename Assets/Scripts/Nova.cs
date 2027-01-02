@@ -31,7 +31,9 @@ public sealed partial class Battle {
     public readonly int[] Crystals={6,6,6,6};
     public int Barrier{get;private set;}=6;
     public int Visit{get;private set;}
-    public bool Unlocked=>state==State.Door;
+    // The displayed crystal, the lit gate and its entry point share one physical cabin index.
+    public int OpenGateIndex=>room==0&&state==State.Door&&Barrier==0?ActiveCabinIndex:-1;
+    public bool Unlocked=>OpenGateIndex>=0;
     public int Integrity=>room>0?Crystals[room-1]:Unlocked?Crystals[ActiveCabinIndex]:Barrier;
     public float TargetCX=>room==0?shieldFoot.x:Lock.x;
     public float TargetCY=>room==0?shieldFoot.y:Lock.y;
@@ -99,7 +101,7 @@ public sealed partial class Battle {
     void OrbitStep(){
         if(sendBack){LeaveCabin();return;}
         gateWarn-=dt;pipeCD-=dt;Flash-=dt;
-        if(state==State.Door){
+        if(Unlocked){
             string dir=GateDirection(false);
             hint=(gateWarn>0?"站稳再按 E  ·  ":"二段跳至")+dir+Sectors[ActiveCabinIndex]+"门"+(gateWarn>0?"":"，按 E 进入");
             if(interact){
@@ -134,7 +136,12 @@ public sealed partial class Battle {
             float dx=Max(0,Abs(fx-px)-Motor.Radius),dy=Max(0,Abs(fy-py-Motor.Height/2)-Motor.Height/2);
             if(dx*dx+dy*dy>w*w)return;
         }else if(!Touch(fx,fy-h/2,w,h))return;
-        hurt=true;Source=source;
+        // Orb fields store the launch angle in h. Wide/tall grid fields
+        // indicate only the contacted axis, not the centre of the whole beam.
+        if(key=="orb")HarmFrom(-(float)Sin(h),(float)Cos(h));
+        else if(key=="grid")HarmFrom(w<h?fx-px:0,w>h?fy-py-Motor.Height*.5f:0);
+        else HarmFrom(fx-px,fy-py-Motor.Height*.5f);
+        Source=source;
     }
     void Scatter(){
         // A second, offset fan fills only alternate lanes.

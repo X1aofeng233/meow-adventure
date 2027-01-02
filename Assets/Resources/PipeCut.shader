@@ -13,20 +13,21 @@ Shader "FivePaws/PipeCut" {
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma target 3.0
             #include "UnitySprites.cginc"
             float _RimY;
-            struct cutout { float4 pos:SV_POSITION; fixed4 color:COLOR; float2 uv:TEXCOORD0; float height:TEXCOORD1; };
+            struct cutout { float4 pos:SV_POSITION; fixed4 color:COLOR; float2 uv:TEXCOORD0; float2 world:TEXCOORD1; };
             cutout vert(appdata_t v) {
                 cutout o;
                 v.vertex=UnityFlipSprite(v.vertex,_Flip);
                 o.pos=UnityObjectToClipPos(v.vertex);
                 o.uv=v.texcoord;o.color=v.color*_Color*_RendererColor;
-                o.height=mul(unity_ObjectToWorld,v.vertex).y-_RimY;
+                o.world=mul(unity_ObjectToWorld,v.vertex).xy;
                 return o;
             }
             fixed4 frag(cutout i):SV_Target {
-                clip(i.height);
                 fixed4 c=SampleSpriteTexture(i.uv)*i.color;
+                clip(i.world.y-_RimY);
                 c.rgb*=c.a;
                 return c;
             }

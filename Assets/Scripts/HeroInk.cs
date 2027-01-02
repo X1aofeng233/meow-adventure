@@ -16,7 +16,8 @@ public sealed partial class Game {
         public readonly MotionPoint[] trail=new MotionPoint[48];
         public Motor body;
         public int version,count,head;
-        public float startX,powerAge,previousPower,off=-99;
+        public float startX,powerAge,previousPower,off=-99,wingFold=-99;
+        public bool wingOpen;
         public void Add(int id,float at,float x,float y,int face,float scale=1){
             clips[id]=new PaintEvent{at=at,x=x,y=y,face=face,scale=scale};
         }
@@ -27,14 +28,12 @@ public sealed partial class Game {
     partial void Swung(int arc){
         inkHero.Add(10+arc,visualTime,p.x,p.y,dir,1+.12f*r.Mod(1,0));
     }
-    partial void ContactInk(float x,float y,int face){
-        int style=act=="dash"?39:act=="slam"?40:act=="hiss"?41:act=="j1"?35:act=="j2"?36:act=="j3"&&claws==1?37:38;
-        Fx("clawContact",x-face*.14f,y+(style==40?.19f:style==36?.59f:.41f),face,style);
-    }
     partial void SampleMotion(float oldX,float oldY,bool grounded){
         if(inkHero==null||inkHero.body!=p||inkHero.version!=version)
             inkHero=new HeroHistory{body=p,version=version};
         var h=inkHero;
+        if(glide<=0&&h.wingOpen)h.wingFold=visualTime;
+        h.wingOpen=glide>0;
         if(r.power>0){
             if(h.previousPower<=0)h.powerAge=Since("transform")<.1f?0:1.7f;
             else h.powerAge+=Motor.Dt;
@@ -72,9 +71,11 @@ public sealed partial class WorldView {
         float now=g.visualTime;
         if(g.r.power>0){
             float time=h.powerAge;
-            if(time<1.7f)Vfx(17,MobClock(time),p.x,p.y+.68f,face,layer:layer);
-            else Vfx(18,MobClock(Repeat(time-1.7f+.0001f,2.1f)),p.x,p.y+.68f,face,layer:layer);
-        }else if(now-h.off<.34f)Vfx(19,MobClock(now-h.off),p.x,p.y+.68f,face,layer:layer);
+            float end=Clamp01(g.r.power/.4f),fade=g.hitFlash>0?.12f:1;
+            if(time<1.7f)Vfx(17,MobClock(time),p.x,p.y+.68f,face,alpha:fade*Lerp(1,.3f,InverseLerp(.14f,.24f,time)),layer:layer);
+            else Vfx(18,MobClock(Repeat(time-1.7f+.0001f,2.1f)),p.x,p.y+.68f*end,face,
+                     .6f+.4f*end,.4f+.6f*end,alpha:fade*.68f*end,layer:layer);
+        }else if(g.r.power<=0&&now-h.off<.34f)Vfx(19,MobClock(now-h.off),p.x,p.y+.68f,face,alpha:.62f,layer:layer);
         if(pose=="j1"||pose=="j2"||pose=="j3"){
             int id=pose=="j1"?10:pose=="j2"?11:12;
             float lead=g.InkLead+.08f;
@@ -88,9 +89,10 @@ public sealed partial class WorldView {
             float x=s.x,y=s.y;
             int d=s.face;
             if(id<=13){
-                if(age>.299f)continue;
+                if(age>.16f||g.act=="roll"||g.hitFlash>0)continue;
                 if(age<.071f&&g.act.StartsWith("j")){x=p.x;y=p.y;}
-                Vfx(id,age+.08f,x+.84f*d*s.scale,y+.58f,d,s.scale,layer:layer);
+                float alpha=1-InverseLerp(.045f,id==12?.085f:.16f,age);
+                Vfx(id,age+.08f,x+.84f*d*s.scale,y+.58f,d,s.scale,alpha:alpha*(id==12?.68f:1),layer:layer);
             }else if(id==14||id==20){
                 if(age<.24f&&g.act!=(id==14?"dash":"roll"))continue;
                 bool active=g.act==(id==14?"dash":"roll");
@@ -99,13 +101,18 @@ public sealed partial class WorldView {
             }else if(id==15){
                 // A cancelled wind-up must never reach the impact exposure.
                 if(g.act!="slam"&&s.scale==1)continue;
-                Vfx(15,age,x+1.86f*d,y+.85f,d,layer:layer);
-                if(g.L==4&&g.b!=null&&age>=.25f)Vfx(15,age,x-1.86f*d,y+.85f,-d,alpha:.78f,layer:layer);
-            }else if(id==16)Vfx(id,age,x,y+.4f,d,layer:layer);
+                float alpha=(1-.8f*InverseLerp(.34f,.42f,age))*(1-InverseLerp(.5f,.68f,age));
+                if(nearWarning)alpha*=layer==0?.45f:.68f;
+                Vfx(15,age,x+1.86f*d,y+.85f,d,alpha:alpha,layer:layer);
+                if(g.L==4&&g.b!=null&&age>=.25f)Vfx(15,age,x-1.86f*d,y+.85f,-d,alpha:.78f*alpha,layer:layer);
+            }else if(id==16)Vfx(id,age,x,y+.4f,d,alpha:(nearWarning?.46f:.74f)*(1-InverseLerp(.09f,.36f,age)),layer:layer);
             else if(id==21)Vfx(id,age,x,y+.30f,d,layer:layer);
             else if(id==22)Vfx(id,age,x,y+.40f,d,layer:layer);
             else if(id==23||id==24)Vfx(id,age,x,y+.39f,d,layer:layer);
         }
+        if(pose=="kick"&&g.actTime>=.119f&&g.actTime<.329f)
+            LightAt(GlowKey.KPush,p.x+.69f*face,p.y+.39f,BellCurve((g.actTime-.119f)/.21f),face,layer:layer);
+
         if(layer!=0)return;
         if(p.vy>0&&p.floor==null&&g.glide<=0){
             bool twice=p.jumps==2;
@@ -114,7 +121,7 @@ public sealed partial class WorldView {
         }
         if(p.vy< -1&&p.vine==null&&g.glide<=0&&p.floor==null&&p.jumps>0)
             Vfx(27,.22f*Clamp01((-p.vy-2)/7),p.x,p.y+.44f,p.face);
-        if(g.glide>0)Vfx(28,MobClock(3-g.glide),p.x-.55f*p.face,p.y+.68f,p.face);
+        // SpiritWing stays attached for the full glide.
         Trails(h,now);
     }
     void Trails(Game.HeroHistory h,float now){
@@ -135,14 +142,19 @@ public sealed partial class WorldView {
                 continue;
             }
             int tick=RoundToInt(m.flap*50);
+            float wing=h.wingOpen?1:1-InverseLerp(.02f,.12f,now-h.wingFold);
+            if(wing<=0)continue;
             float drift=Cos(10.472f*m.flap);
             float x=m.x-.57f*m.face,y=m.y+.89f+.238f*drift;
-            if(tick%6==1)Vfx(29+tick/6%5,age,x-.41f*m.face,y-.16f,m.face);
-            if(tick%29==9)Vfx(34,age,x-.49f*m.face,y,m.face);
+            if(tick%6==1&&age<.56f){
+                float s=.44f+.18f*Cos(tick*.71f);
+                LightAt(GlowKey.KGlint,x-(.41f+age*.74f)*m.face,y-.16f+age*.28f,
+                    wing*(1-age/.56f),1,s,s,angle:age*70);
+            }
             if(j==1||age>.66f)continue;
             ref var n=ref h.trail[(slot+1)%size];
             if(n.kind!=28||n.at-m.at>.031f||n.face!=m.face)continue;
-            float k0=1-age/.68f,alpha=.82f*k0*k0;
+            float k0=1-age/.68f,alpha=.23f*k0*k0*wing;
             for(int band=0;band<2;band++){
                 float Y(Game.MotionPoint v,float a)=>v.y+(band==0?.89f:.63f)+(.18f+.05f*band)*Cos(10.472f*v.flap-.48f*band)+a*(band==0?.32f:-.15f);
                 Line(x-age*.44f*m.face,Y(m,age),n.x-(.57f+(age-.02f)*.44f)*n.face,Y(n,age-.02f),

@@ -12,6 +12,7 @@ namespace Paws
         public int NeonFrame { get; private set; }
         public int Clears { get; private set; }
         public int Breaks { get; private set; }
+        internal int BrokenPlate { get; private set; } = -1;
         public int NeonMisses { get; private set; }
         public bool Shielded { get; private set; }
         public int LitPlate { get; private set; } = -1;
@@ -138,10 +139,10 @@ namespace Paws
             Open(NeonDuration);
             hint = "靠近圆头猫，按 J 连抓";
         }
-        void NeonHurt(string source)
+        void NeonHurt(string source,float dx,float dy)
         {
             if (!hurt) Source = source;
-            hurt = true;
+            HarmFrom(dx,dy);
         }
         void Summon()
         {
@@ -187,7 +188,7 @@ namespace Paws
                 w.x += w.dx * advance; w.y += w.dy * advance;
                 w.life -= advance; w.age += advance;
                 bool contact = Math.Abs(w.x - px) < .37f && Math.Abs(w.y - py - .27f) < .35f;
-                if (contact && w.y >= 0) NeonHurt("耳机音浪");
+                if (contact && w.y >= 0) NeonHurt("耳机音浪",-w.dx,-w.dy);
                 if (contact || w.life <= 0 || w.y < 0) Waves.RemoveAt(i);
             }
         }
@@ -230,7 +231,7 @@ namespace Paws
                 if (!hit && InsideFan())
                 {
                     hit = true;
-                    NeonHurt("扇形哈气");
+                    NeonHurt("扇形哈气",NeonFanX-px,NeonFanY-py-.27f);
                 }
             }
             if (NeonFrame >= FanEndFrame) ReadyPlate();
@@ -269,7 +270,7 @@ namespace Paws
             if (energized >= WarningTicks && !shockedPlayer && Touch(NeonPlateX(LitPlate), NeonPlateY(LitPlate), 3, .5f))
             {
                 shockedPlayer = true;
-                NeonHurt("感应电板");
+                NeonHurt("感应电板",0,-1);
             }
         }
         void ReadyPlate(bool first = false)
@@ -295,6 +296,7 @@ namespace Paws
                 // The player's electrical hit (if any) has priority over a
                 // shield break and is committed by Game immediately after Tick.
                 if (hurt && NeonFatal) return;
+                BrokenPlate = LitPlate;
                 PowerDown();
                 ++Breaks;
                 NeonMisses = 0;
@@ -302,7 +304,7 @@ namespace Paws
                 NeonOpen();
                 return;
             }
-            if (Touch(x, y, 2.5f, .86f)) NeonHurt("圆身跳压");
+            if (Touch(x, y, 2.5f, .86f)) NeonHurt("圆身跳压",0,1);
             if (LitPlate >= 0) ++NeonMisses;
             // Return by volley tick 173, keeping the original tick-180 hiss.
             ReturnHome(27);
@@ -341,7 +343,7 @@ namespace Paws
                         if (!hit && Touch((x + edge) * .5f, 0, Math.Abs(edge - x), .53f))
                         {
                             hit = true;
-                            NeonHurt("圆头哈气");
+                            NeonHurt("圆头哈气",-side,0);
                         }
                     }
                     if (NeonFrame >= 50) Set(State.Guards);

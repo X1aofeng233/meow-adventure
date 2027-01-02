@@ -6,7 +6,6 @@ public sealed partial class Adventure {
     // The approved 240 x 174 design scales around the bottom of the F key.
     const float PawScale=2f/3f, PawY=709-55*PawScale;
     static readonly string[] PawIds={"hudSkill0","hudSkill1","hudSkill2","hudSkill3"};
-    static readonly string[] PawRings={"dash","slam","glide","hiss"};
     static readonly string[] PawIcons={"skill_1","skill_2","skill_3","skill_4"};
     static readonly string[] PawKeys={"1","2","3","4"};
     PawMasks paw;
@@ -30,8 +29,8 @@ public sealed partial class Adventure {
             bool over=hoverId==id;
             float dx=Max(0,Abs(hx-x)-36),dy=Max(0,Abs(hy-y)-24);
             float opacity=!over&&dx*dx+dy*dy<radius*radius?.38f:1;
-            paw.Disc(layer,x,y+2,radius+1,Col(0x060c1c,.6f*opacity));
-            if(over||glow>0)paw.Disc(layer,x,y,radius+2,Col(over?Paper:Gold,opacity*(over?.62f:glow)));
+            if(glow>0)MoonGlow(x,y,radius+12,radius+12,Gold,opacity*glow);
+            if(over)MoonStamp(radius>28?MoonBit.HoverPower:MoonBit.HoverSkill,x-50,y-50,opacity);
             return opacity;
         }
         float Lift(string id)=>hoverId!=id?0:pressedId==id?1:-2*PawScale;
@@ -40,8 +39,11 @@ public sealed partial class Adventure {
             float w=(main?34:24)*PawScale,h=(main?24:23)*PawScale;
             Hit(id,x,y,w,h,code);
             y+=Lift(id);
-            HudArt(main?"powerkey":"key",x,y,w,h,opacity);
-            HudLabel(key,x,y,w,h,11,main?0xffe4a0:0xfff4d8,-1,opacity);
+            float cx=x+w*.5f,cy=y+h*.5f;
+            if(main)MoonStamp(charged?MoonBit.PowerKeyLit:MoonBit.PowerKey,cx-12,cy-12,opacity);
+            else MoonStamp(MoonBit.SkillKey,cx-10,cy-10,opacity);
+            if(main&&charged)layer.Text(key,x,y,w,h,11,Col(0x202532,opacity),-1,true);
+            else HudLabel(key,x,y,w,h,11,main?MoonGilt:MoonIvory,-1,opacity);
         }
 
         const float k=PawScale;
@@ -49,9 +51,11 @@ public sealed partial class Adventure {
         KeyCode transformKey=charged&&!powered?KeyCode.F:KeyCode.None;
         float alpha=Face(powerId,640,PawY,50*k,transformKey,charged?.34f+.18f*Cos(now*2*PI/1.65f):0);
         float orbY=PawY+Lift(powerId);
-        HudArt("medallion",640-50*k,orbY-50*k,100*k,100*k,alpha);
+        MoonStamp(charged?MoonBit.PawLit:MoonBit.Paw,522,596,alpha);
+        MoonStamp(MoonBit.OrbBase,605,orbY-35,alpha);
         paw.Fill(layer,orbY,alpha,charged,fraction,now,fresh);
-        HudArt("refraction",640-43*k,orbY-43*k,86*k,86*k,alpha);
+        MoonStamp(charged?MoonBit.OrbLit:MoonBit.Orb,600,orbY-40,alpha);
+        if(charged)MoonStamp(MoonBit.OrbShine,600,orbY-40,alpha*(.73f+.25f*Cos(now*2*PI/1.65f)));
         HudLabel(powered?CeilToInt(r.power)+"s":r.energy+"%",609,orbY-13*k,62,31*k,17,0xfffbea,-1,alpha);
         Cap(powerId,"F",640-17*k,PawY+31*k,transformKey,alpha);
 
@@ -78,9 +82,9 @@ public sealed partial class Adventure {
             float glow=trial?.5f:locked||low||cd>0?0:.64f*Clamp01(1-(now-slot.readyAt)/.52f);
             float a=Face(id,x,y,32*k,key,glow);
             float cy=y+Lift(id);
-            HudArt(locked||low?"dim":PawRings[i],x-32*k,cy-32*k,64*k,64*k,a);
-            HudArt(PawIcons[i],x-21*k,cy-21*k,42*k,42*k,a*(locked||low?.43f:cd>0?.74f:1));
-            if(locked)HudArt("lock",x-12*k,cy-12*k,24*k,24*k,a);
+            MoonStamp(locked||low||cd>0?MoonBit.Skill4:MoonBit.Skill0+i,x-27,cy-27,a);
+            HudArt(PawIcons[i],x-21*k,cy-21*k,42*k,42*k,a*(locked||low?.27f:cd>0?.74f:1));
+            if(locked)MoonStamp(MoonBit.Locked,x-12,cy-12,a);
             else if(cd>0||gliding){
                 if(cd>0)paw.Sector(layer,slot,x,cy,a,cd/slot.duration);
                 string count=gliding?g.glide.ToString("0.0"):CeilToInt(cd).ToString();
@@ -91,12 +95,12 @@ public sealed partial class Adventure {
         paw.costMod=costMod;paw.powered=powered;paw.time=now;paw.run=r;
     }
 
-    // Point-sampled dynamic masks. Reuse the pixel buffers and upload only on a
-    // change of liquid height, wave phase or cooldown angle.
+    // Only the liquid and the skill cooldown wedges change during play.
+    // Convert the preview's cubic wave to a table of normalized offsets.
     sealed class PawMasks {
-        const int Lens=86, Dial=54;
-        readonly Color32[] tide=Pixels("tide"),sun=Pixels("sun"),lens;
-        readonly Sprite disc;
+        const int Lens=128, Dial=54;
+        readonly float[] wave=new float[Lens];
+        readonly int[] leftEdge=new int[Lens];
         readonly int[] angles=new int[Dial*Dial];
         readonly Surface water=new Surface(Lens);
         public readonly Surface[] slots={new Surface(Dial),new Surface(Dial),new Surface(Dial),new Surface(Dial)};
@@ -104,16 +108,18 @@ public sealed partial class Adventure {
         public bool powered;
         public float time,costMod;
         float height;
-        static Color32[] Pixels(string name)=>Resources.Load<Texture2D>("PlayHUD/"+name).GetPixels32();
 
         public PawMasks(){
             for(int i=0;i<angles.Length;i++){
                 float x=i%Dial+.5f-Dial/2,y=i/Dial+.5f-Dial/2;
                 angles[i]=x*x+y*y>Dial*Dial/4?-1:FloorToInt(Repeat(Atan2(x,y)/(2*PI),1)*256);
             }
-            var aperture=Resources.Load<Texture2D>("PlayHUD/lens");
-            lens=aperture.GetPixels32();
-            disc=Sprite.Create(aperture,new Rect(0,0,Lens,Lens),Vector2.one*.5f,1,0,SpriteMeshType.FullRect);
+            for(int x=0;x<Lens;x++){
+                float u=(x+.5f)/Lens;
+                wave[x]=3*u*(1-u)*(1-2*u);
+                float v=x+.5f-Lens*.5f;
+                leftEdge[x]=RoundToInt(Lens*.5f-Sqrt(Lens*Lens*.25f-v*v));
+            }
         }
 
         public sealed class Surface {
@@ -125,7 +131,7 @@ public sealed partial class Adventure {
             public Surface(int size){
                 pixels=new Color32[size*size];
                 texture=new Texture2D(size,size,TextureFormat.RGBA32,false){
-                    name="Paw HUD mask",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Point};
+                    name="Moon Trace HUD mask",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear};
                 sprite=Sprite.Create(texture,new Rect(0,0,size,size),Vector2.one*.5f,1,0,SpriteMeshType.FullRect);
             }
             public void Upload(){texture.SetPixels32(pixels);texture.Apply(false,false);}
@@ -136,30 +142,34 @@ public sealed partial class Adventure {
             if(Application.isPlaying)Object.Destroy(obj);else Object.DestroyImmediate(obj);
         }
         public void Release(){
-            water.Release();Free(disc);
+            water.Release();
             foreach(var slot in slots)slot.Release();
-        }
-        public void Disc(HudLayer layer,float x,float y,float radius,Color color){
-            float k=radius*2/Lens;
-            layer.Stamp(disc,x,y,k,k,color);
         }
         public void Fill(HudLayer layer,float y,float alpha,bool charged,float fraction,float now,bool fresh){
             height=fresh?fraction:MoveTowards(height,fraction,4*(now-time));
             int h=RoundToInt(Clamp01(height)*Lens);
             if(h==0)return;
-            int phase=FloorToInt(now*10)%32;
-            int state=(charged?4096:0)+h*32+phase;
+            int phase=RoundToInt(Sin(now*1.8f)*12);
+            int state=(charged?8192:0)+h*32+phase;
             if(state!=water.state){
                 water.state=state;
-                var source=charged?sun:tide;
-                for(int row=0,i=0;row<Lens;row++){
-                    int start=(88-h+row)*118+phase;
-                    for(int col=0;col<Lens;col++,i++)
-                        water.pixels[i]=row<h&&lens[i].a!=0?source[start+col]:default;
+                Color32 top=Col(charged?0xaa622f:0x359891);
+                Color32 mid=Col(charged?0x5c3028:0x153a50);
+                Color32 bottom=Col(charged?0xba6a33:0x14706d);
+                Color32 rim=Col(charged?0xffda8c:0x86e9db);
+                System.Array.Clear(water.pixels,0,water.pixels.Length);
+                for(int row=0;row<Min(Lens,h+4);row++){
+                    float f=2f*(h-row)/Max(49,h+5);
+                    var fill=f<1?Color32.Lerp(top,mid,f):Color32.Lerp(mid,bottom,f-1);
+                    for(int x=leftEdge[row];x<Lens-leftEdge[row];x++){
+                        float depth=h-row-.5f-wave[x]*phase*.5f;
+                        water.pixels[row*Lens+x]=depth<-1?default:depth<1?rim:fill;
+                    }
                 }
                 water.Upload();
             }
-            layer.Stamp(water.sprite,640,y,PawScale,PawScale,new Color(1,1,1,alpha));
+            const float k=(PawScale*100-4)/Lens;
+            layer.Stamp(water.sprite,640,y,k,k,new Color(1,1,1,alpha));
         }
         public void Sector(HudLayer layer,Surface s,float x,float y,float alpha,float fraction){
             int step=CeilToInt(Clamp01(fraction)*256);

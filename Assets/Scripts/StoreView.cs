@@ -82,6 +82,7 @@ public sealed partial class Adventure {
         Hit(id,x,y,282,82,KeyCode.None,item);
         Ui("card_"+State(id,chosen,sold&&hoverId!=id),x,y,282,82);
         if(chosen)Ui("notch",x-9,y+29,22,21);
+        MoonHalo(x+44,y+41,40,35,chosen?0xffbe64:0x8bd4ff,chosen?.23f:.08f);
         Picture(ShopArt(item,set),x+17,y+13,54,54,sold?.4f:1);
         Text((item<3?"":ShopSlot(item-3)+" · ")+ShopName(item,set),x+80,y+8,195,31,item<3?21:17,sold?Grey:chosen?Gold:Paper,0,true);
         if(sold)Text(Tr("已售出","Sold"),x+84,y+39,82,27,18,Grey);
@@ -97,7 +98,7 @@ public sealed partial class Adventure {
         string state=State(id,primary,!enabled);
         Ui("action_"+state,x,y,w,60);
         Text(caption,x+13,y+(state=="down"?1:-2),w-26,60,20,
-            !enabled?Grey:state=="idle"?Paper:0x532334,-1,true);
+            !enabled?Grey:state=="idle"?Paper:BrassInk,-1,true);
     }
     void ShopDetails(float x,float y){
         var s=g.store;var r=g.r;
@@ -105,6 +106,7 @@ public sealed partial class Adventure {
         var (set,rank)=Offer(i);
         Ui("slot_blue",x,y,468,388);
         Ui("slot_gold",x+29,y+23,94,94);
+        MoonHalo(x+76,y+70,58,53,0xffbc63,.27f);
         if(i>=3)Wardrobe.Preview(layer,r,x+36,y+31,80,77,slot,set);
         else Picture(ShopArt(i,set),x+43,y+37,66,66);
         string badge=dealFlash>0?"deal":s.sold[i]?"":i<3&&r.hp>=9?"maxHp":!s.free&&cost>r.coins?"poor":i<3?"buyHeal":"buyGear";
@@ -157,6 +159,7 @@ public sealed partial class Adventure {
             return;
         }
         Frame(Tr("补给商店","Supply Shop"),62,67,1156,574);
+        MoonHalo(174,129,78,50,0xffad54,.16f);
         Picture(g.Closest(true)?.a.merchantId??"badge",119,84,106,78,1,Time.unscaledTime);
         Text(Tr(g.map.name,HudAreas[g.L]),250,103,360,47,25,Gold,0,true);
         for(int n=0;n<9;n++)Ui(n<r.hp?"life":"life_empty",700+26*n,114,24,23);

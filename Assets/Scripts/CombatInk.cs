@@ -65,7 +65,7 @@ public sealed partial class WorldView {
     void SelectInkRoute(){
         int key=2*g.L+(g.b==null?0:1);
         if(inkRoute==key)return;
-        ReleaseCombatInk();inkRoute=key;
+        ReleaseCombatInk();TrimLight(false);inkRoute=key;
     }
     InkTrack Track(int id){
         if(!inkTracks.TryGetValue(id,out var track))inkTracks[id]=track=new InkTrack(id);
@@ -94,6 +94,10 @@ public sealed partial class WorldView {
         var track=Track(id);
         int f=Exposure(Max(0,age));
         if((uint)f>=track.cels.Length)return false;
+        // Keep the original return value and trace even for cells whose
+        // illustration moved between foreground and background.
+        bool lit=(track.cels[f].sprite||track.cels[f+1].sprite)
+                 &&LightExposure(id,f/2,track.cels.Length/2,x,y,face,sx,sy,angle,alpha,layer);
         bool any=false;
         float cs=angle==0?1:Cos(angle*Deg2Rad),sn=angle==0?0:Sin(angle*Deg2Rad);
         for(int i=0;i<2;i++){
@@ -101,7 +105,7 @@ public sealed partial class WorldView {
             ref var c=ref track.cels[f+i];
             if(!c.sprite)continue;
             float u=c.dx*sx*(face<0?-1:1),v=c.dy*sy;
-            Paint(c.sprite,x+u*cs-v*sn,y+u*sn+v*cs,sx,sy,A(Color.white,Clamp01(alpha)),face<0,angle);
+            if(!lit)Paint(c.sprite,x+u*cs-v*sn,y+u*sn+v*cs,sx,sy,A(Color.white,Clamp01(alpha)),face<0,angle);
             TraceInk(id,f/2,x,y,face,sx,sy,angle);
             any=true;
         }

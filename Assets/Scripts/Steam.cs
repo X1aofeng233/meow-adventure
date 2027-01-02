@@ -4,7 +4,8 @@ namespace Paws {
 public sealed partial class Battle {
     // 50 Hz. The fixed tick on which the target stops moving is tick zero.
     public float[] Vents {get;private set;}
-    public const int Pressure=15, JetLength=30, Contact=40, FallTime=20, OpeningTime=150;
+    public const int Pressure=15, JetLength=30, Contact=40, FallTime=20, OpeningTime=75;
+    public const int SteamLanding=Contact+10;
     public int SteamFrame {get;private set;}
     public int SteamRound=>round;
     public int Blocked {get;private set;}=-1;
@@ -24,11 +25,35 @@ public sealed partial class Battle {
     public bool Locked=>state==State.SteamLock;
     public bool Diving=>Locked&&SteamFrame>=Contact;
     public bool CanFire=>(Tracking||Locked&&SteamFrame<Contact)&&!fired;
-    public bool SweetSpot=>Locked&&SteamFrame<=Contact-Pressure&&!fired;
+    // This hint is read after a tick, so the next E resolves one tick later.
+    public bool SweetSpot=>Locked&&SteamFrame<Contact-Pressure&&!fired;
     public bool HasShot=>fired;
-    public bool Feather=>state==State.SteamPrep&&(!firstPass||second)&&SteamFrame>=20&&SteamFrame<80;
-    public bool FeatherLive=>Feather&&SteamFrame>=65;
-    public float FeatherX {get;private set;}
+    public const int FeatherCount=4, FeatherLock=35, FeatherDrop=65, FeatherEnd=80;
+    public const float FeatherRadius=.8f;
+    public bool Feather=>state==State.SteamPrep&&(!firstPass||second)&&SteamFrame>=1&&SteamFrame<FeatherEnd;
+    public bool FeatherTracking=>Feather&&SteamFrame<FeatherLock;
+    public bool FeatherLive=>Feather&&SteamFrame>=FeatherDrop;
+    public float FeatherX=>featherAt[0];
+    readonly float[] featherAt=new float[FeatherCount];
+    public float ColumnX(int i)=>featherAt[i];
+    void FeatherStep(){
+        // The marked lane follows the cat until the lock cue. Replace its
+        // nearest socket rather than stacking a fixed pillar on the player.
+        if(SteamFrame<=FeatherLock)featherAt[0]=px;
+        if(SteamFrame==FeatherLock){
+            const float pitch=26f/FeatherCount;
+            float start=pitch*.5f+((round+(second?1:0))%3-1)*.65f;
+            int nearest=(int)Clamp((px-start)/pitch+.5f,0,FeatherCount-1);
+            for(int i=0,n=1;i<FeatherCount;i++)
+                if(i!=nearest)featherAt[n++]=start+i*pitch;
+        }
+        if(!FeatherLive||featherHit)return;
+        for(int i=0;i<FeatherCount;i++){
+            if(Abs(px-featherAt[i])>FeatherRadius)continue;
+            SteamDamage("落羽",ref featherHit);
+            break;
+        }
+    }
 
     // The ring exists only inside SteamPrep. Both rendering and contact use this
     // same clock, so no projectile can persist into aim, a feint or either dive.
@@ -70,7 +95,7 @@ public sealed partial class Battle {
             float sx=u-d*q.dx,sy=v-d*q.dy;
             if(sx*sx+sy*sy>core*core)continue;
             FanContact=i;
-            if(!hurt){hurt=true;Source="羽毛弹幕";}
+            if(!hurt){HarmFrom(-q.dx,-q.dy);Source="羽毛弹幕";}
             return;
         }
     }
@@ -111,14 +136,22 @@ public sealed partial class Battle {
         tx=px;ty=0;
     }
     void SteamFeedback(string message,int ticks=56){Feedback=message;noticeTicks=ticks;}
-    void SteamFire(){
-        int near=NearestVent(px);
+    // The movement step can carry the cat off a lit vent on the very tick
+    // it presses E to open the valve and retreats. Keep that press local to
+    // this tick; never queue it through a feint, a stun or a later dive.
+    int pressedVent=-1;
+    internal void CaptureVentPress(Motor hero){
+        int i=NearestVent(hero.x);
+        if(Locked&&CanFire&&hero.floor!=null&&Abs(hero.y)<=.02f&&Available(i)&&Aligned(i))pressedVent=i;
+    }
+    void SteamFire(int pressed){
+        int near=pressed>=0?pressed:NearestVent(px);
         if(state==State.Open||state==State.Shift||state==State.SteamFall)return;
-        if(!OnGround||Abs(py)>.02f){SteamFeedback("先回到地面",28);return;}
+        if(pressed<0&&(!OnGround||Abs(py)>.02f)){SteamFeedback("先回到地面",28);return;}
         if(near<0){SteamFeedback("靠近喷口，再按 E",28);return;}
         if(!Available(near)){OverheatFlash=28;SteamFeedback("喷口过热，换到亮起的喷口",31);return;}
         if(fired){SteamFeedback("本次已经开阀",22);return;}
-        if(!CanFire){SteamFeedback("等准星出现，再准备开阀",26);return;}
+        if(!CanFire){SteamFeedback("等准星变绿，再按 E 开阀",26);return;}
         previousValve=Valve=near;Spent|=1<<near;Age=0;steamHit=false;fired=true;Shots++;
         noticeTicks=0;Feedback="";
         cue?.Invoke("pull",Vents[near],0,1,1);
@@ -126,7 +159,7 @@ public sealed partial class Battle {
     void SteamDamage(string cause,ref bool flag){
         if(flag)return;
         flag=true;
-        if(!hurt){hurt=true;Source=cause;}
+        if(!hurt){HarmFrom(0,cause=="高温蒸汽"?-1:1);Source=cause;}
     }
     void Rise(float howFar){
         float u=Clamp(howFar,0,1);
@@ -134,6 +167,7 @@ public sealed partial class Battle {
         y=Mix(oy,home.y,1-(1-u)*(1-u));
     }
     void SteamStep(){
+        int pressed=pressedVent;pressedVent=-1;
         SteamFrame++;
         t=SteamFrame*.02f;left=Max(0,length-t);
         if(OverheatFlash>0)OverheatFlash--;
@@ -141,12 +175,13 @@ public sealed partial class Battle {
         if(Age>=0&&++Age>=Pressure+JetLength)ClearJet();
         if(state==State.SteamPrep){
             Rise(SteamFrame/48f);
-            if(SteamFrame==20)FeatherX=px;
-            if(FeatherLive&&Abs(px-FeatherX)<=.8f)SteamDamage("落羽",ref featherHit);
+            if(Feather)FeatherStep();
             CheckFan();
-            hint=FanWarning?(Feather?"离开红色竖带，避开紫色落点":"羽毛即将散射，避开紫色落点"):
-                 FanLive?(Feather?"横移躲开落羽，穿过紫羽间隙":"从羽毛间隙穿过，靠近亮起的喷口"):
-                 Feather?"落羽贯穿平台，向旁边移动":firstPass?"站到 A 口边缘，把准星引过来":
+            hint=FeatherTracking?"金色准星跟随你，等它锁定":
+                 Feather?(FeatherLive?"避开四道光柱和紫羽":"落点已锁定！横移到光柱之间"):
+                 FanWarning?"羽毛即将散射，避开紫色落点":
+                 FanLive?"从羽毛间隙穿过，靠近亮起的喷口":
+                 firstPass?"站到 A 口边缘，把准星引过来":
                  second?"选亮起的喷口，留意假动作":"站到喷口旁，等准星定住";
             if(SteamFrame>=120)SteamAimStart(false);
         }else if(state==State.SteamLift){
@@ -184,33 +219,37 @@ public sealed partial class Battle {
             Rise(SteamFrame/40f);
             if(SteamFrame>=40)SteamRoundStart();
         }
-        if(interact)SteamFire();
+        if(interact)SteamFire(pressed);
         if(Jet&&Abs(px-Vents[Valve])<=.70001f&&py<2)SteamDamage("高温蒸汽",ref steamHit);
         if(Tracking){
             int near=NearestVent(px);
-            hint=fired?"已开阀，离开喷口":Feint?"假动作！等实心准星再开阀":
+            hint=fired?"已开阀，离开喷口":Feint?"假动作！等准星变绿再开阀":
                   !Available(near)||!OnGround||py>.02f?"把空心准星引到亮起的喷口":
-                  wasBluff?"继续等，实心准星出现再按 E":"跟踪中，等准星定住再按 E";
+                  wasBluff?"继续等，准星变绿再按 E":"跟踪中，等准星变绿再按 E";
         }
         if(!Locked)return;
         float wind=Clamp((SteamFrame-12)/28f,0,1);
-        float dive=Clamp((SteamFrame-Contact)/10f,0,1);
+        float dive=Clamp((SteamFrame-Contact)/(float)(SteamLanding-Contact),0,1);
         x=Mix(ox,tx,wind*wind*(3-2*wind));
         y=Mix(oy,1.48f,wind*wind)*(1-dive);
         int target=NearestVent(tx);
         hint=fired?"开阀后向外跑，避开蒸汽":SweetSpot&&Available(target)&&target==NearestVent(px)&&OnGround&&py<.02f?"现在按 E 开阀，然后向外跑":"快离开落点！";
-        if(SteamFrame==Contact){
-            if(Jet&&Aligned(Valve)){
-                Knockdowns++;hint="击落！等它落地再出爪";Feedback="";noticeTicks=0;
-                cue?.Invoke("bossHit",x,y+.74f,1,1);
-                SteamState(State.SteamFall,FallTime);
-                return;
-            }
-            SteamFeedback(fired?(Valve>=0&&!Aligned(Valve)?"把准星引到喷口":Charging?"提前一点开阀":"按早了，等准星定住"):
-                target<0?"把准星引到喷口":!Available(target)?"换到亮起的喷口":"实心准星出现时按 E",60);
+        // The dive crosses the jet from first contact until the feet land.
+        // A jet can finish charging during that descent. A hit exits the
+        // dive immediately, so it cannot also deal landing damage.
+        if(SteamFrame>=Contact&&SteamFrame<SteamLanding&&Jet&&Aligned(Valve)){
+            Knockdowns++;hint="击落！等它落地再出爪";Feedback="";noticeTicks=0;
+            cue?.Invoke("bossHit",x,y+.74f,1,1);
+            SteamState(State.SteamFall,FallTime);
+            return;
         }
-        if(SteamFrame==50)cue?.Invoke("land",tx,0,1,1);
-        if(SteamFrame>=50&&SteamFrame<60&&Abs(px-tx)<=1.2f&&py<1.2f)SteamDamage("俯冲",ref impactHit);
+        if(SteamFrame==SteamLanding){
+            // A plume that starts exactly on touchdown is late, not expired.
+            SteamFeedback(fired?(Valve>=0&&!Aligned(Valve)?"把准星引到喷口":Age>=0?"喷气太晚，下次绿圈时按 E":"按早了，等准星变绿"):
+                target<0?"把准星引到喷口":!Available(target)?"换到亮起的喷口":"准星变绿时按 E",60);
+            cue?.Invoke("land",tx,0,1,1);
+        }
+        if(SteamFrame>=SteamLanding&&SteamFrame<60&&Abs(px-tx)<=1.2f&&py<1.2f)SteamDamage("俯冲",ref impactHit);
         if(SteamFrame>=60){
             if(!impactHit)Dodges++;
             if(second&&!followUp){followUp=true;SteamState(State.SteamLift,120);hint="准备第二扑，换到可用喷口";}

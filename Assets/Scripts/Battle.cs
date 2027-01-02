@@ -21,6 +21,14 @@ namespace Paws
         public int room, energy;
         public int encounterSeed;
         public bool hurt, warp, won, visible = true, landed, transit;
+        // Incident direction of the first damaging contact on this tick. Do
+        // not infer it later from a projectile that may already be gone.
+        internal float HarmX,HarmY;
+        void HarmFrom(float dx,float dy)
+        {
+            if (hurt) return;
+            HarmX=dx; HarmY=dy; hurt=true;
+        }
         public string hint = "";
         public int locks { get; private set; }
         public bool second { get; private set; }
@@ -39,6 +47,8 @@ namespace Paws
         public float AimClock=>Math.Max(0,.7f-shotDelay);
         public float FeatherClock=>Feather?(SteamFrame-20)*.02f:2f;
         public string Opening {get;private set;}
+        // This latch belongs to the encounter, not the current counter window.
+        public bool PunishedPounce { get; private set; }
         public Action<string,float,float,int,float> cue;
         // Helpers can also disappear on phase changes. Only lethal hits count.
         public Action helperDefeated;
@@ -215,7 +225,18 @@ namespace Paws
         void Zone(float mx, float my, float w, float h, bool active, string text = "")
         {
             M("zone", mx, my, w, h, active ? 2 : 1, text);
-            if (active && !hit && Touch(mx, my, w, h)) hit = hurt = true;
+            if (!active || hit || !Touch(mx, my, w, h)) return;
+            hit = true;
+            switch (state)
+            {
+                case State.PalmA: case State.PalmB: case State.ImpactHold:
+                case State.High: case State.Stars: HarmFrom(0,1); break;
+                case State.Echo: case State.Low: HarmFrom(0,-1); break;
+                case State.Wave: case State.Swipe: HarmFrom(x-px,0); break;
+                case State.Jump: case State.VineSwipe: case State.RushMove:
+                    HarmFrom(Math.Abs(mx-px)<.05f?ox-px:mx-px,my-py); break;
+                default: HarmFrom(mx-px,my+h*.5f-py-.3f); break;
+            }
         }
         void Warp(float wx, float wy = 0, float guard = .3f)
         {
@@ -277,6 +298,7 @@ namespace Paws
         void StepEncounter(float dt, float px, float py, bool interact)
         {
             hurt = warp = false;
+            HarmX=HarmY=0;
             energy = 0;
             protection = 0;
             marks.Clear();
@@ -342,6 +364,7 @@ namespace Paws
             {
                 if (level == 2) damage = 1;
                 hp = Math.Max(level == 4 ? neonFloor : second ? 0 : split[level], hp - damage);
+                if (level == 1 && Opening == "Jump") PunishedPounce = true;
                 countered = true;
                 if (hp <= 0)
                 {
@@ -435,7 +458,7 @@ namespace Paws
             {
                 shotLife -= dt; sx += vx * dt; sy += vy * dt;
                 M("shot", sx, sy, .26f, .26f, 2);
-                if (Touch(sx, sy, .26f, .26f)) { hurt = true; shotLife = 0; }
+                if (Touch(sx, sy, .26f, .26f)) { HarmFrom(-vx,-vy); shotLife = 0; }
                 if(shotLife<=0)cue?.Invoke("foe/vanish",sx,sy,1,1);
             }
         }
@@ -562,7 +585,8 @@ namespace Paws
             px=oldX; py=oldY;
             Open(WuBreakDuration);
             hint="护罩炸开！靠近按住 J 连抓";
-            cue?.Invoke("bossHit",x,y+.72f,side,1);
+            // Breaking the shield opens the window but does not remove HP.
+            // F337 and F338 draw the crack and landing, without a claw hit.
         }
         void WuRecover()
         {
@@ -647,7 +671,7 @@ namespace Paws
                 {
                     burst = a; blast = .4f;
                     M("zone", a.x, a.y, 3.1f, 1.65f, 2);
-                    if (Touch(a.x, a.y, 3.1f, 1.65f)) hurt = true;
+                if (Touch(a.x, a.y, 3.1f, 1.65f)) HarmFrom(a.x-px,a.y-py);
                     carrier = -1;
                 }
             }
