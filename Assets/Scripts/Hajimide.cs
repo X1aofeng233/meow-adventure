@@ -22,7 +22,7 @@ public sealed partial class Adventure {
                 "Press [E] nearby to talk, shop or open doors.","Spend Fish Coins on supplies and gear!"),
             new Lesson("按 [M] 打开地图，小猫标记就是你。","再按 [M] 收起地图，迷路了按 [T] 看提示。",
                 "Press [M] to check the map. The little cat is you!","Press [M] again to close it. Need a hint? Press [T]."),
-            new Lesson("先往右翻过白墙，去屋顶找碎片。","打够各类敌人，就能进门挑战守护者！",
+            new Lesson("先往右翻过高墙，去屋顶找碎片。","打够各类敌人，就能进门挑战守护者！",
                 "Head right over the wall to find the rooftop shard.","Meet each enemy quota to challenge the Guardian!")
         },
         new[]{
@@ -70,8 +70,8 @@ public sealed partial class Adventure {
                 "Hold [E] at the cat-eye scope to see the matching portal.","Release [E] to look back, then press [E] at the portal to travel."),
             new Lesson("等激光熄了再跑，脉冲圈一亮就跳出去！","别忘了用三号吊桶砸右岛的精英猫。",
                 "Wait out the lasers and jump clear of pulse rings!","Drop Bucket 3 on the elite on the right island."),
-            new Lesson("进了星舰，先打碎中央水晶。","从亮起的星门进舱，逐个击碎供能水晶！",
-                "On the starship, break the central crystal first.","Enter the lit gates to destroy the power crystals in each cabin!"),
+            new Lesson("打碎中央水晶，只有同色的星门会亮起。","从亮起的星门进舱，逐个击碎供能水晶！",
+                "Break the central crystal to open the gate of the same color.","Enter the lit gates to destroy the power crystals in each cabin!"),
             new Lesson("击败外星小猫后，等核心落下，靠近按 [E] 唤醒它。","相信自己的爪子，喵！",
                 "Once the core lands, stand beside it and press [E] to wake it.","Believe in your paws, meow!")
         }

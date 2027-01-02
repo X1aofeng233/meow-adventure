@@ -18,7 +18,6 @@ public sealed partial class Adventure:MonoBehaviour {
     Keys held;
     bool waitForClawRelease;
     const string Name="FivePaws-v1";
-    static readonly string[] trophies={"夜市初遇","两猫一桶","毫发无伤","交托","共享"};
     public int preview=-1;
     public TextAsset source;
     void Awake(){
@@ -36,6 +35,7 @@ public sealed partial class Adventure:MonoBehaviour {
         if(edited){edited.gameObject.SetActive(false);world.inScene=edited;}
         savePath=Path.Combine(Application.persistentDataPath,Name+".json");
         mute=PlayerPrefs.GetInt("sound",1)==0;lowFX=PlayerPrefs.GetInt("lights",1)==0;
+        world.impactShake=PlayerPrefs.GetInt("impactShake",1)!=0;
         audioMuted=mute;
         english=PlayerPrefs.GetInt("en",1)==1;
         g=new Game(atlas,new Run());
@@ -44,6 +44,7 @@ public sealed partial class Adventure:MonoBehaviour {
             sandbox=true;int l=1+preview/2;
             StartRun(new Run{level=l,unlocked=l-1,mask=(1<<(l*2-2))-1,seed=1123},false);
             if(preview%2==1){if(l<5)g.r.mask|=1<<(l*2-2);g.Load(true);}
+            else BeginPractice();
         }
 #endif
 #if PAWS_REPLAY
@@ -51,19 +52,27 @@ public sealed partial class Adventure:MonoBehaviour {
         InitWearProbe();
 #endif
         if(!sandbox)resume=ReadRun();
+#if !PAWS_REPLAY
+        if(!sandbox){
+            awardBook.Restore(new AwardPreferences(),resume);
+            awardBook.granted=QueueAward;
+        }
+#endif
         world.Draw(g,true,!lowFX,mode=="menu");PaintUI();
     }
     Run ReadRun(){
         foreach(var file in new[]{savePath,savePath+".bak"}){
             try{if(File.Exists(file)){
                 var r=JsonUtility.FromJson<Run>(File.ReadAllText(file));
-                if(r.Valid&&(sandbox||PlayerPrefs.GetInt("closed")!=r.seed))return r;
+                // JsonUtility can turn an empty object into a default Run.
+                // A real checkpoint always has a generated seed.
+                if(r!=null&&r.seed!=0&&r.Valid&&(sandbox||PlayerPrefs.GetInt("closed")!=r.seed))return r;
             }}catch(Exception e){Debug.LogWarning(e.Message);}
         }
         return null;
     }
     void Save(){
-        if(sandbox&&!replaying||!g.r.Valid)return;
+        if(g.IsPractice||sandbox&&!replaying||!g.r.Valid)return;
         try{
             var tmp=savePath+".tmp";
             File.WriteAllText(tmp,JsonUtility.ToJson(g.r));
@@ -80,16 +89,14 @@ public sealed partial class Adventure:MonoBehaviour {
             foreach(var f in new[]{savePath,savePath+".bak"})if(File.Exists(f))File.Delete(f);
         }catch(Exception e){Debug.LogWarning(e);}
     }
-    void Earn(string badge){
-        if(sandbox)return;
-        PlayerPrefs.SetInt("award-"+badge,1);PlayerPrefs.Save();
-    }
     void StartRun(Run run,bool fresh){
         g=new Game(atlas,run){ShowGateTravel=!replaying};
-        g.sound=Play;g.achievement=Earn;g.retire=RetireWithStory;g.save=Save;
+        g.sound=Play;g.retire=RetireWithStory;g.save=Save;
+        if(!sandbox&&!replaying)g.AttachAwards(awardBook,fresh);
         StopVoices(sceneVoices);lastSound.Clear();ResetSound();
         Switch("game");details=false;levelVersion=-1;held=default;
-        if(fresh){Earn(trophies[0]);Save();}
+        if(fresh)Save();
+        if(!sandbox&&!replaying)BeginPractice();
     }
     void Begin(bool opening=true){
         if(resume!=null&&!sandbox){g.r.seed=resume.seed;Retire();}
@@ -100,7 +107,10 @@ public sealed partial class Adventure:MonoBehaviour {
         StartRun(new Run{seed=seed},true);
         if(opening)StartComic(0);
     }
-    void Switch(string next){CancelScope();previous=mode;mode=next;selection=goal=0;noticeTime=dealFlash=0;purchase=false;accumulator=0;held=default;}
+    void Switch(string next){
+        CancelScope();previous=mode;mode=next;selection=goal=0;noticeTime=dealFlash=0;purchase=false;accumulator=0;held=default;
+        if(next=="awards")ResetAwardPanel();
+    }
     void Alert(string s){notice=s;noticeTime=2;}
     bool Down(KeyCode k){
 #if PAWS_REPLAY
@@ -127,6 +137,9 @@ public sealed partial class Adventure:MonoBehaviour {
         if(Down(KeyCode.F11))Screen.fullScreen=!Screen.fullScreen;
         if(ComicActive){UpdateComic(Mathf.Min(.12f,Time.unscaledDeltaTime));RenderWorld();return;}
         if(Down(KeyCode.L))Language();
+        if(mode=="game"&&g.page==Page.Play&&HandleEntrance()){
+            RenderWorld();return;
+        }
         if(mode=="route"){if(Down(KeyCode.M)||Down(KeyCode.Escape)||Click){Play("选中");Switch("game");}}
         else if(mode!="game")MenuInput();
         else if(g.page!=Page.Play)PageInput();
@@ -137,7 +150,7 @@ public sealed partial class Adventure:MonoBehaviour {
             if(Down(KeyCode.T))details=!details;
             held.dx=(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow)?1:0)-(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow)?1:0);
             held.up=Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow);
-            held.dy=held.up?1:(Input.GetKey(KeyCode.DownArrow)||g.L==2&&g.p.vine!=null&&Input.GetKey(KeyCode.S))?-1:0;
+            held.dy=held.up?1:(Input.GetKey(KeyCode.DownArrow)||(g.L==2&&g.p.vine!=null||g.IsPractice&&g.L==4&&g.glide>0)&&Input.GetKey(KeyCode.S))?-1:0;
             held.drop|=Down(KeyCode.S);held.jump|=Down(KeyCode.Space);held.roll|=Down(KeyCode.LeftShift)||Down(KeyCode.RightShift);
             bool clawHeld=Input.GetKey(KeyCode.J);
             if(!clawHeld)waitForClawRelease=false;
@@ -150,7 +163,13 @@ public sealed partial class Adventure:MonoBehaviour {
                 var key=held;
                 held=new Keys{dx=key.dx,dy=key.dy,up=key.up,claw=clawHeld&&!waitForClawRelease};
                 bool crossing=g.Crossing||g.RidingPipe;
-                g.Tick(key);SampleSound();
+                if(g.IsPractice){
+                    if(g.StepPractice(key)){EndPractice();break;}
+                }else g.Tick(key);
+                SampleSound();
+                if(g.Introducing){
+                    held=default;accumulator=0;SampleEntranceAudio();break;
+                }
                 if(crossing||g.Crossing||g.RidingPipe)held=default;
                 if(g.page!=Page.Play){
                     selection=g.browsing!=null?g.browsing.slot+3:g.page==Page.Store&&g.Closest()?.a.stop=="end"?3:0;
@@ -162,20 +181,23 @@ public sealed partial class Adventure:MonoBehaviour {
     }
     void RenderWorld(){
         SyncSound();
+        world.EntranceEnglish=english;
         world.Draw(g,levelVersion!=g.version,!lowFX,mode=="menu");levelVersion=g.version;PaintUI();
     }
     void Language(){
         english=!english;
         noticeTime=0;
+        if(sandbox)return;
         PlayerPrefs.SetInt("en",english?1:0);
         PlayerPrefs.Save();
     }
     void MenuInput(){
         bool esc=Down(KeyCode.Escape);
-        if(mode=="controls"||mode=="awards"){
+        if(mode=="awards"){AwardInput();return;}
+        if(mode=="controls"){
             if(esc||Click){Play("选中");Switch(previous=="pause"?"pause":"menu");}return;
         }
-        int n=mode=="pause"?7:mode=="menu"?5:2;
+        int n=mode=="pause"?8:mode=="menu"?5:2;
         if(Vert!=0||Horiz!=0){
             selection=(selection+Vert+Horiz+n)%n;Play("选中");
         }
@@ -199,8 +221,12 @@ public sealed partial class Adventure:MonoBehaviour {
                 case 2:Language();break;
                 case 3:ToggleSound();break;
                 case 4:lowFX=!lowFX;PlayerPrefs.SetInt("lights",lowFX?0:1);PlayerPrefs.Save();break;
-                case 5:Switch("menu");break;
-                case 6:Switch("giveup");break;
+                case 5:
+                    world.impactShake=!world.impactShake;
+                    if(!sandbox){PlayerPrefs.SetInt("impactShake",world.impactShake?1:0);PlayerPrefs.Save();}
+                    break;
+                case 6:Switch("menu");break;
+                case 7:Switch("giveup");break;
             }
         }
     }
@@ -256,7 +282,7 @@ public sealed partial class Adventure:MonoBehaviour {
         }
         if(!purchase){purchase=true;noticeTime=0;Play("选中");return;}
         purchase=false;
-        if(!s.Buy(selection,goal)){Play("不可购买");Alert(ShopReason(s.Check(selection,goal)));return;}
+        if(!g.Purchase(selection,goal)){Play("不可购买");Alert(ShopReason(s.Check(selection,goal)));return;}
         DealSound(s.free);goal=0;
         if(g.browsing!=null){g.browsing.taken=true;CloseStore();}
         Alert(s.free?Tr("已换装","Gear equipped"):Tr("购买成功","Purchase complete"));
@@ -266,6 +292,7 @@ public sealed partial class Adventure:MonoBehaviour {
         goal=(goal+(reverse?5:1))%6;
     }
     void PageInput(){
+        if(MoonEndingInput())return;
         if(g.page==Page.Guide){GuideInput();return;}
         if(g.page==Page.Store){StoreInput();return;}
         if(g.page!=Page.Result&&g.page!=Page.Share&&g.page!=Page.Gift&&(Vert!=0||Horiz!=0)){selection=1-selection;Play("选中");}
@@ -279,7 +306,10 @@ public sealed partial class Adventure:MonoBehaviour {
         if(!Click)return;
         if(g.page!=Page.Confirm||selection!=1)Play("选中");
         switch(g.page){
-            case Page.Result:g.Next();details=false;break;
+            case Page.Result:
+                g.Next();details=false;
+                if(g.page==Page.Play&&g.b==null&&!replaying)BeginPractice();
+                break;
             case Page.Branch:if(selection==0){g.wormhole=true;g.page=Page.Play;}else g.page=Page.Confirm;break;
             case Page.Confirm:if(selection==1){g.Finish(false);Play("交托");}else g.page=Page.Branch;break;
             case Page.Lost:if(selection==0)Begin(false);else Switch("menu");break;

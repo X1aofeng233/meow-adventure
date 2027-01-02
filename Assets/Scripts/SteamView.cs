@@ -31,6 +31,10 @@ public sealed partial class WorldView {
             if(tell){
                 // The phase-two ring has 30 rays and a different opening.
                 // FanRay supplies both the actual angle and the room cutoff.
+                if(effects){
+                    float ring=Min(1.97f,q.edge),size=.50f+.15f*u;
+                    LightAt(343,fx+ring*q.dx,fy+ring*q.dy,.58f+.4f*u,1,size,size,a);
+                }
                 WarnRay(fx,fy,fx+q.dx*q.edge,fy+q.dy*q.edge,u,b.SteamFrame>=Battle.FanLaunch-8,-1,"feather");
                 continue;
             }
@@ -63,32 +67,75 @@ public sealed partial class WorldView {
             Paint(flightFeather,x,y,scale*2.92f,scale*2.92f,Color.white,false,a-14);
         }
     }
+    void FeatherSight(float x,float y,float close,bool locked){
+        float radius=Lerp(.58f,.34f,close);
+        var light=locked?Cream:Gold;
+        Halo(x,y,1.48f,A(Gold,.49f));
+        for(int side=-1;side<=1;side+=2){
+            for(int v=-1;v<=1;v+=2){
+                float a=x+radius*side,b=y+radius*v;
+                WarningRect(a-side*.10f,b,.27f,.11f,Ink);
+                WarningRect(a,b-v*.10f,.11f,.27f,Ink);
+                WarningRect(a-side*.10f,b,.25f,.053f,light);
+                WarningRect(a,b-v*.10f,.053f,.25f,light);
+            }
+            WarningLine(x,y-radius-.33f,x+side*.18f,y-radius-.15f,.12f,Ink);
+            WarningLine(x,y-radius-.33f,x+side*.18f,y-radius-.15f,.066f,Gold);
+        }
+        WarningRect(x,y,.39f,.39f,Ink,45);
+        WarningRect(x,y,.30f,.30f,Gold,45);
+        WarningRect(x,y,.15f,.15f,locked?Cream:Ink,45);
+    }
+    void FeatherColumns(Battle b){
+        if(b.FeatherTracking){
+            float x=b.FeatherX,y=Min(p.y+1.68f,8.3f);
+            float close=b.SteamFrame/(float)Battle.FeatherLock;
+            WarningRect(x,5.625f,.68f,11.25f,A(Gold,.072f));
+            WarningLine(x,y+.66f,x,10.7f,.043f,A(Gold,.78f),true);
+            FeatherSight(x,y,close,false);
+            return;
+        }
+        bool tail=effects&&b.step=="SteamPrep"&&(b.second||b.SteamRound>1)&&
+            b.SteamFrame>=Battle.FeatherDrop&&b.SteamFrame<Battle.FeatherDrop+24;
+        if(!b.Feather&&!tail)return;
+        bool hot=b.FeatherLive;
+        float clock=(b.SteamFrame-Battle.FeatherDrop)*Motor.Dt;
+        float q=Clamp01((b.SteamFrame-Battle.FeatherLock)/(float)(Battle.FeatherDrop-Battle.FeatherLock));
+        for(int i=0;i<Battle.FeatherCount;i++){
+            float x=b.ColumnX(i);
+            bool marked=i==0;
+            var light=marked?Gold:C(0xFFA5BD);
+            if(b.Feather&&b.WarnFeatherOpen)
+                WarnBox("drop",x,0,2*Battle.FeatherRadius,11.25f,q,b.SteamFrame>=55,hot);
+            if(tail)Vfx(346,clock,x,5.625f);
+            if(!b.Feather)continue;
+            if(!hot&&effects)Vfx(345,q*.89f,x,5.625f,alpha:marked?.96f:.72f);
+            if(marked||hot){
+                for(int side=-1;side<=1;side+=2)
+                    WarningRect(x+side*(Battle.FeatherRadius-.024f),5.625f,.048f,11.25f,A(light,hot?.84f:.65f));
+            }
+            if(!hot&&marked)FeatherSight(x,1.68f,1,true);
+            if(!hot)continue;
+            float flash=1-Clamp01(clock/.30f);
+            RectAt(x,5.625f,1.44f,11.25f,A(light,(marked?.24f:.13f)*flash));
+            RectAt(x,5.625f,.09f+.25f*flash,11.25f,A(Cream,.26f+.52f*flash));
+            if(!effects)for(int n=0;n<3;n++){
+                float fall=Repeat(.04f+clock*3.33f+n/3f,1);
+                Strip("meowlPlunge",x+(n-1)*.38f,10.4f-fall*9.9f,.66f,1.58f,clock);
+            }
+        }
+    }
     void SteamArena(Battle b){
         for(int i=0;i<3;i++)SteamVent(b,i);
         if(g.won)return;
-        if(b.Feather){
-            float x=b.FeatherX;
-            bool hot=b.FeatherLive;
-            float v=Clamp01((b.SteamFrame-20)/45f);
-            if(b.WarnFeatherOpen)WarnBox("drop",x,0,1.6f,11.25f,v,b.SteamFrame>=55,hot);
-            if(effects&&!hot)Vfx(345,b.FeatherClock,x,5.625f);
-            if(hot&&!effects){
-                float clock=(b.SteamFrame-65)*.02f;
-                for(int i=0;i<3;i++){
-                    float fall=Repeat(.04f+clock*3.33f+i/3f,1);
-                    Strip("meowlPlunge",x+(i-1)*.38f,8.9f-fall*8.38f,.66f,1.58f,clock);
-                }
-            }
-        }
-        if(effects&&b.step=="SteamPrep"&&b.SteamFrame>=65&&b.SteamFrame<89&&(b.second||b.SteamRound>1))
-            Vfx(346,(b.SteamFrame-65)*.02f,b.FeatherX,5.625f);
+        FeatherColumns(b);
         FeatherRing(b);
         if(b.Tracking||b.Locked){
             float x=b.TargetX,y=1.67f;
             bool ready=b.SweetSpot&&b.Available(b.NearestVent(x));
             var color=b.Feint?Gold:b.Tracking?Ice:ready?Mint:Fire;
             // SteamFeint leaves a false reticle only. A successful jet exits
-            // SteamLock at frame 40, ten ticks before the landing can hurt.
+            // SteamLock as soon as the descending boss meets a live jet.
             if(!b.Feint&&b.WarnDiveOpen){
                 float q=Clamp01(((b.Locked?b.WarnAimLength:0)+b.SteamFrame)/(float)(b.WarnAimLength+50));
                 WarnBox("area",x,0,2.4f,1.2f,q,b.Locked,b.Locked&&b.SteamFrame>=50,b.Facing);
@@ -97,11 +144,14 @@ public sealed partial class WorldView {
                 if(b.Locked)Halo(x,y,2,A(color,.68f));
                 float frame=b.Locked?(ready?.49f:1.01f):(b.Feint?.25f:.01f)+.12f*((b.SteamFrame/6)%2);
                 if(effects&&b.Feint)Vfx(357,b.SteamFrame*.02f,x,y);
-                else Strip("meowlAim",x,y,1.34f,1.34f,frame);
+                else {
+                    if(b.Locked)LightAt(GlowKey.KLock,x,y,.83f);
+                    Strip("meowlAim",x,y,1.34f,1.34f,frame);
+                }
                 if(b.Locked){
                     if(ready){
-                        float v=Clamp01(1-b.SteamFrame/26f);
-                        RectAt(x,y+.72f,1.22f,.18f,Ink);RectAt(x,y+.72f,1.12f*v,.085f,Mint);
+                        float v=Clamp01(1-b.SteamFrame/(float)(Battle.Contact-Battle.Pressure));
+                        WarningRect(x,y+.72f,1.22f,.18f,Ink);WarningRect(x,y+.72f,1.12f*v,.085f,Mint);
                     }
                 }
             }
@@ -113,8 +163,9 @@ public sealed partial class WorldView {
                 RectAt(b.x+Cos(a)*(.25f+frac*1.22f),1.78f+Sin(a)*frac+frac*(1-frac),.245f,.07f,A(Cream,1-frac),a*Rad2Deg);
             }
         }else if(b.window>0){
+            float remaining=Clamp01(b.window/(Battle.OpeningTime*Motor.Dt));
             RectAt(b.x,-1.17f,2.35f,.17f,Ink);
-            RectAt(b.x-1.11f*(1-b.window/3),-1.17f,2.22f*b.window/3,.095f,Gold);
+            RectAt(b.x-1.11f*(1-remaining),-1.17f,2.22f*remaining,.095f,Gold);
         }
     }
     void SteamVent(Battle b,int i){
@@ -131,7 +182,10 @@ public sealed partial class WorldView {
         piece=null;
         if(g.won)return;
         string suffix=active?b.Jet?"喷气":"蓄压":hot?"过热":ok?"按 E":here?"就位":"";
-        if(b.window>0&&Abs(x-b.x)<.5f){Tag(x,-.70f,"J   "+b.window.ToString("0.0")+" s",Gold);return;}
+        if(b.window>0&&Abs(x-b.x)<.5f){
+            float seconds=CeilToInt(b.window*10-.001f)*.1f;
+            Tag(x,-.70f,"J   "+seconds.ToString("0.0")+" s",Gold);return;
+        }
         Tag(x,-.77f,((char)('A'+i)).ToString()+(suffix.Length>0?"   "+suffix:""),light);
         if(active&&b.WarnJetOpen)
             WarnBox("steam",x,0,1.40002f,2,Clamp01(b.Age/(float)Battle.Pressure),b.Age>=10,b.Jet);
@@ -139,8 +193,8 @@ public sealed partial class WorldView {
             if(!effects)Strip("meowlJet",x,1.055f,1.53f,2.13f,(b.Age-Battle.Pressure)*.02f);
         }else if(active){
             if(effects)Vfx(353,b.Age*.02f,x,0);
-            RectAt(x,.19f,1.4f,.1f,Ink);
-            RectAt(x,.19f,1.4f*b.Age/15,.09f,Gold);
+            WarningRect(x,.19f,1.4f,.1f,Ink);
+            WarningRect(x,.19f,1.4f*b.Age/15,.09f,Gold);
         }else if(hot){
             RectAt(x,.39f,.54f,.54f,Ink,45);
             RectAt(x,.39f,.55f,.092f,Fire,45);RectAt(x,.39f,.55f,.092f,Fire,-45);

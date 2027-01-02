@@ -18,6 +18,12 @@ namespace Paws
         // the same width would cancel the expanding rings and dissolves.
         void FoeOverlay(string key,float x,float y,float size,float clock,int face=1,float angle=0)
         {
+            if(effects){
+                if(key=="foe/stun"){LightAt(GlowKey.KStun,x,y+.03f,1,angle:5*Sin(clock*10));return;}
+                if(key=="foe/lure")LightAt(GlowKey.KLure,x,y,.93f);
+                if(key=="foe/bucket"||key=="foe/elite"||key=="foe/lock"||key=="foe/open"||key=="foe/block")
+                    Halo(x,y,.55f,A(key=="foe/bucket"?Rose:key=="foe/block"?Ice:key=="foe/lock"?Fire:Gold,.38f));
+            }
             var s=Art.Get(key,clock);
             if(!s)return;
             float scale=size/Art.Reference(s).width;
@@ -56,6 +62,7 @@ namespace Paws
                 float x=dx+Round((icon.center.x-dx)/screenPixel)*screenPixel;
                 float y=dy+Round((icon.center.y-dy)/screenPixel)*screenPixel;
                 if(effects)Paint(glow,x,y,30*unit,37*unit,C(0xFF2830,icon.light));
+                LightAt(GlowKey.KSpot,x,y,icon.light*2);
                 float scale=27*unit/Art.Reference(icon.frame).width;
                 Paint(icon.frame,x,y,scale,scale,Color.white);
             }
@@ -154,15 +161,18 @@ namespace Paws
 
         void Enemy(Foe f)
         {
+            if(f.Dead&&f.lostToPit)return;
             if(!f.Dead&&Seen(f.x,f.y,10))MobWarning(f,f.AttackType(g.L),t-f.releasedAt);
             if(!Seen(f.x,f.y,3))return;
             float x=f.x,y=f.y,h=f.Elite?1.06f:.81f;
-            float defeat=t-f.defeatedAt,hurt=t-f.hurtAt,block=t-f.blockedAt;
+            float defeat=t-f.defeatedAt,hurt=t-f.hurtAt;
             if(f.Dead&&defeat>=.72f)return;
             string actor=f.ArtKey(g.L);
             if(f.Dead){
+                float scatter=BellCurve((defeat-.27f)/.45f,.36f);
+                if(defeat>=.27f)LightAt(GlowKey.KEnemyretreat,x,y+.41f,scatter,f.face,layer:0,drift:defeat);
                 ArtAt(actor+"retreat",x,y,h,0,defeat,f.face,Color.white,true);
-                if(effects&&defeat>=.27f)FoeOverlay("foe/scatter",x,y+h*.62f,h*1.8f,defeat-.27f);
+                if(defeat>=.27f)LightAt(GlowKey.KEnemyretreat,x,y+.41f,scatter,f.face,layer:1,drift:defeat);
                 return;
             }
 
@@ -193,26 +203,42 @@ namespace Paws
                 }
             }else if(f.moving)k+="walk";
             // Always show an active strike even if a claw also landed this tick.
-            if(hurt<.30f&&!attack&&released>.12f){
-                k=actor+"hurt";clock=hurt;
+            bool direct=f.hurtAt==f.lastContact;
+            float shift=0,shove=t-f.pushedAt;
+            if(hurt<.30f&&!attack&&released>.12f&&(!f.moving||hurt<.12f)){
+                k=actor+"hurt";
+                // A quick graze and the following heavy hit share one exposure.
+                clock=direct?Min(.295f,t-f.firstHurt):hurt;
+                if(direct&&hurt<.18f){
+                    float strength=hurt<.04f?-.5f:hurt<.1f?1:Clamp01((.18f-hurt)/.08f);
+                    shift=f.hitSide*AlertPixel*Round(strength*(f.Elite?1:f.bodyYield));
+                }
+            }else if(shove<.2f&&!attack&&Abs(f.x-f.pushOrigin)>.01f&&f.vy==0){
+                shift=Sign(f.x-f.pushOrigin)*AlertPixel*Round((f.Elite?1:3)*Clamp01(1-shove/.2f));
+                if(f.stun>0){k=actor+"hurt";clock=.12f+shove*.6f;}
             }
             Paint(glow,x,y,.95f,.14f,A(Ink,.78f));
-            if(effects&&f.moving&&f.charge<=0)FoeOverlay("foe/step",x-.36f*f.face,y+.14f,.83f,loop,f.face);
+            if(shove<.22f)Skid(f);
+            else if(effects&&f.moving&&f.charge<=0)LightAt(GlowKey.KEnemystep,x,y+.41f,.74f+.24f*Cos(loop*18),f.face);
             if(effects)MobAction(f,released,0);
-            ArtAt(k,x,y,h,0,clock,f.face,f.flash>0?C(0xFF8E7A):f.lure>0?C(0xFFF79E):Color.white,true);
+            ArtAt(k,x+shift,y,h,0,clock,f.face,f.flash>0&&!direct&&!attack?C(0xFFAC89):f.lure>0?C(0xFFF79E):Color.white,true);
             MobAction(f,released,1);
+            if(effects&&hurt>=0&&hurt<.18f&&!f.Shield)
+                LightAt(GlowKey.KEnemyhurt,x,y+.41f,BellCurve(hurt/.18f,.29f),f.face);
+            if(effects&&f.Shield&&(f.flash>0||shove<.145f))
+                LightAt(GlowKey.KEnemyblock,x,y+.41f,f.flash>0?1:1-shove/.145f,f.face);
             if(effects&&f.wind>0)MobFocus(f,h);
-            if(effects&&block<.24f){
-                Halo(x+.36f*f.face,y+.43f,.84f,Ice);
-                FoeOverlay("foe/block",x+.36f*f.face,y+.43f,1.36f,block);
-            }
 
             float w=f.Elite?1.12f:.8f,bar=y+h+.14f;
             RectAt(x,bar,w+.065f,.128f,Ink);
             float fill=w*Clamp01(f.hp/f.max);
             RectAt(x-(w-fill)*.5f,bar,fill,.075f,f.Shield?Ice:f.Elite?Gold:Fire);
             if(f.Elite)FoeOverlay("foe/elite",x-w*.5f-.15f,bar,.53f,loop);
-            if(shield)FoeOverlay(f.Shield?"foe/block":"foe/open",x-w*.5f-.15f,bar,.56f,loop);
+            if(shield){
+                float down=f.rest>0?1.8f-f.rest:shove;
+                float ease=f.Shield?0:1-InverseLerp(0,.12f,down);
+                FoeOverlay(f.Shield?"foe/block":"foe/open",x-w*.5f-.15f,bar+.14f*ease,.56f,loop,1,16*ease*f.face);
+            }
             if(!f.Elite)foreach(var d in g.devices){
                 if(d.key!="barrel"||d.used||!d.Covers(x,y))continue;
                 FoeOverlay("foe/bucket",x+w*.5f+.17f,bar,.52f,loop);
@@ -233,7 +259,7 @@ namespace Paws
             else if(f.stun>0)FoeOverlay("foe/stun",x,bar+.29f,.85f,loop);
             else if(f.lure>0)FoeOverlay("foe/lure",x,bar+.3f,.74f,loop);
             else if(!attack&&!spotted){
-                if(f.data.tutorial)Tag(x,bar+.27f,f.data.x<20?"J  练习":"K  推落",Cream);
+                if(f.data.tutorial&&!g.HasLesson)Tag(x,bar+.27f,f.data.x<20?"J  练习":"K  推落",Cream);
                 else if(f.Elite)Tag(x,bar+.27f,"精英",Gold);
                 else if(shield)Tag(x,bar+.27f,f.Shield?"盾":"破绽",f.Shield?Ice:Mint);
             }

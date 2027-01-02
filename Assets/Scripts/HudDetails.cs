@@ -38,6 +38,7 @@ public sealed partial class Adventure {
     void HudDetails(){
         if(hudInfo==null)return;
         if(HudShow("hudHero")){
+            MoonInfo(MoonBit.InfoHp,18,95);
             FloatingLabel(Tr("哈基米","Hajimi"),33,105,160,25,16,Gold);
             InfoValue(33,136,164,Tr("生命","Health"),g.r.hp+" / 9");
             InfoValue(33,163,164,Tr("能量","Energy"),g.r.energy+" / 100");
@@ -46,18 +47,21 @@ public sealed partial class Adventure {
         }else if(HudShow("tips")){
             float y=g.b==null?123:118;
             const float x=797,w=412;
+            MoonInfo(g.b==null?MoonBit.InfoTips:MoonBit.InfoHint,x,y);
             FloatingLabel("0"+g.L+"  "+Tr(g.map.name,g.b==null?HudAreas[g.L]:HudGuardians[g.L]),x+14,y+9,w-28,25,16,Gold);
             FloatingLabel(Goal(),x+14,y+38,w-28,25,16,Paper);
             if(g.b==null)Hints(x+14,y+66,w-28);
         }else if(HudShow("pause")||HudShow("map")&&g.b==null){
             bool map=HudShow("map");
             float y=map?91:85;
+            MoonInfo(MoonBit.InfoTool,1023,y);
             FloatingLabel(map?Tr("冒险地图  ·  M","Map  ·  M"):Tr("暂停游戏  ·  Esc","Pause  ·  Esc"),1023,y,176,39,16,Gold,-1);
         }
         layer.OffsetY=hudInset;
         for(int i=0;i<3;i++)if(HudShow(GearButtons[i]))HudGearInfo(i);
         for(int i=0;i<4;i++)if(HudShow(PawIds[i]))HudSkillInfo(i);
         if(HudShow("hudPower")){
+            MoonInfo(MoonBit.InfoPower,742,579);
             var r=g.r;
             int duration=r.Suit==5?20:15;
             FloatingLabel(Tr("超级猫咪","Super cat"),756,587,315,25,16,Gold);
@@ -73,6 +77,7 @@ public sealed partial class Adventure {
     }
     void HudProgressInfo(){
         const float x=925,w=284;
+        MoonInfo(MoonBit.InfoRun,x,94);
         string area=Tr(g.map.name,g.b==null?HudAreas[g.L]:HudGuardians[g.L]);
         FloatingLabel("0"+g.L+"  "+area,x+14,103,w-28,25,16,Gold);
         InfoValue(x+14,132,w-28,Tr("鱼干币","Fish coins"),g.r.coins.ToString());
@@ -87,6 +92,7 @@ public sealed partial class Adventure {
     void HudGearInfo(int i){
         int set=g.r.set[i],q=g.r.quality[i];
         float x=Max(18,46+59*i-130);
+        MoonInfo(set==0?MoonBit.InfoGear:MoonBit.InfoWorn,x,set==0?591:533);
         if(set==0){FloatingLabel(ShopSlot(i)+Tr("  ·  未装备","  ·  Empty"),x+15,591,230,45,16,Gold);return;}
         FloatingLabel(ShopName(i+3,set),x+15,541,230,25,16,Gold);
         FloatingLabel(ShopSlot(i)+"  ·  "+ShopSet(set)+"  ·  "+ShopRank(q),x+15,569,230,24,15,rankInk[q]);
@@ -97,6 +103,7 @@ public sealed partial class Adventure {
         bool locked=i>=r.unlocked;
         bool practice=g.won&&g.token&&!g.tried&&!g.wormhole&&g.L==i+1;
         float y=locked?625:577;
+        MoonInfo(locked?MoonBit.InfoKey:MoonBit.InfoSkill,742,y);
         FloatingLabel((i+1)+"  "+(english?HudSkillsEn:HudSkills)[i],756,y+8,300,25,16,Gold);
         if(locked){
             FloatingLabel(Tr($"击败第 {i+1} 关首领后拾取信物",$"Collect the token after boss {i+1}."),756,y+36,300,25,15,Grey);

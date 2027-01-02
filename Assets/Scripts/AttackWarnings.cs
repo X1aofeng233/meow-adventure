@@ -14,6 +14,24 @@ public sealed partial class WorldView {
     Material fieldMaterial;
     MaterialPropertyBlock fieldProps;
     int fieldCount;
+    // Keep the market boss and exploration warnings on their original renderer.
+    bool SmoothBossWarnings => g.b!=null && g.L>=2 && g.L<=5;
+
+    void WarningRect(float x,float y,float w,float h,Color color,float angle=0){
+        if(!SmoothBossWarnings){RectAt(x,y,w,h,color,angle);return;}
+        if(w<=0||h<=0||color.a<=0)return;
+        Field(9,x,y-h*.5f,w,h,0,false,false,sector:color,angle:angle);
+    }
+    void WarningLine(float x,float y,float ex,float ey,float width,Color color,bool dashed=false,bool pixelated=false){
+        if(pixelated||!SmoothBossWarnings){Line(x,y,ex,ey,width,color,dashed);return;}
+        float dx=ex-x,dy=ey-y,len=Sqrt(dx*dx+dy*dy);
+        int n=dashed?Max(1,CeilToInt(len/.34f)):1;
+        float angle=Atan2(dy,dx)*Rad2Deg;
+        for(int j=0;j<n;j++){
+            float u=(j+.5f)/n;
+            WarningRect(x+u*dx,y+u*dy,len/n*(dashed?.62f:1),width,color,angle);
+        }
+    }
 
     void ResetWarnings(){
         for(int n=0;n<fieldCount;n++)fields[n].enabled=false;
@@ -45,8 +63,9 @@ public sealed partial class WorldView {
         return live?1:Clamp01(.18f+.34f*SmoothStep(0,1,q)+.38f*SmoothStep(0,1,(q-.6f)/.4f)+(locked?.16f:0));
     }
     void Field(int shape,float x,float y,float w,float h,float q,bool locked,bool live,
-               int face=1,bool mob=false,Vector4 sector=default){
-        if(w<=0||h<=0||Abs(x-cx)>hw+w*.5f||Abs(y+h*.5f-cy)>hh+h*.5f)return;
+               int face=1,bool mob=false,Vector4 sector=default,float angle=0){
+        if(w<=0||h<=0)return;
+        if(shape!=9 && (Abs(x-cx)>hw+w*.5f||Abs(y+h*.5f-cy)>hh+h*.5f))return;
         if(!fieldMaterial){
             var shader=Resources.Load<Shader>("WarningField");
             if(!shader||!shader.isSupported)throw new System.InvalidOperationException("WarningField shader unavailable");
@@ -63,7 +82,12 @@ public sealed partial class WorldView {
         var renderer=fields[fieldCount++];
         renderer.enabled=true;
         renderer.sortingOrder=drawOrder++;
-        renderer.transform.localScale=new Vector3(w,h,1);
+        bool smooth=SmoothBossWarnings&&!mob;
+        // Extra raster space for the two fractional edge pixels. The actual
+        // footprint, including all hit widths, is passed through untouched.
+        float pad=smooth?2*hh/360:0;
+        renderer.transform.localScale=new Vector3(w+pad,h+pad,1);
+        renderer.transform.localRotation=angle==0?Quaternion.identity:Quaternion.Euler(0,0,angle);
         renderer.transform.position=new Vector3(x,y+h*.5f,0);
         var bounds=new Vector4(x-w*.5f,y,w,h);
         int count=0;
@@ -82,11 +106,12 @@ public sealed partial class WorldView {
         q=Clamp01(q);
         fieldProps.Clear();
         fieldProps.SetVector("_Footprint",bounds);
-        fieldProps.SetVector("_Clock",new Vector4(q,WarningHeat(q,locked,live),live?1:0,face));
-        fieldProps.SetVector("_Params",new Vector4(shape,180f/hh,mob?1:0,count));
+        float heat=shape==8?(locked?1:0):WarningHeat(q,locked,live);
+        fieldProps.SetVector("_Clock",new Vector4(q,heat,live?1:0,face));
+        fieldProps.SetVector("_Params",new Vector4(shape,180f/hh,mob?1:smooth?-1:0,count));
         fieldProps.SetVector("_Sector",sector);
         if(count>0)fieldProps.SetVectorArray("_Blocks",blocked);
-        if(shape==7)fieldProps.SetVectorArray("_Path",sweepBoxes);
+        if(shape==7||shape==8)fieldProps.SetVectorArray("_Path",sweepBoxes);
         renderer.SetPropertyBlock(fieldProps);
     }
     void WarnBox(string kind,float x,float y,float w,float h,float q,bool locked,bool live=false,int face=1,bool mob=false){
@@ -103,8 +128,8 @@ public sealed partial class WorldView {
             float at=x+side*(w-px)*.5f;
             float a=Min(.35f,h*(.22f+.28f*heat)),b=Min(.19f,w*.145f);
             var c=A(rim,.55f+.4f*heat);
-            Line(at,y,at,y+a,px,c);
-            Line(at,y+px/2,at-side*b,y+px/2,px,c);
+            WarningLine(at,y,at,y+a,px,c,pixelated:mob);
+            WarningLine(at,y+px/2,at-side*b,y+px/2,px,c,pixelated:mob);
             if(effects)Halo(at,y,Min(.76f,h),A(shape==4?Ice:Fire,.3f+.23f*heat));
         }
         if(live)return;
@@ -128,7 +153,7 @@ public sealed partial class WorldView {
             for(int j=0;j<5;j++){
                 float u=Repeat(j*.2f+.46f*q+.6f*q*q,1);
                 if(kind=="drop")WarnStamp(1,x,y+(h-.5f)*(1-u)+.25f,.58f,.41f,q,.44f+.5f*heat,-90);
-                else RectAt(x+.07f*(j-2),y+h*u,.032f,.16f,A(rim,.51f));
+                else WarningRect(x+.07f*(j-2),y+h*u,.032f,.16f,A(rim,.51f));
             }
         }else if(effects&&shape==3)Halo(x,y+.08f,w*.62f,A(Fire,.14f+.2f*heat));
     }
@@ -138,7 +163,7 @@ public sealed partial class WorldView {
         for(int j=0;j<6;j++){
             float a=j*PI/3+q*.47f+x*.31f;
             float dx=Cos(a),dy=Sin(a),r=radius*(.98f-.16f*q);
-            Line(x+r*dx,y+r*dy,x+(r-.09f)*dx,y+(r-.09f)*dy,.038f,C(0xFFDE97,.78f));
+            WarningLine(x+r*dx,y+r*dy,x+(r-.09f)*dx,y+(r-.09f)*dy,.038f,C(0xFFDE97,.78f));
         }
         WarnStamp(3,x,y,.56f,.46f,q,.88f);
     }
@@ -159,13 +184,13 @@ public sealed partial class WorldView {
         for(int j=0;j<count;j++){
             var v=points[j];
             lo=Vector2.Min(lo,v);hi=Vector2.Max(hi,v);
-            sweepBoxes[j]=new Vector4(v.x,v.y+.5f*h,0,0);
             if(j>0)distance+=Vector2.Distance(v,points[j-1]);
+            sweepBoxes[j]=new Vector4(v.x,v.y+.5f*h,distance,0);
         }
         int face=points[count-1].x>=points[0].x?1:-1;
         Field(7,(lo.x+hi.x)/2,lo.y,hi.x-lo.x+w,hi.y-lo.y+h,q,locked,false,face,false,new Vector4(.5f*w,.5f*h,count,0));
         int arrows=distance>6.5f?3:distance>2?2:1;
-        for(int i=0;i<arrows;i++){
+        for(int i=0;!SmoothBossWarnings && i<arrows;i++){
             float u=Repeat(.04f+i/(float)arrows+(.35f*q+.65f*Pow(Clamp01(q),1.64f))*.91f,1);
             float d=distance*u;
             for(int j=1;j<count;j++){
@@ -194,20 +219,22 @@ public sealed partial class WorldView {
         Color light=C(feather?0xFCE5FF:locked?0xFFF0AD:0xFFB565);
         if(multi){
             float start=Min(.36f,length*.47f);
-            Line(x+d.x*start,y+d.y*start,ex,ey,pixel,A(color,.26f+.29f*heat));
+            WarningLine(x+d.x*start,y+d.y*start,ex,ey,pixel,A(color,.26f+.29f*heat));
             float u=Repeat(.03f+Repeat(.26f+angle*Deg2Rad*4.39f,1)*.6f+q*(.48f+.58f*q),1);
             Vector2 at=a+d*Lerp(start,length,u);
             float dist=Min(.31f,(at-a).magnitude);
-            Line(at.x-d.x*dist,at.y-d.y*dist,at.x,at.y,pixel,A(light,.72f*Sin(PI*u)));
+            WarningLine(at.x-d.x*dist,at.y-d.y*dist,at.x,at.y,pixel,A(light,.72f*Sin(PI*u)));
             if(effects&&feather)WarnStamp(6,at.x,at.y,.61f,.48f,q,Sin(PI*u),angle);
-            else RectAt(at.x,at.y,pixel*2,pixel*2,A(light,Sin(PI*u)),45);
-            RectAt(ex,ey,pixel*3,pixel*3,A(color,.9f),45);
-            RectAt(ex,ey,pixel*1.6f,pixel*1.6f,light,45);
+            else WarningRect(at.x,at.y,pixel*2,pixel*2,A(light,Sin(PI*u)),45);
+            WarningRect(ex,ey,pixel*3,pixel*3,A(color,.9f),45);
+            WarningRect(ex,ey,pixel*1.6f,pixel*1.6f,light,45);
             return;
         }
-        Line(x,y,ex,ey,pixel*3,C(0x75162A,.48f));
-        Line(x,y,ex,ey,pixel*2,A(color,.34f+.44f*heat));
-        Line(x,y,ex,ey,pixel,A(light,.29f+.49f*heat));
+        // Ordinary enemies can also appear in the fifth boss's cabins.
+        bool ordinary=kind!="guard";
+        WarningLine(x,y,ex,ey,pixel*3,C(0x75162A,.48f),pixelated:ordinary);
+        WarningLine(x,y,ex,ey,pixel*2,A(color,.34f+.44f*heat),pixelated:ordinary);
+        WarningLine(x,y,ex,ey,pixel,A(light,.29f+.49f*heat),pixelated:ordinary);
         int total=length>7.25f?3:length>3.5f?2:1;
         for(int j=0;j<total;j++){
             float u=Repeat(.03f+j/(float)total+.8f*q+.38f*q*q,1);
@@ -220,10 +247,10 @@ public sealed partial class WorldView {
         if(targetDistance>=0&&targetDistance<=length+.001f){
             Vector2 goal=a+d*targetDistance;
             Vector2 cursor=a+d*(targetDistance*(1-.92f*Pow(1-Clamp01(q/.83f),3)));
-            Line(x,y,cursor.x,cursor.y,pixel,C(0xFFDEB0,locked?.62f:.33f));
+            WarningLine(x,y,cursor.x,cursor.y,pixel,C(0xFFDEB0,locked?.62f:.33f),pixelated:ordinary);
             warnTargets.Add((goal,q,locked));
         }
-        Line(ex-d.y*.085f,ey+d.x*.085f,ex+d.y*.085f,ey-d.x*.085f,pixel,light);
+        WarningLine(ex-d.y*.085f,ey+d.x*.085f,ex+d.y*.085f,ey-d.x*.085f,pixel,light,pixelated:ordinary);
         WarnStamp(3,ex,ey,.47f,.38f,q,.92f);
     }
     void DrawWarningTargets(){
@@ -242,13 +269,13 @@ public sealed partial class WorldView {
         float deg=vertical?90:0;
         Color line=C(live?0xFFFCE6:0xFF5445);
         q=Clamp01(q);
-        RectAt(x,y,w,h,C(live?0xFF592D:0xFC2347,live?.9f:.13f+.26f*q));
-        if(live)RectAt(x,y,dist,span*.87f,C(0xFF9C5A),deg);
-        RectAt(x,y,dist,core,line,deg);
+        WarningRect(x,y,w,h,C(live?0xFF592D:0xFC2347,live?.9f:.13f+.26f*q));
+        if(live)WarningRect(x,y,dist,span*.87f,C(0xFF9C5A),deg);
+        WarningRect(x,y,dist,core,line,deg);
         for(int side=-1;side<=1;side+=2){
             float end=side*.5f*dist;
             float lead=end*(1-SmoothStep(0,1,q)),tail=end*(1-SmoothStep(0,1,q-.17f));
-            if(!live)RectAt(x+(vertical?0:(lead+tail)*.5f),y+(vertical?(lead+tail)*.5f:0),
+            if(!live)WarningRect(x+(vertical?0:(lead+tail)*.5f),y+(vertical?(lead+tail)*.5f:0),
                 Abs(tail-lead),core,C(0xFFF0CE,.87f),deg);
             float ax=x+(vertical?0:end),ay=y+(vertical?end:0);
             Halo(ax,ay,.64f,A(Fire,live?.58f:.25f));

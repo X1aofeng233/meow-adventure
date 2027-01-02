@@ -45,13 +45,10 @@ public static class Blockouts {
                 if(GUILayout.Button((row/2+1).ToString("00")+"B  "+new[]{"长颈猫","老吴猫","Meowl","圆头猫","外星小猫"}[row/2]+"首领房",GUILayout.Height(30)))EditorApplication.delayCall+=()=>Open(row+1);
                 GUILayout.EndHorizontal();
             }
-            GUILayout.Label("F6 出生点   F7 全关   Shift+F7 机关   Ctrl+S 保存");
+            GUILayout.Label("F6 实机取景   Shift+F6 教学区   F7 全图编辑   Shift+F7 机关");
             GUILayout.EndArea();Handles.EndGUI();
         };
-        EditorSceneManager.sceneOpened+=(scene,mode)=>{
-            if(scene.path.StartsWith(Folder+"/")&&mode==OpenSceneMode.Single)
-                EditorApplication.delayCall+=()=>{if(!EditorApplication.isPlayingOrWillChangePlaymode&&scene==SceneManager.GetActiveScene())Frame(false);};
-        };
+        MapEditing.Install();
     }
     static void Export(Scene scene){
         if(Application.isPlaying||!scene.path.StartsWith(Folder+"/"))return;
@@ -166,6 +163,7 @@ public static class Blockouts {
     public static void FocusControls(){
         var view=SceneView.lastActiveSceneView;var layout=Current(SceneManager.GetActiveScene());
         if(!view||!layout||Application.isPlaying)return;
+        MapEditing.Set(false);
         var link=layout.GetComponentsInChildren<SignalCable>().FirstOrDefault(x=>x.bell);
         if(!link){Frame(false);return;}
         Vector3 a=link.control.transform.position,b=link.device.position;
@@ -173,29 +171,91 @@ public static class Blockouts {
         view.in2DMode=true;view.LookAt((a+b)*.5f+Vector3.up*.85f,Quaternion.identity,size,true,true);
         view.Repaint();
     }
-    [MenuItem(Menu+"聚焦出生点 _F6")] public static void Focus()=>Frame(false);
-    [MenuItem(Menu+"查看全关 _F7")] public static void Overview()=>Frame(true);
-    static void Frame(bool all){
+    [MenuItem(Menu+"出生点实机取景 _F6")] public static void Focus(){
+        if(EditorApplication.isPlayingOrWillChangePlaymode||!Current(SceneManager.GetActiveScene()))return;
+        MapEditing.Set(false);
+        if(!LiveArtPreview.Enabled)LiveArtPreview.Enabled=true;
+        var view=SceneView.lastActiveSceneView;
+        if(!view)view=EditorWindow.GetWindow<SceneView>();
+        view.Focus();
+        Frame(false);
+    }
+    [MenuItem(Menu+"聚焦教学区 #F6")] public static void FocusLesson(){
+        var layout=Current(SceneManager.GetActiveScene());
+        if(!layout||layout.index%2!=0||EditorApplication.isPlayingOrWillChangePlaymode)return;
+        MapEditing.Set(false);
+        if(!LiveArtPreview.Enabled)LiveArtPreview.Enabled=true;
+        var view=SceneView.lastActiveSceneView;
+        if(!view)view=EditorWindow.GetWindow<SceneView>();
+        view.Focus();
+        Frame(false,true);
+    }
+    [MenuItem(Menu+"查看全关 _F7")] public static void Overview(){
+        var scene=SceneManager.GetActiveScene();
+        if(EditorApplication.isPlayingOrWillChangePlaymode||!scene.path.StartsWith(Folder+"/")||!Current(scene)||
+           PrefabStageUtility.GetCurrentPrefabStage()!=null)return;
+        MapEditing.Set(true);
+        if(!LiveArtPreview.Enabled)LiveArtPreview.Enabled=true;
+        if(!SceneView.lastActiveSceneView)EditorWindow.GetWindow<SceneView>();
+        Frame(true);
+    }
+    static Game GameForView(StageLayout layout){
+        if(!LiveArtPreview.Enabled)return null;
+        var atlas=Atlas();
+        var map=atlas.maps[layout.index];
+        try {
+            layout.Read(map);
+            if(!map.boss)return PreviewLayout.SampleLesson(atlas,map.level);
+            var game=new Game(atlas,new Run{level=map.level,unlocked=map.level-1,seed=1123});
+            game.Load(true);
+            return game;
+        }catch(Exception e){
+            Debug.LogWarning("实机视角暂时无法定位，沿用场景取景框。"+e.Message,layout);
+            return null;
+        }
+    }
+    static void Frame(bool all,bool course=false){
         var view=SceneView.lastActiveSceneView;var layout=Current(SceneManager.GetActiveScene());
         if(!layout||!view||Application.isPlaying)return;
         var cam=layout.transform.parent.GetComponentInChildren<Camera>(true);
         view.in2DMode=true;
         var center=cam?cam.transform.position:Vector3.zero;center.z=0;
-        float aspect=Mathf.Max(.4f,view.camera.aspect);
+        float aspect=Mathf.Max(.01f,view.camera.aspect);
         float size=cam?cam.orthographicSize*1.08f:6;
-        if(!all&&layout.index%2==0){
+        var game=GameForView(layout);
+        var lesson=game!=null && game.IsPractice?game:null;
+        // SceneView.size is half the diagonal. Fit the whole added left
+        // wing, including the cat, treetops, underpass and the original join.
+        float diagonal=Mathf.Sqrt(1+aspect*aspect);
+        Bounds area=default;
+        if(game!=null && !all && (!course||lesson==null)){
+            Rect frame=LiveArtPreview.SpawnFrame(game);
+            var room=layout.rooms[0];
+            center=room.TransformPoint(frame.center);
+            float halfW=room.TransformVector(Vector3.right*frame.width*.5f).magnitude;
+            float halfH=room.TransformVector(Vector3.up*frame.height*.5f).magnitude;
+            size=diagonal*Mathf.Max(halfW/aspect,halfH);
+        }else if(lesson!=null){
+            var room=layout.rooms[0];
+            area=new Bounds(room.TransformPoint(new Vector3(lesson.LessonDX-3.8f,lesson.LessonDY-2.8f)),Vector3.zero);
+            area.Encapsulate(room.TransformPoint(new Vector3(lesson.PracticeExitX+1.8f,lesson.LessonDY+6.6f)));
+            if(course){
+                center=area.center;
+                size=diagonal*Mathf.Max(area.extents.x/aspect,area.extents.y)*1.06f;
+            }
+        }else if(!all&&layout.index%2==0){
             var start=Atlas().maps[layout.index].actors.First(n=>n.name=="起点");
             var player=layout.GetComponentsInChildren<StagePiece>().FirstOrDefault(x=>x.id==start.id);
             if(player){var p=player.transform.position;center=new Vector3(p.x+Mathf.Min(7.9f,size*aspect*.66f),p.y+1.4f,0);}
         }
         if(all){
-            var b=new Bounds();bool first=true;
-            foreach(var p in layout.GetComponentsInChildren<BoxCollider2D>()){
-                if(first){b=p.bounds;first=false;}else b.Encapsulate(p.bounds);
-            }
-            center=b.center;size=Mathf.Max(b.extents.x/aspect,b.extents.y)*1.08f+.45f;
+            var b=MapEditing.Area(layout,lesson);
+            center=b.center;center.z=0;
+            size=diagonal*Mathf.Max(b.extents.x/aspect,b.extents.y)*1.12f;
         }
         view.LookAt(center,Quaternion.identity,size,true,true);view.Repaint();
+        if(course && lesson!=null)
+            Debug.Log("已聚焦教学区 · "+layout.gameObject.scene.name+" · 出生点 "+new Vector2(lesson.p.x,lesson.p.y));
     }
     [MenuItem(Menu+"五关场景列表")] public static void Rooms()=>EditorWindow.GetWindow<StageList>("五关场景");
     public static void Open(int index){
@@ -217,7 +277,13 @@ public sealed class StageList:EditorWindow {
             }
             if(GUILayout.Button("Start  ·  完整流程"))Blockouts.Open(-1);
             GUILayout.BeginHorizontal();
-            if(GUILayout.Button("F6  出生点"))Blockouts.Focus();if(GUILayout.Button("F7  全关"))Blockouts.Overview();
+            if(GUILayout.Button("F6  出生点实机取景"))Blockouts.Focus();
+            var layout=Blockouts.Current(SceneManager.GetActiveScene());
+            using(new EditorGUI.DisabledScope(!layout||layout.index%2!=0))
+                if(GUILayout.Button("Shift+F6  教学区"))Blockouts.FocusLesson();
+            GUILayout.EndHorizontal();
+            GUILayout.BeginHorizontal();
+            if(GUILayout.Button("F7  全图编辑"))Blockouts.Overview();
             if(GUILayout.Button("Shift+F7  首组机关"))Blockouts.FocusControls();
             GUILayout.EndHorizontal();
         }

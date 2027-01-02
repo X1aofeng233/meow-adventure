@@ -11,11 +11,18 @@ public sealed partial class WorldView {
             if(s.id==0||h.tick>=s.end)continue;
             int n=h.tick-s.first;
             if(s.id==325){
+                LightAt(GlowKey.KWaveOrigin,s.x,s.y,BellCurve(n/23f,.19f),layer:layer);
                 // Both banks strike simultaneously, even across the valley.
                 foreach(int side in signsLR){
                     float length=s.sx-side*s.x;
                     if(length>0)Vfx(325,n*.02f,s.x+side*length*.5f,s.y,side,length/13f,layer:layer);
                 }
+            }else if(s.id==337||s.id==338){
+                // Let the broken edges read first, then keep the landing low.
+                // The opening remains actionable while both cels are playing.
+                float u=Clamp01((n-3)/5f);
+                float alpha=s.id==337?Lerp(.68f,.17f,u):Lerp(.62f,.24f,u);
+                Vfx(s.id,n*.02f,s.x,s.y,s.face,s.sx,s.id==338?.66f:1,s.angle,alpha,layer);
             }else Vfx(s.id,n*.02f,s.x,s.y,s.face,s.sx,1,s.angle,layer:layer);
             if(layer==0&&(s.id==303||s.id==304)){
                 bool again=s.id==304;

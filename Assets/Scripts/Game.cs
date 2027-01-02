@@ -7,7 +7,8 @@ namespace Paws {
 public enum Page { Play, Store, Result, Branch, Confirm, Lost, Gift, Share, Guide }
 public sealed partial class Game {
     public readonly Atlas atlas;
-    public readonly Run r;
+    readonly Run adventureRun;
+    public Run r=>practiceRun??adventureRun;
     public int L=>r.level;
     public Map map;
     public Battle b;
@@ -65,7 +66,6 @@ public sealed partial class Game {
     }
     public Action<string> sound;
     public Action save,retire;
-    public Action<string> achievement;
     // Enemy types follow Node.type: melee, ranged, hybrid, shield, elite.
     // The elite's attack type can vary independently of its gate credit.
     static readonly int[,] GateTargets={
@@ -99,7 +99,7 @@ public sealed partial class Game {
     static readonly int[,] Health={{3,3,3,3,6},{3,3,4,4,7},{4,3,4,4,8},{4,4,5,5,9},{5,4,6,5,10}};
     public void Tell(string s,float duration=2){message=s;toast=duration;}
     public void Sfx(string s){sound?.Invoke(s);}
-    public Game(Atlas a,Run run){atlas=a;r=run;Load(false);}
+    public Game(Atlas a,Run run){atlas=a;adventureRun=run;Load(false);}
     public void Layout(){
         tiles.Clear(); room=b?.room??0;landed=b!=null&&b.landed;
         foreach(var t in map.tiles)if(t.room==room&&!(L==5&&landed&&t.one))tiles.Add(t);
@@ -107,6 +107,8 @@ public sealed partial class Game {
         version++;
     }
     public void Load(bool boss){
+        ClearLesson();
+        Introducing=boss&&ShowGateTravel;IntroTime=0;
         Crossing=false;GateElapsed=0;
         page=Page.Play;visualTime=0;vineMotion=0;cues.Clear();
         if(!boss){
@@ -138,16 +140,11 @@ public sealed partial class Game {
                 if(d.key=="shop")stores[a.id]=new Store(r,r.seed+L*73+(a.stop=="mid"?1:2));
             }
         }
-        // Keep the market's authored guide. Other stages use the current spawn ledge,
-        // so an edited start or a checkpoint reload still produces a single guide.
-        if(!boss&&!devices.Exists(d=>d.key=="guide")){
-            float x=p.x+(L==5?1.23f:1.62f);
-            if(p.floor!=null)x=Min(x,p.floor.x2-.60f);
-            devices.Add(new Device(new Node{id="guide-"+L,kind="角色",name="哈基米德",x=x,y=p.y}));
-        }
         BindPipes();
         introGuide=boss?null:devices.Find(d=>d.key=="guide");
-        if(!boss&&L==1)achievement?.Invoke("夜市初遇");
+        ResetActionAwards();
+        ResetBossAwards();
+        ResetRouteAwards();
     }
     public void ClearShopInput(){
         useBuffer=nextClaw=wuPushBuffer=p.buffer=0;
@@ -156,10 +153,39 @@ public sealed partial class Game {
     void transitionReset(){
         useBuffer=0;invul=1;act="";combo=0;stun=warp=ending=actTime=glide=rollCD=pushCD=boost=sceneTime=toast=attackGap=0;
         transit=null;store=null;browsing=null;nextClaw=0;lastCause="";hitFlash=0;
+        hurtStamp=breakStamp=-10;damageGuard=false;
+        ShakeAt=-10;StartContacts();
     }
-    public void Hurt(string cause,bool pit=false){
+    // The hit direction belongs to the accepted damage event, never to the
+    // player's facing. Protected contacts cannot replace it or restart the HUD.
+    float hurtStamp=-10,breakStamp=-10;
+    int hurtVersion,breakVersion;
+    bool damageGuard;
+    internal float HurtAge=>version==hurtVersion?visualTime-hurtStamp:10;
+    internal float BreakAge=>version==breakVersion?visualTime-breakStamp:10;
+    internal float HurtX,HurtY,BreakX,BreakY;
+    internal int LostHeart,BreakSide;
+    internal int HurtSide=>Abs(HurtX)<.17f?0:Sign(HurtX);
+    internal bool HurtGuard=>damageGuard&&version==hurtVersion&&invul>0&&r.hp>0;
+    internal bool HurtPit;
+    void HurtByDevice(Device d){
+        switch(d.key){
+            case "press": HurtFrom(d.a.name,0,1);break;
+            case "electric":case "steam":case "spikes": HurtFrom(d.a.name,0,-1);break;
+            case "laser": HurtFrom(d.a.name,0,d.y+d.h*.5f-p.y-.3f);break;
+            case "gear": HurtFrom(d.a.name,d.x-p.x,d.y+d.h*.5f-p.y-.3f);break;
+            default: HurtFrom(d.a.name,d.x-p.x,d.y-p.y);break;
+        }
+    }
+    public void Hurt(string cause,bool pit=false)=>HurtFrom(cause,0,0,pit);
+    void HurtFrom(string cause,float dx,float dy,bool pit=false){
         if(r.hp<=0||won||(!pit&&(invul>0||transit!=null)))return;
         r.hp--;hurts++;lastCause=cause;invul=1;stun=.16f;act="";glide=0;hitFlash=.16f;
+        ActionAwardHurt();
+        BossAwardHurt();
+        hurtVersion=version;hurtStamp=visualTime;LostHeart=r.hp;damageGuard=true;HurtPit=pit;
+        float len=(float)Sqrt(dx*dx+dy*dy);
+        HurtX=len>.025f?dx/len:0;HurtY=len>.025f?dy/len:0;
         p.vine=null;p.vx=-p.face*4;Sfx(pit?"坠崖":"受击");Fx(pit?"pit":"hurt",p.x,p.y,p.face);Tell("−1  "+cause,1.15f);
         if(r.hp<=0){page=Page.Lost;retire?.Invoke();return;}
         if(pit){p.Place(ax,ay,Ground(tiles,ax,ay));Fx("return",ax,ay,p.face);}
@@ -257,7 +283,7 @@ public sealed partial class Game {
         Tell("试招结束，已恢复状态");
     }
     public void Tick(Keys k){
-        if(page!=Page.Play||r.hp<=0)return;
+        if(page!=Page.Play||r.hp<=0||Introducing)return;
         bool pipeTick=RidingPipe;
         if(pipeTick){
             k=default;
@@ -286,17 +312,20 @@ public sealed partial class Game {
         if(ending>0){ending-=Dt;if(ending<=0)Finish(true);return;}
         time+=Dt;r.total+=Dt;sceneTime+=Dt;
         toast-=Dt;invul-=Dt;stun-=Dt;rollCD-=Dt;pushCD-=Dt;hitFlash-=Dt;boost-=Dt;attackGap-=Dt;
+        if(invul<=0)damageGuard=false;
         for(int i=0;i<4;i++)r.cd[i]=Max(0,r.cd[i]-Dt);
         if(r.power>0){r.power=Max(0,r.power-Dt);if(r.power<=0)r.energy=0;}
         if((k.use||k.shop||k.gate)&&b==null&&transit==null){useBuffer=.18f;shopBuffer=k.shop;gateBuffer=k.gate;} else useBuffer-=Dt;
         if(stun>0)k=default;
         else if(useBuffer>0&&b==null){k.use=true;k.shop=shopBuffer;k.gate=gateBuffer;useBuffer=0;}
+        if(L==3&&k.use&&b!=null&&!won)b.CaptureVentPress(p);
         if(transit!=null){
             warp-=Dt;
             if(warp<=0){
                 var a=transit.a;
                 if(Clear(tiles,a.tx,a.ty)&&Ground(tiles,a.tx,a.ty,.22f,.14f)!=null){
                     p.Place(a.tx,a.ty,Ground(tiles,a.tx,a.ty));invul=transit.key=="portal"?.3f:.25f;version++;
+                    if(transit.key=="portal")CrossedAwardGate(transit);
                     if(!pipeTick)Fx(transit.key=="portal"?"arrive":"exit",p.x,p.y,p.face);
                     if(L==3&&transit.key=="pipe"&&a.name=="管道B"&&!BPipeCrossed){
                         BPipeCrossed=true;
@@ -306,6 +335,7 @@ public sealed partial class Game {
                 transit=null;
             }
         }else if(b==null||!b.transit)Player(k);
+        if(L==3&&HasLesson&&WorksComplete)CheckWorksReturn();
         if(b!=null&&L==5){
             p.x=Max(left+.71f,Min(right-.71f,p.x));
             if(p.y>bottom+8.15f){p.y=bottom+8.15f;p.vy=Min(0,p.vy);}
@@ -326,7 +356,15 @@ public sealed partial class Game {
                 int oldRoom=room;
                 b.OnGround=p.floor!=null;
                 if(L==4)b.NeonFatal=r.hp<=1&&invul<=0;
+                int cracks=b.WuBreaks+b.Breaks;
+                BeforeBossAwards();
                 b.Tick(Dt,p.x,p.y,k.use);if(b.window>0&&oldWindow<=0)Sfx("破绽开放");
+                // Guard kills, ordinary recoveries and missed landings also
+                // open windows. Only a confirmed shield break sheds fragments.
+                if(b.WuBreaks+b.Breaks>cracks){
+                    breakStamp=visualTime;breakVersion=version;
+                    BreakX=b.x;BreakY=b.y;BreakSide=Sign(b.x-p.x);
+                }
                 if(room!=b.room||landed!=b.landed)Layout();
                 if(L==5&&oldRoom!=room){
                     Crew();
@@ -337,6 +375,7 @@ public sealed partial class Game {
                     }else toast=0;
                 }
                 if(b.warp){
+                    ActionAwardTransit();
                     if(L==5){nextClaw=comboTimer=stun=0;combo=0;}
                     if(L==5&&oldRoom==2&&room==2&&pipes.Count>0){
                         var path=pipes[0];
@@ -352,11 +391,12 @@ public sealed partial class Game {
                     bool pipe=oldRoom==room&&!(L==5&&room==0);
                     Sfx(pipe?"管道":"传送门");Fx(pipe?"exit":"arrive",p.x,p.y,p.face);version++;
                 }
-                if(b.hurt)Hurt(L==3||L==4||L==5&&!landed?b.Source:"首领攻击");
+                if(b.hurt)HurtFrom(L==3||L==4||L==5&&!landed?b.Source:"首领攻击",b.HarmX,b.HarmY);
                 if(L==5&&room>0&&!b.warp&&r.hp>0){
                     Enemies();
                     if(r.hp>0&&devices.Count>0)Devices();
                 }
+                AfterBossAwards();
                 if(r.hp<=0)return;
                 if(b.energy>0)r.Gain(b.energy);
                 if(energyBefore<100&&r.energy>=100)Fx("full",p.x,p.y);
@@ -429,7 +469,8 @@ public sealed partial class Game {
         }
     }
     void Record(){
-        r.stars[L-1]=Stars;if(hurts==0)achievement?.Invoke("毫发无伤");
+        r.stars[L-1]=Stars;
+        if(hurts==0&&!IsPractice){ReportBest(3,1<<(L-1));Unlock(3);}
     }
     public void Next(){
         if(page!=Page.Result||!won||!token||L>=5||r.Count!=2*L||r.hp<=0)return;
@@ -437,8 +478,8 @@ public sealed partial class Game {
     }
     public void Finish(bool share){
         if(r.hp<=0||!won||r.Count!=8)return;
-        if(share&&CoreReady&&HasMap&&page==Page.Play){r.mask|=256;page=Page.Share;achievement?.Invoke("共享");}
-        else if(!share&&L==4&&token&&page==Page.Confirm){r.mask=0;page=Page.Gift;achievement?.Invoke("交托");}
+        if(share&&CoreReady&&HasMap&&page==Page.Play){r.mask|=256;page=Page.Share;Unlock(5);}
+        else if(!share&&L==4&&token&&page==Page.Confirm){r.mask=0;page=Page.Gift;Unlock(4);}
         else return;
         Record();retire?.Invoke();
     }

@@ -163,7 +163,8 @@ namespace Paws
             ArtAt(clip, x, y, height, 0, clock, dir, cat, true);
             piece = null;
             var o = Wardrobe.Sample(g.r, clip, clock);
-            if (o.frame == null) return;
+            bool spirit=bindHero && (clip=="glide" || clip=="superGlide");
+            if (o.frame == null && !spirit) return;
             var body = used > previousUsed ? pool[previousUsed] : bindHero && heroPicture ? heroPicture.target : null;
             if (!body || !body.enabled || !body.gameObject.activeInHierarchy) return;
             var tr = body.transform;
@@ -174,7 +175,9 @@ namespace Paws
                 scale.x *= body.sprite.bounds.size.x / 1.60f;
                 scale.y *= body.sprite.bounds.size.y / 1.20f;
             }
-            bool cleaned=CombatPose(clip)!=clip;
+            if (spirit && !custom) body.sprite=CellAt((GlowKey.KCat0+Art.IndexAt(clip,clock)%12)*4).sprite;
+            if (o.frame==null) return;
+            bool cleaned=spirit||CombatPose(clip)!=clip;
             if (!custom && !cleaned && o.frame.body != null) body.sprite = o.frame.body.Image;
             float mirror = body.flipX ? -1 : 1;
             // Tail, neck, head, then original foreground (wing, slash, portal etc.).

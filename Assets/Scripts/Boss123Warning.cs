@@ -17,7 +17,7 @@ public sealed partial class Battle {
 public sealed partial class WorldView {
     // One point for each future Zone call, including the clamped final step.
     // Reuse the buffers when the cat moves during the tracking phase.
-    readonly Vector2[] marketArc=new Vector2[18], vineArc=new Vector2[87];
+    readonly Vector2[] vineArc=new Vector2[87];
 
     void WarnVine(Battle b){
         if(!b.WuShield)return;
@@ -33,13 +33,26 @@ public sealed partial class WorldView {
     }
 
     void WarnPounce(Battle b,Battle.Mark m){
-        float elapsed=0;
-        for(int i=0;i<marketArc.Length;i++){
-            elapsed+=Motor.Dt;
-            float u=Clamp01(elapsed/.35f);
-            marketArc[i]=new Vector2(b.x+(m.x-b.x)*u,b.y+(m.y-b.y)*u+3*u*(1-u));
+        // The last wind-up mark outlives the state transition to Jump by one tick.
+        float q=b.step=="Jump"?1:b.Progress, duration=b.FollowUp?.85f:1;
+        float dx=m.x-b.x,dy=m.y-b.y;
+        float stretch=Lerp(m.w/m.h,1,Clamp01(Abs(dx)/(2*m.w+Abs(dy))));
+        // One continuous centreline, with cumulative lengths for dashes and arrows.
+        // The maximum chord error of the quadratic is 3/(4*24*24) world units.
+        const int steps=24;
+        float distance=0,top=Max(m.y,b.y);
+        Vector2 last=default;
+        for(int i=0;i<=steps;i++){
+            float u=i/(float)steps;
+            var feet=new Vector2(b.x+dx*u,b.y+dy*u+3*u*(1-u));
+            if(i>0)distance+=Vector2.Distance(last,feet);
+            top=Max(top,feet.y);
+            sweepBoxes[i]=new Vector4(feet.x,feet.y+m.h*.5f,distance,0);
+            last=feet;
         }
-        WarnPath(marketArc,m.w,m.h,b.step=="Jump"?1:b.Progress,m.text=="锁定");
+        float pad=hh/90,bottom=Min(b.y,m.y);
+        Field(8,(b.x+m.x)*.5f,bottom-pad,Abs(dx)+m.w+2*pad,top-bottom+m.h+2*pad,
+              q,m.text=="锁定",false,sector:new Vector4(m.w,m.h,stretch,duration));
     }
 
     void WarnMarketArrow(Battle b,Battle.Mark m){

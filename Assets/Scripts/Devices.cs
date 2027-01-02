@@ -29,10 +29,12 @@ public sealed partial class Game {
         return false;
     }
     public bool Powered(Device d){
+        // Both pipe sets can be visible at the join. The lesson's A pipe uses its own pad.
+        if(d==lessonInlet||d==lessonOutlet)return lessonPad!=null&&lessonPad.on;
         if(d.a.requires=="B-pipe-transit")return BPipeCrossed;
         if(d.a.requires=="shard")return HasMap;
         if(L!=3||d.key!="pipe")return true;
-        foreach(var pad in devices)if(pad.key=="button"&&pad.a.name[2]==d.a.name[2])return pad.on;
+        foreach(var pad in MapDevices)if(pad!=lessonPad&&pad.key=="button"&&pad.a.name[2]==d.a.name[2])return pad.on;
         return true;
     }
     public void Use(bool shop=false,bool gate=false){
@@ -52,6 +54,7 @@ public sealed partial class Game {
             case "guide":
                 guideLine=0;
                 page=Page.Guide;
+                GuideVisited();
                 Sfx("对话");
                 break;
             case "door":
@@ -67,6 +70,7 @@ public sealed partial class Game {
                 if(!Clear(tiles,a.tx,a.ty)||tp&&(Danger(a.tx,a.ty,.5f)||foes.Any(f=>!f.Dead&&Abs(f.x-a.tx)<.58f&&Abs(f.y-a.ty)<.65f))){
                     Tell("出口有危险，稍后重试");return;
                 }
+                ActionAwardTransit();
                 transit=d;warp=tp?.15f:.85f;act="";p.vine=null;
                 foreach(var other in devices)if(other.a.id==a.link||other==d)other.cd=tp?1.5f:.88f;
                 if(tp||!BeginPipe(a))Fx(tp?"depart":"enter",p.x,p.y,p.face);
@@ -183,7 +187,7 @@ public sealed partial class Game {
                 if((d.Covers(p.x,p.y)||d.pressBlock!=null&&Abs(p.x-d.x)<d.w*.5f+Radius&&
                     p.y<d.y+d.h&&p.y+Height>d.y)&&d.playerHit!=d.iteration){
                     d.playerHit=d.iteration;
-                    if(d.Covers(p.x,p.y))Hurt(d.a.name);
+                    if(d.Covers(p.x,p.y))HurtByDevice(d);
                     if(r.hp<=0)return;
                     if(d.pressBlock!=null)ResolvePressImpact(d);
                 }
@@ -202,7 +206,9 @@ public sealed partial class Game {
                         if(!d.on)Tell("先经过 B 管，再回来取碎片");
                         d.on=true;break;
                     }
+                    bool firstRoof=L==1&&(r.mask&1)==0;
                     d.used=true;r.mask|=1<<(2*L-2);r.Gain(12);
+                    if(firstRoof&&AwardPlay)Unlock(6);
                     Tell(L==4?"已取碎片，C 管已接通":"地图碎片  +1");
                     Fx("shard",d.x,d.y);Sfx("九命碎片");break;
                 case "mint":if(Near(d.x,d.y,.65f)&&r.hp<9){r.hp++;d.used=true;Fx("heal",d.x,d.y+.4f);Sfx("回复");}break;
@@ -211,6 +217,7 @@ public sealed partial class Game {
                     bool held=false;
                     foreach(var f in foes)if(!f.Dead&&!f.Elite&&Abs(f.x-d.x)<.44f&&Abs(f.y-d.y)<.3f&&!f.moving)held=true;
                     d.t=held?d.t+Dt:0;
+                    ObservePad(d);
                     if(d.t>=.2999f){d.on=true;Fx("button",d.x,d.y);Tell("踏钮已点亮，管道双向接通");Sfx("踏钮触发");}break;
                 case "box":
                     if(!d.on)break;
@@ -228,18 +235,26 @@ public sealed partial class Game {
                     if(!d.on)break;
                     d.fall-=Dt;d.phase=d.fall>.35f?1:2;
                     if(d.fall>.0001f)break;
-                    d.used=true;Fx("bucket",d.x,d.y,1,d.w);Sfx("吊桶落下");
-                    if(d.Covers(p.x,p.y))Hurt("吊桶");
+                    bool soften=L==5&&d.inside>0&&!foes.Exists(f=>!f.Dead&&!f.Elite&&d.Covers(f.x,f.y));
+                    d.used=true;Fx("bucket",d.x,d.y,soften?-1:1,d.w);Sfx("吊桶落下");
+                    if(d.Covers(p.x,p.y))HurtFrom("吊桶",0,1);
                     if(r.hp<=0)return;
-                    int count=0;
+                    int count=0;string firstId=null;
                     if(L==5)foreach(var f in foes)if(f.Elite&&!f.Dead&&d.Covers(f.x,f.y)){
+                        float previousHP=f.hp;
                         f.hp=Max(1,f.hp-f.max*.5f);f.flash=.15f;f.hurtAt=sceneTime;
+                        if(d.a.name=="吊桶3"&&f.hp<previousHP)ActionAwardBucket(f);
                         Fx("half",f.x,f.y+1.08f);Tell("精英已削弱，继续攻击！",2);
                     }
                     foreach(var f in foes)if(!f.Dead&&!f.Elite&&d.Covers(f.x,f.y)){
-                        Defeat(f,"bucket");if(f.data.official)count++;
+                        bool fresh=!f.tagged&&f.data.official&&!f.data.tutorial;
+                        Defeat(f,"bucket");
+                        if(fresh&&f.tagged&&(count==0||f.data.id!=firstId)){
+                            if(count==0)firstId=f.data.id;
+                            count++;
+                        }
                     }
-                    if(count>=2){pair=true;achievement?.Invoke("两猫一桶");Tell("同桶双杀！");}
+                    if(count>=2){pair=true;if(AwardPlay)Unlock(2);Tell("同桶双杀！");}
                     break;
             }
         }

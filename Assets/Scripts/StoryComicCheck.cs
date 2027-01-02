@@ -46,7 +46,7 @@ public sealed partial class Adventure {
             }
             yield return next;
         }
-        Debug.Log("COMIC PASS stories=3 pages=7 panels=26 languages=2 captures="+captured.Count);
+        Debug.Log("COMIC PASS stories=3 pages=7 panels=26 endings=4+6 languages=2 captures="+captured.Count);
         Application.Quit(0);
     }
 
@@ -113,6 +113,38 @@ public sealed partial class Adventure {
         CheckComic(!ComicActive&&mode=="game"&&g.page==result,"Return from "+name);
         yield return Snap(name+"-return",false);
         Debug.Log("COMIC PASS "+name+" pages="+panels.Length+" held="+g.r.Count+" result="+g.page);
+    }
+
+    IEnumerator EndingStripCheck(string name,bool share){
+        string state=JsonUtility.ToJson(g.r);
+        int count=share?6:4;
+        CheckComic(finale?.Length==count&&finaleShared==share,"Ending panel count");
+        string[] keys=share?new[]{"c1-2","c1-3","c2-1","c2-4","c3-1","Bloom"}:
+                            new[]{"b1-3","b2-1","b2-2","LookUp"};
+        for(int i=0;i<count;i++){
+            var c=finale[i];
+            CheckComic(c.key==keys[i]&&c.art&&c.sweep.Length==16&&c.sweep[0]&&c.sweep[15],"Layer "+c.key);
+            if(!string.IsNullOrEmpty(c.caption))CheckComic(c.en.sprite&&c.zh.sprite,"Bilingual "+c.key);
+            CheckComic(i==0?c.delay==0:c.delay>finale[i-1].delay,"Panel order "+i);
+        }
+        endingAge=finale[1].delay+.25f;
+        yield return Snap(name+"-lighting",false);
+        ComicButtonCheck(KeyCode.Space);
+        CheckComic(endingAge>=finale[count-1].delay+.54f,"Reveal full result");
+        yield return Snap(name+"-result-zh",false);
+        english=true;yield return Snap(name+"-result-en",false);english=false;
+        MenuKey(KeyCode.Space);
+        CheckComic(endingAge==0,"Replay panels");
+        lowFX=true;yield return Snap(name+"-reduced",false);lowFX=false;
+        ComicButtonCheck(KeyCode.V);
+        CheckComic(ComicActive&&moonChapter==(share?2:1)&&comicPage==0&&comicPanel==0,"Replay book");
+        ComicButtonCheck(KeyCode.Alpha2);UpdateComic(.8f);
+        CheckComic(comicPage==1&&comicPaused&&PageComplete,"Clickable page number");
+        ComicButtonCheck(KeyCode.Space);
+        CheckComic(!comicPaused&&!comicReview&&comicPanel==0,"Resume from full page");
+        ComicButtonCheck(KeyCode.Escape);
+        CheckComic(!ComicActive&&g.page==(share?Page.Share:Page.Gift)&&
+            JsonUtility.ToJson(g.r)==state&&ReadRun()==null,"Replay does not re-award or save");
     }
 
     // Start just after victory. Exercise the real eight-shard gate, confirmation and core timer.
@@ -195,10 +227,12 @@ public sealed partial class Adventure {
         CheckEntry();
         ComicVictoryCheck(4);
         yield return ComicPagesCheck("04-entrust",Page.Gift,3,4);
+        yield return EndingStripCheck("04-entrust",false);
         MenuKey(KeyCode.E);
         CheckComic(mode=="menu"&&!ComicActive,"Return from gift");
         ComicVictoryCheck(5);
         yield return ComicPagesCheck("05-share",Page.Share,4,4,3);
+        yield return EndingStripCheck("05-share",true);
         MenuKey(KeyCode.E);
         CheckComic(mode=="menu"&&!ComicActive,"Return from share");
         foreach(int level in new[]{4,5}){

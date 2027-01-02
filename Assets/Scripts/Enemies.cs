@@ -90,7 +90,7 @@ public sealed partial class Game {
             var s=shots[i];s.x+=s.dx*Dt;s.y+=s.dy*Dt;s.life-=Dt;s.age+=Dt;
             bool remove=s.life<=0||ShotBlocked(s.x,s.y);
             bool obstacle=remove;
-            if(!remove&&Abs(s.x-p.x)<.37f&&Abs(s.y-p.y-.27f)<.35f){Hurt("飞弹");remove=true;}
+            if(!remove&&Abs(s.x-p.x)<.37f&&Abs(s.y-p.y-.27f)<.35f){HurtFrom("飞弹",-s.dx,-s.dy);remove=true;}
             if(remove){
                 ShotEnded(s,obstacle);
                 FoeSound("弹体消散",s.x,s.y);
@@ -100,22 +100,26 @@ public sealed partial class Game {
         foreach(var f in foes){
             if(f.Dead){
                 f.hasBellOrigin=false;
-                if(f.respawn>0&&(f.respawn-=Dt)<=0){f.x=f.data.x;f.y=f.data.y;f.hp=f.max;f.tagged=f.escaping=f.avoidTraps=false;f.heardBell=null;f.lure=f.lureCooldown=0;f.vy=f.push=0;}
+                if(f.respawn>0&&(f.respawn-=Dt)<=0){f.x=f.data.x;f.y=f.data.y;f.hp=f.max;f.lostToPit=false;f.tagged=f.escaping=f.avoidTraps=false;f.heardBell=null;f.lure=f.lureCooldown=0;f.vy=f.push=0;}
                 continue;
             }
             f.lureCooldown=Max(0,f.lureCooldown-Dt);
             f.lure=Max(0,f.lure-Dt);
             if(f.lure<.0001f)f.lure=0;
             f.moving=false;f.danger-=Dt;f.flash-=Dt;f.stun-=Dt;f.rest-=Dt;
+            if(f.rest<=0||f.lure>0||f.escaping||f.stun>0)f.naturalOpening=false;
             float dist=p.x-f.x,dy=p.y-f.y;
             if(Abs(f.push)>.001f){
                 float dx=Sign(f.push)*Min(f.sy,Abs(f.push));
                 if(Walk(f,dx,true))f.push-=dx;else f.push=0;
-                if(Ground(tiles,f.x,f.y,.03f)==null)f.push=0;
+                if(Ground(tiles,f.x,f.y,.03f)==null){f.kickFall=f.kickFlight;f.push=0;}
+                if(Abs(f.push)<=.001f)f.kickFlight=false;
             }
             if(Ground(tiles,f.x,f.y,.03f,.008f)==null){
+                if(f.vy==0&&f.pushed&&!f.Elite)NoteTerrainFall(f);
                 f.vy-=29.43f*Dt;float ny=f.y+f.vy*Dt;
                 foreach(var t in tiles)if(f.x>t.x&&f.x<t.x2&&f.y>=t.y&&ny<=t.y){ny=t.y;f.vy=0;}
+                if(f.vy==0)f.kickFall=false;
                 f.hasBellOrigin=false;f.escaping=false;f.y=ny;f.wind=f.charge=f.lure=0;
                 if(ny<bottom-1.9f){
                     if(f.pushed&&!f.Elite)Defeat(f,"pit",f.fromSuper);
@@ -123,6 +127,7 @@ public sealed partial class Game {
                 }
                 continue;
             }
+            f.kickFall=false;
             if(Abs(f.push)>.001f)continue;
             if(f.escaping){
                 float dx=Motor.Clamp(f.refuge-f.x,-.10f,.10f);
@@ -150,9 +155,10 @@ public sealed partial class Game {
             if(f.charge>0){
                 f.charge-=Dt;
                 if(!Walk(f,f.face*.20f))f.charge=0;
-                if(Abs(dist)<.8f&&Abs(dy)<.68f&&Sight(f.x,f.y+.4f,p.x,p.y+.3f))Hurt("盾兵冲锋");
+                if(Abs(dist)<.8f&&Abs(dy)<.68f&&Sight(f.x,f.y+.4f,p.x,p.y+.3f))HurtFrom("盾兵冲锋",-dist,-dy);
                 if(f.charge<=.0001f){
                     f.charge=0;f.rest=1.8f;
+                    f.naturalOpening=f.rushHurts==hurts;
                     FoeSound("盾兵垂盾",f.x,f.y);
                 }
                 continue;
@@ -169,14 +175,20 @@ public sealed partial class Game {
                 }
                 if(f.wind<=0){
                     f.releasedAt=sceneTime;
-                    if(type==3){f.charge=.4f;FoeSound("推动",f.x,f.y);continue;}
+                    if(type==3){
+                        f.charge=.4f;FoeSound("推动",f.x,f.y);
+                        f.naturalOpening=false;
+                        f.rushHurts=AwardPlay&&b==null&&f.data.official?hurts:-1;
+                        if(f.rushHurts>=0)Reveal(10);
+                        continue;
+                    }
                     if(f.shooting){
                         float v=type==2?6.5f:6;
                         shots.Add(new Shot{x=f.x,y=f.y+.4f,dx=(float)Cos(f.aim)*v,dy=(float)Sin(f.aim)*v,life=9/v,art=f.ArtKey(L)+"shot"});
                         FoeSound("敌方远射",f.x,f.y);
                     }else{
                         FoeSound(f.Elite?"J3_扑爪":type==2?"J2_挑爪":"J1_挥爪",f.x,f.y);
-                        if(dist*f.face>=-.18f&&Abs(dist)<=(type==2?2.2f:1.6f)&&Abs(dy)<.7f&&Sight(f.x,f.y+.4f,p.x,p.y+.3f))Hurt("近身爪击");
+                        if(dist*f.face>=-.18f&&Abs(dist)<=(type==2?2.2f:1.6f)&&Abs(dy)<.7f&&Sight(f.x,f.y+.4f,p.x,p.y+.3f))HurtFrom("近身爪击",-dist,-dy);
                     }
                     f.rest=(f.shooting?.95f:.75f)*(f.Elite?.75f:1);
                 }

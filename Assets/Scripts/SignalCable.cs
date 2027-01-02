@@ -61,7 +61,7 @@ public sealed class SignalCable:MonoBehaviour {
         bool show=false;
         if(control&&device&&!game.won&&game.room==control.room&&control.isActiveAndEnabled&&device.gameObject.activeInHierarchy){
             if(game.b==null){
-                foreach(var d in game.devices)if(d.a.id==control.id){show=!d.used;break;}
+                foreach(var d in game.IsPractice?game.inactiveDevices:game.devices)if(d.a.id==control.id){show=!d.used;break;}
             }else{
                 var p=control.transform.position;
                 float foot=p.y-(bell&&game.L==5?.48f:0);

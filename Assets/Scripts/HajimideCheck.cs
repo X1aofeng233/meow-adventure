@@ -33,6 +33,7 @@ public sealed partial class Adventure {
             string tag="0"+l;
             var state=new Run{level=l,unlocked=l-1,mask=(1<<(2*l-2))-1,seed=321};
             StartRun(state,false);
+            RequireLesson(g.StartLesson(),"connected lesson");
             var guide=g.devices.Single(d=>d.key=="guide");
             RequireLesson(g.Closest()==guide&&Motor.Ground(g.tiles,guide.x,guide.y)!=null,"spawn");
             RequireLesson(g.Closest(true)==null&&g.Closest(false,true)==null,"dedicated shortcuts");
@@ -41,14 +42,14 @@ public sealed partial class Adventure {
             for(int language=0;language<2;language++){
                 english=language==1;
                 string prefix=tag+(english?"-en":"-zh");
-                g.Tick(new Keys{use=true});
+                g.StepPractice(new Keys{use=true});
                 float x=g.p.x,t=g.time;
                 string saved=JsonUtility.ToJson(g.r);
                 var pages=Lessons[l-1];
                 RequireLesson(pages.Length>=4&&pages.Length<=6,"page count");
                 for(int n=0;n<pages.Length;n++){
                     RequireLesson(g.page==Page.Guide&&g.guideLine==n,"page "+n);
-                    g.Tick(new Keys{dx=1,claw=true,skill=1,jump=true,use=true});
+                    g.StepPractice(new Keys{dx=1,claw=true,skill=1,jump=true,use=true});
                     RequireLesson(g.p.x==x&&g.time==t&&saved==JsonUtility.ToJson(g.r),"simulation paused");
                     yield return Snap(prefix+"-"+(n+1),false);
                     RequireLesson(hits.Count==3&&hits.All(h=>h.id.StartsWith("guide")),"modal inputs");
@@ -62,9 +63,10 @@ public sealed partial class Adventure {
                     MenuKey(KeyCode.E);count++;
                 }
                 RequireLesson(g.page==Page.Play,"close");
-                g.Tick(default);
-                RequireLesson(g.page==Page.Play&&g.time>t,"resume without reopening");
-                g.Tick(new Keys{use=true});
+                float animation=g.visualTime;
+                g.StepPractice(default);
+                RequireLesson(g.page==Page.Play&&g.time==t&&g.visualTime>animation,"resume without reopening");
+                g.StepPractice(new Keys{use=true});
                 RequireLesson(g.page==Page.Guide&&g.guideLine==0,"reopen");
                 MenuKey(KeyCode.Escape);
                 RequireLesson(g.page==Page.Play,"skip");
@@ -72,7 +74,7 @@ public sealed partial class Adventure {
             if(l==5){
                 var tp=g.devices.First(d=>d.a.name=="TP1");
                 g.p.Place(tp.x-.6f,tp.y,Motor.Ground(g.tiles,tp.x-.6f,tp.y));
-                g.Tick(new Keys{use=true});
+                g.StepPractice(new Keys{use=true});
                 RequireLesson(g.transit==tp&&g.page==Page.Play,"portal priority");
             }
             g.Load(true);

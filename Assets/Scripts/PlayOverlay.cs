@@ -24,7 +24,8 @@ public sealed partial class Adventure {
         UpdateHudFocus();
         layer.OffsetY=-hudInset;
         HeroVitals();
-        EncounterHud();
+        if(g.IsPractice)PracticeHeader();
+        else EncounterHud();
         PlayProgress();
         CollectToHud();
         PlayTools();
@@ -33,7 +34,8 @@ public sealed partial class Adventure {
         PawHud();
         PlayFeedback();
         layer.OffsetY=0;
-        PlayContext();
+        if(g.IsPractice)PracticeMarkers();
+        else PlayContext();
         layer.OffsetY=-hudInset;
         EncounterDetail();
         HudDetails();
@@ -45,43 +47,49 @@ public sealed partial class Adventure {
         bool high=heroScreen.y+hudInset<152&&heroScreen.x<365&&hoverId!="hudHero";
         float fade=high?.38f:1;
         Hit("hudHero",16,13,319,76,KeyCode.None);
-        HudShadow("portrait",16,13,76,76,.7f*fade);
-        HudArt("portrait",16,13,76,76,fade);
+        bool lit=hoverId=="hudHero"||hudPin=="hudHero";
+        MoonStamp(MoonBit.Shade,-204,-76,fade,640,216);
+        MoonStamp(lit?MoonBit.HeroLit:MoonBit.Hero,0,-1,fade);
         for(int i=0;i<9;i++){
             float x=100+Round(i*26f);
-            string id=i<r.hp?"heart_on":"heart_off";
-            float lift=i==r.hp&&g.hitFlash>0?3:0;
+            bool alive=i<r.hp;
+            // The hole is real on the damage tick. Animate only this slot,
+            // even if another pickup restores the heart in the same step.
+            bool lost=i==g.LostHeart&&g.HurtAge<.16f;
+            float u=lost?Clamp01(g.HurtAge/.16f):1;
+            float lift=lost&&!alive?Round(4*Sin(PI*u)):0;
             float alpha=i==0&&r.hp<=2?.85f+.15f*Cos(g.visualTime*2*PI):1;
-            HudShadow(id,x,26-lift,24,22,.78f*fade);
-            HudArt(id,x,26-lift,24,22,fade*alpha);
+            MoonStamp(alive?MoonBit.FullHeart:MoonBit.EmptyHeart,x-6,20-lift,fade*alpha);
+            if(lost)MoonStamp(MoonBit.FullHeart,x+1,7-Round(11*u),.55f*(1-u)*fade,22,21);
         }
         bool powered=r.power>0;
         float filled=powered?r.power/(r.Suit==5?20:15):r.energy/100f;
-        HudShadow("track",103,55,226,16,.66f*fade);
-        RectFill(106,58,220,10,0x111c37,fade);
-        if(filled>0)HudBar(powered||r.energy>=100?"gold":"aqua",103,55,226,16,(3+220*filled)/226,fade);
-        HudArt("track",103,55,226,16,fade);
+        bool full=powered||r.energy>=100;
+        MoonLiquid(106,59,220,7,filled,0,false,full,fade);
+        for(int i=1;i<5;i++)RectFill(105.5f+i*44,58,1,9,0x091e33,.83f*fade);
+        MoonStamp(lit?MoonBit.Fin5:MoonBit.Fin0+(g.L-1),327,55.5f,fade);
+        if(!full)MoonGlow(106+Round(220*filled),62,10,8,0x80ffeb,.44f*fade);
     }
     void PlayProgress(){
         const float x=905,y=17;
         Hit("hudProgress",x,y,302,64,KeyCode.None);
         float a=heroScreen.y+hudInset<147&&heroScreen.x>872&&hoverId!="hudProgress"?.34f:1;
-        HudShadow("resources",x,y,302,64,.68f*a);
-        HudArt("resources",x,y,302,64,a);
-        Picture("fish",x+16,y+7,24,24,a);
+        bool lit=hoverId=="hudProgress"||hudPin=="hudProgress";
+        MoonStamp(MoonBit.Shade,833,-89,a,580,236);
+        MoonStamp(lit?MoonBit.ProgressLit:MoonBit.Progress,818,0,a);
         HudLabel(g.r.coins.ToString(),x+47,y+5,55,27,18,HudGold,0,a);
-        Picture("shard",x+110,y+7,24,24,a);
         float arrival=CounterAge;
         float pulse=arrival>=0&&arrival<.4f?Sin(PI*arrival/.4f):0;
         HudLabel(VisibleShards+"/9",x+139,y+5-2*pulse,47,27,18+RoundToInt(4*pulse),HudMint,0,a);
-        HudArt("clock",x+210,y+10,18,18,a);
         HudLabel(Clock(g.time),x+229,y+6,57,26,16,HudWhite,1,a);
         if(g.L==5&&g.b!=null){
             bool locked=!g.won||g.Since("peace")<WorldView.CoreReleaseDelay;
-            HudArt(locked?"lock":"tick",x+16,y+40,16,16,a);
+            if(locked)MoonStamp(MoonBit.Sealed,x+15,y+39,a);
+            else HudArt("tick",x+16,y+40,16,16,a);
             HudLabel(locked?Tr("核心封锁","Locked"):Tr("封锁解除","Released"),x+36,y+36,english?78:68,24,14,locked?HudGold:HudMint,0,a);
         }else{
-            HudArt(g.HasMap?"tick":"gem",x+16,y+40,16,16,a);
+            if(g.HasMap)HudArt("tick",x+16,y+40,16,16,a);
+            else MoonStamp(MoonBit.FindShard,x+15,y+39,a);
             bool pending=g.HasMap && g.L<=4 && (!g.won||g.NeedShard||arrival<0);
             HudLabel(pending?Tr("地图碎片","Map shard"):g.HasMap?Tr("碎片齐全","Shards"):Tr("寻找碎片","Find shard"),x+36,y+36,pending?65:english?78:68,24,14,g.HasMap?HudMint:HudGold,0,a);
         }
@@ -93,31 +101,31 @@ public sealed partial class Adventure {
     void PlayTools(){
         Hit("pause",1217,17,46,52,KeyCode.Escape);
         float y=pressedId=="pause"?19:17;
-        HudShadow("suspend",1217,y,46,52);
-        HudArt("suspend",1217,y,46,52);
-        HudArt("pause",1230,y+7,20,20);
-        HudLabel("Esc",1217,y+28,46,19,13,hoverId=="pause"?HudMint:HudGold,-1);
+        MoonStamp(g.b==null?MoonBit.ToolCord:MoonBit.ShortCord,1233,0);
+        MoonStamp(hoverId=="pause"?MoonBit.PauseLit:MoonBit.Pause,1201,y-13);
+        HudLabel("Esc",1217,y+28,46,19,13,hoverId=="pause"?HudMint:MoonIvory,-1);
         void Key(string id,string cap,KeyCode key,int top){
             Hit(id,1220,top,40,34,key);
             int yy=pressedId==id?top+2:top;
-            HudShadow("utility",1220,yy,40,34);
-            HudArt("utility",1220,yy,40,34);
-            HudLabel(cap,1220,yy,40,34,16,hoverId==id||id=="tips"&&details?HudMint:HudWhite,-1);
+            bool lit=hoverId==id||id=="tips"&&details;
+            MoonStamp(lit?MoonBit.ToolLit:MoonBit.Tool,1208,yy-14);
+            HudLabel(cap,1220,yy,40,34,16,lit?HudMint:MoonIvory,-1);
         }
         if(g.b==null)Key("map","M",KeyCode.M,76);
         Key("tips","T",KeyCode.T,g.b==null?117:76);
     }
     void PlayEquipment(){
+        MoonStamp(MoonBit.Shade,-145,621,heroScreen.y-hudInset>638&&heroScreen.x<210?.4f:1,450,180);
+        MoonStamp(MoonBit.GearCord,16,672);
         for(int i=0;i<3;i++){
             int set=g.r.set[i],x=21+59*i;
             string id=GearButtons[i];
             bool active=hoverId==id||HudShow(id);
-            float a=heroScreen.y-hudInset>638&&Abs(heroScreen.x-x-25)<62&&!active?.38f:set>0||active?1:.72f;
+            float a=heroScreen.y-hudInset>638&&Abs(heroScreen.x-x-25)<62&&!active?.38f:1;
             Hit(id,x,649,50,50,KeyCode.None);
-            HudShadow("slot",x,649,50,50,.7f*a);
-            HudArt("slot",x,649,50,50,a);
+            MoonStamp(active?MoonBit.GearLit:MoonBit.Gear,x-14,635,a);
             if(set>0)Picture(ShopArt(i+3,set),x+7,active?654:656,36,36,a);
-            else HudLabel(ShopSlot(i),x+4,649,42,50,13,Grey,-1,.73f*a);
+            else HudLabel(ShopSlot(i),x+4,649,42,50,13,active?HudMint:MoonIvory,-1,(active?1:.91f)*a);
         }
     }
     void PlayFeedback(){
@@ -184,7 +192,10 @@ public sealed partial class Adventure {
             if(y-34<114-hudInset||y>heroScreen.y)y+=34;else y-=34;
         }
         Hit(id,x,y,w,30,key);
+        bool lit=hoverId==id;
+        MoonStamp(lit?MoonBit.ContextLit:MoonBit.Context,x-w*.08f,y-12,1,w*1.16f,54);
         float left=x+9,mid=y+15;
+        MoonStamp(lit?MoonBit.KeyLit:MoonBit.Key,left+letter*.5f-21,mid-21);
         if(!PawprintType.Draw(layer,cap,left+letter*.5f,mid,letter,32))
             FloatingLabel(name,left,y,letter,30,17,HudGold,-1);
         left+=letter+gap;

@@ -4,6 +4,12 @@ using System.Collections.Generic;
 using static System.Math;
 using static Paws.Motor;
 namespace Paws {
+public sealed partial class Battle {
+    // A finisher's first contact can close a window before its second hitbox.
+    internal int AudioTargets=>level==1?(rangerHP>0?1:0)+(rightHP>0?1:0):
+        level==2?(WuCarrier?1:0):level==4?GuardCount:0;
+    internal bool AudioAtFloor=>level==4&&hp<=neonFloor;
+}
 public sealed partial class Game {
     public string act="";
     public float actTime,remaining,attackGap;
@@ -14,16 +20,39 @@ public sealed partial class Game {
     public float AttackLeadCorrection=>(.08f+.02f*combo-start)*Min(1,actTime/Max(start,.001f));
     partial void SampleMotion(float oldX,float oldY,bool grounded);
     partial void Swung(int arc);
-    partial void ContactInk(float x,float y,int face);
     readonly HashSet<Foe> struck=new HashSet<Foe>();
     bool bossHit,wuConnected;
     float wuPushBuffer;
     bool BoxInReach(Device d,int facing)=>d.key=="box"&&!d.used&&!d.on&&facing>0&&d.x-p.x>=-.12f&&d.x-p.x<1.55f&&Abs(p.y-d.y)<.6f;
     public bool CanPushBox(Device d)=>p.floor!=null&&pushCD<=0&&act==""&&stun<=0&&glide<=0&&BoxInReach(d,p.face);
+    // Resolve contacts per swing, independently from damage and from voice throttling.
+    // A kill on any target in the same tick promotes a J3 graze to one heavy hit.
+    bool soundMain,soundGraze,soundFollow,soundBlock,pendingGraze;
+    void BlockSound(){
+        if(soundBlock)return;
+        soundBlock=true;Sfx("格挡");
+    }
+    void ContactSound(bool finish=false,string cue=null){
+        if(cue==null&&act=="j3"&&claws==3){
+            if(!soundFollow){soundFollow=true;Sfx("追击");}
+            return;
+        }
+        if(soundMain)return;
+        if(cue==null&&act=="j3"&&claws==1&&!finish){
+            if(!soundGraze)pendingGraze=true;
+            return;
+        }
+        soundMain=true;pendingGraze=false;
+        Sfx(cue??(act=="j1"?"轻击_01":act=="j2"?"轻击_02":
+            act=="j3"?"重击":act=="kick"?"推中":"技能触击"));
+    }
     void Begin(string anim,float duration,string audio){
+        soundMain=soundGraze=soundFollow=soundBlock=pendingGraze=false;
+        StartContacts();
         act=anim;actTime=0;remaining=duration;dir=p.face;struck.Clear();bossHit=wuConnected=false;
         if(L==5&&b!=null)b.NewSwing();
         powered=r.power>0;scale=powered?1.4f:1;claws=0;Sfx(audio);
+        AwardActionStart();BossAwardSwing();
     }
     public void Player(Keys k){
         if(k.dx!=0&&act!="roll"&&act!="dash")p.face=k.dx;
@@ -34,9 +63,11 @@ public sealed partial class Game {
             k.push=wuPushBuffer>0 && b.WuDudReady;
             if(wuPushBuffer>0)nextClaw=0;
         }else wuPushBuffer=0;
+        AwardFlightStep(k);
         if(glide>0){glide-=Dt;if(k.skill==3||p.floor!=null)glide=0;k.skill=0;k.roll=k.push=k.super=false;nextClaw=0;}
         if(k.super&&r.energy==100&&r.power<=0&&stun<=0&&act==""){
             r.power=r.Suit==5?20:15;Array.Clear(r.cd,0,4);Tell("超级猫咪 · 技能免费");Fx("transform",p.x,p.y,p.face);Sfx("超级变身");
+            AwardTransform();
         }
         if(k.roll&&rollCD<=0&&(act==""||act.StartsWith("j")&&claws>0)&&(p.floor!=null||!p.airRoll)){
             Begin("roll",.24f,"闪避");slide=2.6f*(1+.1f*r.Mod(4,1))/.24f;
@@ -64,6 +95,7 @@ public sealed partial class Game {
         p.groundAccel=40*(1+.2f*r.Mod(2,0));p.airAccel=28*(1+.2f*r.Mod(2,1));
         p.landTime=.08f*(1-.25f*r.Mod(2,2));
         var lastVine=p.vine;var platform=p.ignored;float prevY=p.y,prevX=p.x;
+        var previousFloor=p.floor;
         bool grounded=p.floor!=null;
         // Add lowered heads only for player movement. They cannot become
         // permanent platforms or alter enemy sight and projectile paths.
@@ -77,6 +109,7 @@ public sealed partial class Game {
         if(L==4&&b!=null&&p.y>ceiling){
             p.y=ceiling;p.vy=Min(p.vy,0);
         }
+        AwardMotion(previousFloor,lastVine,prevX,prevY);
         vineMotion=p.vine==null?0:Sign(p.y-prevY);
         if(p.ignored!=null&&platform!=p.ignored)Fx("drop",p.x,p.y,p.face);
         if(lastVine!=null&&p.Jumped)Fx("leap",p.x,p.y,p.face);
@@ -94,7 +127,8 @@ public sealed partial class Game {
         }else if(act=="kick"&&actTime>=.119f&&claws++==0){
             Hit(1.5f,0,2.5f*(1+.2f*r.Mod(3,0)),false);
             foreach(var d in devices)if(BoxInReach(d,dir)){
-                d.on=true;d.fall=.6f;
+                d.on=true;d.fall=.6f;ContactSound();
+                NoteContact(d.x-dir*.35f,d.y+.4f,dir,ImpactKind.Push);
                 var ledge=Ground(tiles,d.x,d.y);
                 if(ledge!=null&&d.a.tx>d.x)
                     d.slideEnd=Motor.Clamp((ledge.x2+.42f-d.x)/(2*(d.a.tx-d.x)),0,.5f);
@@ -103,6 +137,7 @@ public sealed partial class Game {
         else if(act=="slam"&&actTime>=.25f&&actTime<.4f)Hit(4,3,1,false,L==4&&b!=null);
         else if(act=="hiss"&&claws++==0)Hit(4,2,4.5f,false,true);
         else if(act=="roll"&&r.Mod(4,2)>0)Hit(.8f,r.Suit==4?1:.5f,0,false,true);
+        if(pendingGraze){pendingGraze=false;soundGraze=true;Sfx("擦击");}
         if(remaining<.0001f){
             if(act=="roll"){act="recover";remaining=.10f*(1-.20f*r.Mod(4,2));p.vx=0;}
             else {if(act=="dash")p.vx=0;act="";}
@@ -118,40 +153,59 @@ public sealed partial class Game {
         r.energy-=r.Cost(i);r.cd[i]=r.Cool(i);
         if(skill==1){Begin("dash",.24f,"探爪冲刺");invul=Max(invul,.24f);slide=4/.24f;p.airDash=p.floor==null;}
         if(skill==2)Begin("slam",.7f,"掌心蓄力");
-        if(skill==3){glide=3;p.airGlide=true;Sfx("夜枭滑翔");}
+        if(skill==3){StartContacts();glide=3;p.airGlide=true;Sfx("夜枭滑翔");AwardFlightStart();}
         if(skill==4)Begin("hiss",.3f,"圆头哈气");
         return true;
     }
     void Hit(float reach,float damage,float push,bool claw,bool radial=false){
         if(trialTime>0)return;
+        if(claw)AwardYarn(reach);
         float amp=act=="roll"?1:scale;
         if(L==5&&b!=null&&!b.landed&&!won){
             if((damage>0||act=="kick")&&b.HitNova(p.x,p.y,radial?0:dir,reach)){
-                Sfx(b.Integrity==0||b.Unlocked?"重击":"轻击_02");
+                BossAwardCrystal();
+                NoteContact(b.TargetCX,b.TargetCY+.34f,b.TargetCX<p.x?-1:1,ImpactKind.Crystal,true);
+                ContactSound(true,b.Integrity==0||b.Unlocked?"重击":"晶触");
                 if(r.power<=0)r.Gain(2);
             }
         }else if(b!=null&&!won&&(damage>0||L==2&&act=="kick")&&!bossHit){
             float hp=b.hp;
+            bool second=b.second;
+            int targets=b.AudioTargets;
             bossHit=b.Strike(p.x,p.y,radial?0:dir,reach,damage*amp,claw);
             // A combo finisher has two hitboxes. Count the whole swing once.
             if(L==2){
                 if(b.hp<hp)wuConnected=true;
                 if(bossHit&&act=="kick"&&b.WuPush)Sfx("锁定方向");
                 if(!bossHit&&b.WuBlock>.21f&&Since("wuBlock")>.24f){
-                    Fx("wuBlock",b.x,b.y+.8f,dir);Sfx("格挡");
+                    Fx("wuBlock",b.x,b.y+.8f,dir);BlockSound();
+                    NoteContact(b.x-dir*.58f,b.y+.8f,dir,ImpactKind.Block);
                 }
             }
             if(!bossHit&&L==4&&b.Shielded&&Since("neonBlock")>.25f&&
                 Abs(p.x-b.x)<=reach+.68f&&(radial||dir*(b.x-p.x)>=-.68f)&&
                 Abs(p.y-b.y)<=(radial?Max(1.15f,reach):1.15f)){
-                Fx("neonBlock",b.x,b.y+.9f,dir);Sfx("格挡");
+                Fx("neonBlock",b.x,b.y+.9f,dir);BlockSound();
+                NoteContact(b.x-dir*.63f,b.y+.9f,dir,ImpactKind.Block);
                 if(toast<=0)Tell("护盾挡住了攻击，诱导它跳上通电板",1.25f);
             }
             if(bossHit){
                 bool direct=b.hp<hp;
-                if(direct)Fx("bossHit",b.x,b.y+.74f,dir);
-                else if(L!=4)Fx("hit",b.contactX,b.contactY,dir);
-                Sfx(!claw||combo==3?"重击":combo==1?"轻击_01":"轻击_02");
+                // The open plate has a per-window damage cap. Strike still
+                // consumes this swing there, but nothing was hurt.
+                if(!direct&&L==4&&b.AudioAtFloor&&b.window>0&&targets==0)return;
+                bool ends=b.won||second!=b.second||b.AudioTargets<targets||direct&&(L==2||b.AudioAtFloor);
+                if(direct){
+                    BossAwardHit(claw);AwardCombatDamage();
+                    // Keep the boss pose clock. Its actual burst belongs at the near edge.
+                    Fx("bossHit",b.x,b.y+.74f,dir,0);
+                    int side=b.x<p.x?-1:1;
+                    NoteContact(b.x-side*Min(.56f,Abs(b.x-p.x)*.48f),b.y+(act=="slam"?.19f:.74f),side,ImpactKind.Strike,ends);
+                }else if(L!=4){
+                    bool dud=L==2&&b.AudioTargets==targets&&b.WuHasDud;
+                    NoteContact(b.contactX,b.contactY,b.contactX<p.x?-1:1,dud?ImpactKind.Metal:ImpactKind.Strike,ends);
+                }else NoteHelperContact();
+                ContactSound(ends,!direct&&L==2&&b.AudioTargets==targets&&b.WuHasDud?"推中":null);
             }
             return;
         }
@@ -162,16 +216,30 @@ public sealed partial class Game {
             struck.Add(f);
             float shove=push;
             if(f.Shield){
-                if(act!="kick"&&act!="hiss"){f.blockedAt=sceneTime;Sfx("格挡");Tell("举盾中 · 等冲锋结束或按 K 推",1);continue;}
+                if(act!="kick"&&act!="hiss"){
+                    f.blockedAt=sceneTime;BlockSound();
+                    NoteContact(f.x+.36f*f.face,f.y+.43f,dx<0?-1:1,ImpactKind.Block);
+                    Tell("举盾中 · 等冲锋结束或按 K 推",1);continue;
+                }
+                ContactSound();
                 shove=1.5f;
             }else if(damage>0){
                 f.hp-=damage*amp;f.flash=.12f;f.hurtAt=sceneTime;
-                ContactInk(f.x,f.y,dx<0?-1:1);
-                Sfx(!claw||combo==3?"重击":combo==1?"轻击_01":"轻击_02");
+                AwardFoeDamage(f,claw);
+                f.kickFlight=f.kickFall=false;
+                NoteFoeHit(f,dx<0?-1:1);
+                ContactSound(f.hp<=0);
                 if(claw&&f.data.official&&f.hit++<3&&!powered)r.Gain(1);
                 if(f.hp<=0){Defeat(f,"claw",powered);continue;}
             }
+            if(act=="kick"&&shove>0)ContactSound();
+            if(!claw)f.naturalOpening=false;
+            if(shove>0){
+                f.kickFall=false;
+                f.kickFlight=act=="kick"&&AwardPlay&&b==null&&f.data.official&&!f.Elite&&Ground(tiles,f.x,f.y,.03f,.008f)!=null;
+            }
             if(f.Elite)shove=Min(shove,act=="hiss"?.8f:.5f);
+            if(act=="kick"||act=="hiss")NoteShove(f,dx<0?-1:1);
             if(act=="slam")f.stun=f.Elite?.35f:1.5f;
             if(!claw&&act!="roll"){f.wind=f.lure=0;f.stun=Max(f.stun,.22f);}
             if(shove>0){f.push=(act=="hiss"&&dx<0?-1:act=="hiss"?1:dir)*shove;f.sy=shove/10;f.fromSuper=powered;f.pushed=true;f.kicked=act=="kick";}
@@ -179,9 +247,11 @@ public sealed partial class Game {
     }
     public void Defeat(Foe f,string source,bool super=false){
         if(f.tagged||r.hp<=0)return;
+        AwardFoeDefeat(f,source);
+        NoteTerrainDefeat(f,source);
         f.tagged=true;f.defeatedAt=sceneTime;f.hp=0;
         bool environment=source!="claw"&&!f.Elite;
-        Sfx(f.Elite?"精英败退":environment?"地形击败":"敌人败退");
+        if(source!="pit")Sfx(f.Elite?"精英败退":environment?"地形击败":"敌人败退");
         if(!f.data.official){if(f.data.tutorial&&f.data.x>20&&source=="claw")f.respawn=1;return;}
         defeatedByType[f.data.type]++;
         kills++;if(environment)terrain++;
@@ -191,7 +261,7 @@ public sealed partial class Game {
         bool lost=source=="pit"||f.y<bottom-.6f;
         float fx=lost?p.x:f.x,fy=lost?p.y:f.y;
         Fx("coin",fx,fy+.8f);Sfx("鱼干币");
-        if(environment)Fx("terrain",fx,fy+.48f);
+        // Environment effects are drawn at the real impact or ledge, never at the reward anchor.
         r.coins+=money;int before=r.energy;
         if(!super)r.Gain(f.Elite?12:environment?6+18*(1+.25f*r.Mod(3,2)):6);
         Tell((environment?"地形击败":"击败")+"    +"+money+" 鱼干    +"+(r.energy-before)+" 能量",1.3f);

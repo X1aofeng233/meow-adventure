@@ -18,6 +18,7 @@ public sealed partial class Adventure {
         public bool caption;
         public ComicText zh,en;
         [NonSerialized] public Sprite picture;
+        [NonSerialized] public bool revised;
     }
     [Serializable] sealed class ComicText {
         public int x,y,left,top,w,h;
@@ -47,11 +48,14 @@ public sealed partial class Adventure {
 #if PAWS_REPLAY
         if(replaying&&commands!=null&&Array.IndexOf(Environment.GetCommandLineArgs(),"-pawsComicRun")<0)return;
 #endif
+        ReleaseFinale();
+        moonChapter=index;
         try{
             comic=JsonUtility.FromJson<ComicBook>(Resources.Load<TextAsset>(ComicRoot+"Book").text).chapters[index];
             lettering=Resources.Load<Texture2D>(ComicRoot+"Letters");
             foreach(var sheet in comic.pages)foreach(var f in sheet.frames){
-                var art=Resources.Load<Texture2D>(ComicRoot+f.key);
+                f.revised=RevisedPanel(f.key);
+                var art=Resources.Load<Texture2D>((f.revised?MoonBookRoot:ComicRoot)+f.key);
                 if(!art)throw new InvalidOperationException("Missing panel "+f.key);
                 f.picture=Sprite.Create(art,new Rect(0,0,art.width,art.height),Vector2.one*.5f,1,0,SpriteMeshType.FullRect);
                 if(f.caption){f.zh.Load(lettering);f.en.Load(lettering);}
@@ -79,6 +83,7 @@ public sealed partial class Adventure {
             }
         }
         if(lettering)Resources.UnloadAsset(lettering);
+        ReleaseMoonPaper();
         comic=null;lettering=null;comicFlip=accumulator=0;
         held=default;pressedId=hoverId=null;pointerKey=KeyCode.None;
     }
@@ -103,12 +108,18 @@ public sealed partial class Adventure {
             comicTime=0;return;
         }
         if(Down(KeyCode.Space)){
+            if(comicReview){comicPanel=0;comicReveal=comicTime=0;}
             comicPaused=!comicPaused;comicReview=false;return;
         }
         if(comicFlip>0){
             comicFlip=Max(0,comicFlip-dt);
             comicReveal=Min(2,comicReveal+dt);
             return;
+        }
+        for(int i=0;i<comic.pages.Length;i++)if(Down((KeyCode)((int)KeyCode.Alpha1+i))){
+            comicPaused=comicReview=true;
+            if(i!=comicPage)ComicTurn(i);
+            comicPanel=CurrentSheet.frames.Length-1;comicReveal=2;comicTime=0;return;
         }
         if(Down(KeyCode.LeftArrow)&&comicPage>0){
             comicPaused=true;ComicTurn(comicPage-1);return;
@@ -143,13 +154,15 @@ public sealed partial class Adventure {
 #endif
 
     void DrawComic(){
-        Backdrop(comic.back);Veil(.87f);
+        RectFill(640-layer.Width/2,360-layer.Height/2,layer.Width,layer.Height,0x040B1A);
         float s=Min((layer.Height-104)/1030f,(layer.Width-32)/1536f);
         float w=s*1536,h=s*1030,x=640-w*.5f,y=360-h*.5f;
+        float wash=1030*s/616;
+        MoonPrint(MoonPaper("Wash"+moonChapter),640,360,1280*wash,720*wash);
         float top=y-48,bottom=y+h+6;
         Hit("storySurface",x,y,w,h,KeyCode.E);
-        RectFill(x-3,y-3,w+6,h+6,0x945437);
-        RectFill(x-2,y-2,w+4,h+4,Gold);
+        RectFill(x-3,y-3,w+6,h+6,0x795032);
+        MoonPrint(MoonPaper("Framing"),640,360,w+4,h+4);
         DrawSheet(CurrentSheet,x,y,s,s,comicPanel,comicReveal);
         if(comicFlip>0){
             float k=1-comicFlip/TurnDuration;
@@ -164,6 +177,8 @@ public sealed partial class Adventure {
                 RectFill(lip-1,y,2,h,Paper,.95f);
             }
         }
+        for(int ax=-1;ax<=1;ax+=2)for(int ay=-1;ay<=1;ay+=2)
+            MoonPrint(MoonPaper("Tip"),640+ax*(w*.5f-2),360+ay*(h*.5f-2),8,8);
         // Keep the same 1280-wide safe area on 4:3 and ultrawide windows.
         float start=Max(14,x-94),end=1280-start;
         Ui("badge_book",start,top+2,36,36);
@@ -175,6 +190,7 @@ public sealed partial class Adventure {
         for(int i=0;i<comic.pages.Length;i++){
             int dot=580+23*i;
             Ui(i==comicPage?"mini_gem":"notch",dot,bottom+11,19,19,i==comicPage?1:.56f);
+            Hit("storyDot"+i,dot,bottom+10,20,20,(KeyCode)((int)KeyCode.Alpha1+i));
         }
         Text((comicPage+1)+" / "+comic.pages.Length,652,bottom,81,40,19,Paper,-1,true);
         if(comicPage>0)ComicButton("Back",Tr("上一页","Previous"),"mini_arrow",end-279,bottom,134,KeyCode.LeftArrow);
@@ -196,7 +212,7 @@ public sealed partial class Adventure {
             var f=page.frames[i];
             float l=x+f.x*sx,t=y+f.y*sy,w=f.w*sx,h=f.h*sy;
             float mid=l+w*.5f,cy=t+h*.5f;
-            RectFill(l-1,t-1,w+2,h+2,0x877459);
+            MoonPrint(MoonPaper("Framing"),mid,cy,w+2,h+2);
             RectFill(l,t,w,h,0x131B37);
             if(i>last){
                 Ui("mini_gem",mid-22*sx,cy-22*sy,44*sx,44*sy,.24f);continue;
@@ -204,13 +220,11 @@ public sealed partial class Adventure {
             float elapsed=i<last?2:age;
             var pic=f.picture;
             layer.Stamp(pic,mid,cy,w/pic.bounds.size.x,h/pic.bounds.size.y,Color.white);
-            if(f.key=="b1-3"){
-                for(int gem=0;gem<8;gem++){
-                    float u=gem/7f,fade=SmoothStep(0,1,(elapsed-.25f-.155f*gem)/.4f);
-                    float ax=l+w*(.37f+.229f*u),ay=t+h*(.47f-.21f*Sin(PI*u));
-                    Picture("shard",ax-18*sx,ay-22*sy,36*sx,44*sy,fade);
-                }
-            }
+            if(!f.revised)MoonPrint(MoonPaper(moonChapter==2?"TintC":"TintA"),mid,cy,w,h);
+            float ratio=sx/sy;
+            if(f.key=="b1-3")EightShards(l,t,w,h,elapsed,ratio);
+            if(f.key=="c1-1")SealedCore(l+w*.498f,t+h*.448f,h*.314f,ratio);
+            if(f.key=="c2-1")SealedCore(l+w*.329f,t+h*.440f,h*.624f,ratio);
             if(f.caption){
                 var c=english?f.en:f.zh;
                 float opacity=SmoothStep(0,1,(elapsed-.24f)/.26f);

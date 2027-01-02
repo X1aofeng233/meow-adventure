@@ -105,9 +105,24 @@ namespace Paws
             if (string.IsNullOrEmpty(key)) return null;
             Init();
             if (!sheets.TryGetValue(key, out var sheet)) { Warn(key); return null; }
+            return FrameSprite(key,sheet,IndexAt(sheet,seconds));
+        }
+        static int IndexAt(Sheet sheet,float seconds){
             int ms = Mathf.FloorToInt(Mathf.Max(0, seconds) * 1000f) % sheet.duration;
             int n = 0;
             while (ms >= sheet.frames[n].until) n++;
+            return n;
+        }
+        internal static int IndexAt(string key,float seconds){
+            Init();
+            return sheets.TryGetValue(key,out var sheet)?IndexAt(sheet,seconds):0;
+        }
+        internal static Sprite Pose(string key,int n){
+            Init();
+            if(!sheets.TryGetValue(key,out var sheet)){Warn(key);return null;}
+            return FrameSprite(key,sheet,Mathf.Clamp(n,0,sheet.frames.Length-1));
+        }
+        static Sprite FrameSprite(string key,Sheet sheet,int n){
             Frame f = sheet.frames[n];
             if (f.sprite) return f.sprite;
             if (!sheet.texture) sheet.texture = Resources.Load<Texture2D>(sheet.path);
